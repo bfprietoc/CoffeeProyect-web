@@ -1,13 +1,19 @@
 # DEPLOY.md — wake-agent (máquina de producción)
 
-> **Estado (2026-11-27): sitio desplegado y corriendo 24/7 — v1.2.4 (web)
-> + v1.2.2 (backend).**
+> **Estado (2026-12-03): sitio desplegado y corriendo 24/7 — v1.2.5 (web)
+> + v1.2.3 (backend).**
 > - Acceso privado (solo tailnet): **https://wake-agent.taile51409.ts.net**
-> - Google login ✅ + pagos Wompi sandbox ✅ (end-to-end verificado 2026-11-27)
-> - Túnel rápido (`cloudflared`) activo temporalmente para el webhook de
->   Wompi — URL temporal (`*.trycloudflare.com`), NO es el acceso público
->   permanente. Al terminar las pruebas: `systemctl --user stop
->   coffee-tunnel`.
+> - Google login ✅ (verificado en vivo 2026-11-26)
+> - Flujo de pago manual ✅ — pagos fuera de la app (Rappi Link PSE);
+>   botón de pago **oculto** en producción
+>   (`NEXT_PUBLIC_PAYMENTS_ENABLED=false`); panel admin con «Marcar pagada»
+>   y «Cancelar pedido»
+> - Sweeper activo — cancela órdenes `confirmed` sin pagar tras
+>   `ORDER_HOLD_MINUTES` (default 120 min) y restaura stock
+> - Wompi (`WOMPI_*`) sigue en el `.env` del backend pero **apagado** para
+>   este flujo (`NEXT_PUBLIC_PAYMENTS_ENABLED=false`); reactivar si cambia
+> - Túnel rápido (`cloudflared`) sigue activo — solo para pruebas Wompi;
+>   al cerrarlas: `systemctl --user stop coffee-tunnel`.
 > - Pendiente: dominio propio + Cloudflare Tunnel nombrado (sección
 >   [Acceso público](#acceso-púbicopendiente-cloudflare-tunnel)).
 >
@@ -156,8 +162,9 @@ del backend se leen en runtime.
 | `WOMPI_PUBLIC_KEY` | `pub_test_…` / `pub_prod_…` | Pagos Wompi (Web Checkout) — ver [Fase B](SETUP_GUIDE.md) |
 | `WOMPI_INTEGRITY_SECRET` | sandbox/producción | SOLO servidor; firma los pagos en checkout |
 | `WOMPI_EVENT_SECRET` | sandbox/producción | SOLO servidor; valida los webhooks |
-| `NEXT_PUBLIC_PAYMENTS_ENABLED` | `true` | Botón de pago visible en el front (se hornea) |
+| `NEXT_PUBLIC_PAYMENTS_ENABLED` | `false` | Botón de pago visible en el front (se hornea) — **false en producción** (flujo manual) |
 | `PUBLIC_BASE_URL` | `https://wake-agent.taile51409.ts.net` | Redirect del checkout (opcional; si falta, Wompi muestra su página de éxito) |
+| `ORDER_HOLD_MINUTES` | `120` (opcional) | Minutos de retención de stock sin pagar antes de cancelar automáticamente y restaurarlo. `0` = deshabilitar |
 
 > Todas opcionales: sin ellas, el sitio funciona con email/login pero sin
 > botón de pago/login de Google (y el backend responde 503 con mensaje
