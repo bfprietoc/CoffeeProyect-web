@@ -3,9 +3,13 @@
 import { useState } from "react";
 import { ApiError } from "@/lib/api/client";
 import type { Order, OrderStatus } from "@/lib/types";
-import { ORDER_STATUSES } from "@/lib/types";
+import { CANCELLABLE_STATUSES, ORDER_STATUSES } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
-import { useAdminUpdateOrderStatus } from "@/lib/query/admin";
+import {
+  useAdminCancelOrder,
+  useAdminMarkPaid,
+  useAdminUpdateOrderStatus,
+} from "@/lib/query/admin";
 import { OrderStatusBadge } from "@/components/orders/order-status-badge";
 import { PaymentBadge } from "@/components/orders/payment-badge";
 import { Button } from "@/components/ui/button";
@@ -40,6 +44,8 @@ interface AdminOrderRowProps {
 export function AdminOrderRow({ order }: AdminOrderRowProps) {
   const [expanded, setExpanded] = useState(false);
   const updateStatus = useAdminUpdateOrderStatus();
+  const markPaid = useAdminMarkPaid();
+  const cancelOrder = useAdminCancelOrder();
 
   const [newStatus, setNewStatus] = useState<OrderStatus>(order.status);
   const [tracking, setTracking] = useState(order.tracking_number ?? "");
@@ -74,6 +80,44 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
     }
   }
 
+  async function handleMarkPaid() {
+    setFeedback("");
+    setErrorMessage("");
+    try {
+      await markPaid.mutateAsync(order.id);
+      setFeedback("Marcada como pagada ✓");
+    } catch (err) {
+      if (err instanceof ApiError && err.code === "PAYMENT_ALREADY_PAID") {
+        setErrorMessage("Este pedido ya está pagado.");
+      } else if (err instanceof ApiError && err.code === "PAYMENT_UNAVAILABLE") {
+        setErrorMessage("Este pedido no se puede marcar pagado en su estado actual.");
+      } else {
+        setErrorMessage(
+          err instanceof ApiError ? err.message : "No se pudo marcar como pagada.",
+        );
+      }
+    }
+  }
+
+  async function handleCancel() {
+    setFeedback("");
+    setErrorMessage("");
+    try {
+      await cancelOrder.mutateAsync(order.id);
+      setFeedback("Cancelada ✓ (stock restaurado)");
+    } catch (err) {
+      if (err instanceof ApiError && err.code === "NOT_CANCELLABLE") {
+        setErrorMessage("Este pedido no se puede cancelar en su estado actual.");
+      } else {
+        setErrorMessage(
+          err instanceof ApiError ? err.message : "No se pudo cancelar el pedido.",
+        );
+      }
+    }
+  }
+
+  const isCancellable = CANCELLABLE_STATUSES.includes(order.status);
+  const isPendingPayment = order.payment_status === "pending";
   const itemCount = order.items.reduce((sum, it) => sum + it.quantity, 0);
 
   return (
@@ -190,6 +234,33 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
                   Estado actual: {STATUS_LABELS[order.status]}
                 </span>
               </div>
+
+              {(isPendingPayment || isCancellable) && (
+                <div className="flex flex-wrap items-center gap-2 border-t pt-3">
+                  {isPendingPayment && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleMarkPaid}
+                      disabled={markPaid.isPending || cancelOrder.isPending}
+                    >
+                      {markPaid.isPending ? "Marcando…" : "Marcar pagada"}
+                    </Button>
+                  )}
+                  {isCancellable && (
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      onClick={handleCancel}
+                      disabled={markPaid.isPending || cancelOrder.isPending}
+                    >
+                      {cancelOrder.isPending ? "Cancelando…" : "Cancelar pedido"}
+                    </Button>
+                  )}
+                </div>
+              )}
             </form>
           </div>
         </div>

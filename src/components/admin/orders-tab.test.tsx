@@ -1,7 +1,13 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { adminListOrders, adminUpdateOrderStatus } from "@/lib/api/endpoints";
+import { ApiError } from "@/lib/api/client";
+import {
+  adminListOrders,
+  adminUpdateOrderStatus,
+  adminMarkPaidOrder,
+  adminCancelOrder,
+} from "@/lib/api/endpoints";
 import { clearAdminKey, setAdminKey } from "@/lib/auth/admin-session";
 import type { Order } from "@/lib/types";
 import { renderWithQueryClient } from "@/test/utils";
@@ -10,6 +16,8 @@ import { OrdersTab } from "./orders-tab";
 vi.mock("@/lib/api/endpoints", () => ({
   adminListOrders: vi.fn(),
   adminUpdateOrderStatus: vi.fn(),
+  adminMarkPaidOrder: vi.fn(),
+  adminCancelOrder: vi.fn(),
 }));
 
 const order: Order = {
@@ -136,5 +144,88 @@ describe("OrdersTab", () => {
     await u.click(screen.getByRole("button", { name: /guardar estado/i }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/no se pudo actualizar/i);
+  });
+});
+
+describe("acciones manuales de pago", () => {
+  beforeEach(() => setAdminKey("k1"));
+  afterEach(() => {
+    vi.clearAllMocks();
+    clearAdminKey();
+  });
+
+  const pendingOrder: Order = {
+    ...order,
+    id: "o9999999-aaaa-bbbb-cccc-ddddeeee0009",
+    payment_status: "pending",
+  };
+
+  it("muestra «Marcar pagada» solo si el pago está pendiente", async () => {
+    vi.mocked(adminListOrders).mockResolvedValue([pendingOrder]);
+    const u = userEvent.setup();
+    renderWithQueryClient(<OrdersTab />);
+
+    await u.click(await screen.findByRole("button", { name: /gestionar/i }));
+    expect(await screen.findByRole("button", { name: /marcar pagada/i })).toBeInTheDocument();
+    // No debe pedir "Pagar" ni ofrecer cancelación con pedido pendiente: sí, porque
+    // confirmed es cancelable.
+    expect(screen.getByRole("button", { name: /cancelar pedido/i })).toBeInTheDocument();
+  });
+
+  it("no muestra «Marcar pagada» cuando el pedido ya está pagado", async () => {
+    vi.mocked(adminListOrders).mockResolvedValue([order]); // order.payment_status = "paid"
+    const u = userEvent.setup();
+    renderWithQueryClient(<OrdersTab />);
+
+    await u.click(await screen.findByRole("button", { name: /gestionar/i }));
+    expect(await screen.findByLabelText(/^nuevo estado$/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /marcar pagada/i })).not.toBeInTheDocument();
+  });
+
+  it("marca como pagada y muestra feedback", async () => {
+    vi.mocked(adminListOrders).mockResolvedValue([pendingOrder]);
+    vi.mocked(adminMarkPaidOrder).mockResolvedValue({
+      ...pendingOrder,
+      payment_status: "paid",
+      paid_at: "2026-11-28T10:00:00Z",
+    });
+    const u = userEvent.setup();
+    renderWithQueryClient(<OrdersTab />);
+
+    await u.click(await screen.findByRole("button", { name: /gestionar/i }));
+    await u.click(await screen.findByRole("button", { name: /marcar pagada/i }));
+
+    expect(adminMarkPaidOrder).toHaveBeenCalledWith("k1", pendingOrder.id);
+    expect(await screen.findByText(/marcada como pagada/i)).toBeInTheDocument();
+  });
+
+  it("muestra el error cuando el pedido ya está pagado (409)", async () => {
+    vi.mocked(adminListOrders).mockResolvedValue([pendingOrder]);
+    vi.mocked(adminMarkPaidOrder).mockRejectedValue(
+      new ApiError(409, "order is already paid", "PAYMENT_ALREADY_PAID"),
+    );
+    const u = userEvent.setup();
+    renderWithQueryClient(<OrdersTab />);
+
+    await u.click(await screen.findByRole("button", { name: /gestionar/i }));
+    await u.click(await screen.findByRole("button", { name: /marcar pagada/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/ya está pagado/i);
+  });
+
+  it("cancela un pedido y muestra feedback", async () => {
+    vi.mocked(adminListOrders).mockResolvedValue([pendingOrder]);
+    vi.mocked(adminCancelOrder).mockResolvedValue({
+      ...pendingOrder,
+      status: "cancelled",
+    });
+    const u = userEvent.setup();
+    renderWithQueryClient(<OrdersTab />);
+
+    await u.click(await screen.findByRole("button", { name: /gestionar/i }));
+    await u.click(await screen.findByRole("button", { name: /cancelar pedido/i }));
+
+    expect(adminCancelOrder).toHaveBeenCalledWith("k1", pendingOrder.id);
+    expect(await screen.findByText(/cancelada/i)).toBeInTheDocument();
   });
 });
