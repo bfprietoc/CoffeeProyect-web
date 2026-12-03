@@ -11,6 +11,8 @@ import {
   adminListOrders,
   adminUpdateCoffee,
   adminUpdateOrderStatus,
+  adminMarkPaidOrder,
+  adminCancelOrder,
   listCoffees,
 } from "@/lib/api/endpoints";
 import type {
@@ -126,6 +128,30 @@ export function useAdminUpdateOrderStatus() {
       adminUpdateOrderStatus(getAdminKey() as string, vars.id, vars.body),
     onSuccess: () => {
       // Prefijo "admin/orders": refetchea todos los filtros de estado.
+      void queryClient.invalidateQueries({ queryKey: ["admin", "orders"] });
+    },
+  });
+}
+
+/** Marca un pedido como pagado a mano (POST /admin/orders/{id}/mark-paid). */
+export function useAdminMarkPaid() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      adminMarkPaidOrder(getAdminKey() as string, id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["admin", "orders"] });
+    },
+  });
+}
+
+/** Cancela un pedido (admin). Restaura stock. */
+export function useAdminCancelOrder() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      adminCancelOrder(getAdminKey() as string, id),
+    onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["admin", "orders"] });
     },
   });

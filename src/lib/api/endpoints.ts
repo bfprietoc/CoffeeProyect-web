@@ -156,3 +156,17 @@ export const adminUpdateOrderStatus = (
     headers: { "X-Api-Key": apiKey },
     ...ADMIN_NO_AUTH,
   });
+
+/** POST /admin/orders/{id}/mark-paid — marca el pedido pagado a mano (Rappi). */
+export const adminMarkPaidOrder = (apiKey: string, id: string) =>
+  api.post<Order>(`/admin/orders/${id}/mark-paid`, undefined, {
+    headers: { "X-Api-Key": apiKey },
+    ...ADMIN_NO_AUTH,
+  });
+
+/** POST /admin/orders/{id}/cancel — admin cancela (restaura stock). */
+export const adminCancelOrder = (apiKey: string, id: string) =>
+  api.post<Order>(`/admin/orders/${id}/cancel`, undefined, {
+    headers: { "X-Api-Key": apiKey },
+    ...ADMIN_NO_AUTH,
+  });
