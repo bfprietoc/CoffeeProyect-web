@@ -4,14 +4,19 @@ Frontend de [CoffeeProyect](https://github.com/bfprietoc/CoffeeProyect) — tien
 
 ## Estado
 
-**Release `v1.2.4` en `main`** (2026-11-27) — `develop` = `main` en ambos repos.
+**Release `v1.2.5` en `main`** (2026-12-03) — `develop` = `main` en ambos repos.
 **Login con Google ✅** (verificado en vivo + cableado en producción wake-agent).
-**Pagos Wompi ✅** — checkout → webhook `POST /webhooks/wompi 200` → pedido `paid`
-(2026-11-27, Sandbox). Ambas features mergeadas y **desplegadas en wake-agent**.
+**Flujo de pago manual ✅** — los pagos se confirman a mano vía Rappi Link PSE:
+botones «Marcar pagada» / «Cancelar pedido» en el panel admin, sweeper
+auto-cancel de órdenes sin pagar > TTL (120 min, `ORDER_HOLD_MINUTES`) y stock
+restaurado. Wompi queda integrado y apagado (flag `NEXT_PUBLIC_PAYMENTS_ENABLED=false`).
+
+**Estado de pagos:** botón de pago oculto en producción — flujo manual vía Rappi.
+Para reactivar Wompi ver [SETUP_GUIDE.md](./SETUP_GUIDE.md) (checklist B7 + estado).
 
 **Pendiente del dueño:** activar el pago con credenciales de producción —
-está en [SETUP_GUIDE.md](./SETUP_GUIDE.md) (checklist B1–B7 + estado de
-branches). Para probar en sandbox ver [MANUAL_GUIDE.md §4](./MANUAL_GUIDE.md).
+está en [SETUP_GUIDE.md](./SETUP_GUIDE.md). Para probar en sandbox ver
+[MANUAL_GUIDE.md §4](./MANUAL_GUIDE.md).
 
 **¿Querés activar login con Google y pagos Wompi?** →
 [SETUP_GUIDE.md](./SETUP_GUIDE.md) (guía operativa unificada: checklist de

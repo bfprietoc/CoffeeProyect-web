@@ -9,9 +9,14 @@
 > - Backend: `../CoffeeProyect` (API REST Go :8080)
 > - Frontend: este repo (`CoffeeProyect-web`, Next.js :3001)
 >
-> **Estado del proyecto (2026-11-27):** v1.2.0 (web + backend) con Google login
-> validado en vivo (producción aprobada) y Wompi sandbox validado en vivo
-> (pago + webhook 200 → pedido `paid`, 2026-11-27).
+> **Estado del proyecto (2026-12-03):** v1.2.5 (web) + v1.2.3 (backend) —
+> Google login validado en vivo y cableado en producción; **flujo de pago
+> manual** (Rappi Link PSE) en producción — botón de pago apagado
+> (`NEXT_PUBLIC_PAYMENTS_ENABLED=false`), panel admin con «Marcar pagada» y
+> «Cancelar pedido», sweeper auto-cancel (default 120 min). Wompi queda
+> integrado y apagado. **Flujo manual:** crear pedido → WhatsApp → link Rappi
+> PSE → cliente paga → admin marca pagada → admin avanza estado. Plan completo
+> en [MANUAL_PAYMENTS_PLAN.md](./MANUAL_PAYMENTS_PLAN.md).
 
 ---
 

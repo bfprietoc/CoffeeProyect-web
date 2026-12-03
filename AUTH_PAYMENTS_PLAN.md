@@ -1,11 +1,14 @@
 # Plan: Login con Google + Pagos en línea (Wompi)
 
-> **Estado (2026-11-27): v1.2.4 (web) + v1.2.2 (backend) desplegadas en
-> wake-agent** — **login con Google ✅** verificado en vivo y cableado en
-> producción, y **pagos Wompi ✅** end-to-end en producción (sandbox):
-> checkout → webhook → pedido `paid` (transaction
-> `12272149-1795811498-57867`). Los 3 secretos y las credenciales de Google
-> están en el `.env` de producción (gitignored).
+> **Estado (2026-12-03): v1.2.5 (web) + v1.2.3 (backend) desplegadas en
+> wake-agent.** Login con Google ✅. **Flujo de pago manual ✅** — Wompi
+> sigue integrado pero **apagado** (`NEXT_PUBLIC_PAYMENTS_ENABLED=false`);
+> los pagos se cierran a mano (Rappi Link PSE) y el admin los marca en el
+> panel. Plan completo: [MANUAL_PAYMENTS_PLAN.md](./MANUAL_PAYMENTS_PLAN.md).
+>
+> Historial: v1.2.4 (web) + v1.2.2 (backend) — Wompi ✅ end-to-end sandbox
+> (transaction `12272149-1795811498-57867`). **Borrador anterior abajo —
+> sigue siendo válido para reactivar Wompi.**
 > Backend `main` @ 6a0d207 (**v1.2.1**: v1.2.0 + fix PR #8), web `main` @ 941cd03
 > (**v1.2.0** + docs). Tag v1.2.0 en ambos repos, v1.2.1 backend.
 >
