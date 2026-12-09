@@ -13,8 +13,8 @@ export default async function HomePage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
       {/* Hero mural: título + caja de la curva de tueste (demo 12) a la derecha */}
-      <section className="grid items-center gap-10 py-16 md:grid-cols-[1fr_minmax(300px,420px)] md:py-24">
-        <div>
+      <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(360px,500px)] md:py-24">
+        <div className="md:self-center">
           <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
             Café de especialidad colombiano
           </p>
@@ -44,7 +44,11 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <RoastCurve className="motion-safe:md:rotate-1" />
+        {/* Celda que se estira a toda la fila: dentro, la curva puede
+            quedarse fija (sticky) mientras se recorre la página */}
+        <div className="md:self-stretch">
+          <RoastCurve className="motion-safe:md:rotate-1" />
+        </div>
       </section>
 
       {/* Marquesina de la casa */}
