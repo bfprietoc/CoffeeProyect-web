@@ -5,10 +5,15 @@ import { cn } from "cn";
 
 /**
  * Curva de tueste real (aprox. Huila Caturra, tueste medio): minutos → °C.
- * Port del scrollytelling de la demo 12 (12-scrolltueste.html): al hacer
- * scroll, la curva se dibuja progresivamente y el punto recorre la trayectoria
- * (mismo rango: 0 → 13 min). Con prefers-reduced-motion la curva aparece
- * completa desde el inicio, sin listener de scroll.
+ * Port del scrollytelling de la demo 12 (12-scrolltueste.html).
+ *
+ * Dos modos de dibujo:
+ * 1. Scroll de página: la curva progresa con window.scrollY.
+ * 2. Hover + rueda ("captura"): con el puntero encima, la rueda dibuja la
+ *    curva y la página queda quieta (wheel preventDefault) hasta que el
+ *    tueste termina (progress = 1); recién ahí se libera el scroll.
+ *
+ * Con prefers-reduced-motion la curva aparece completa desde el inicio.
  */
 const DATA: [number, number][] = [
   [0, 25], [1, 95], [2, 120], [3, 135], [4, 148], [5, 158], [6, 168],
@@ -18,6 +23,8 @@ const DATA: [number, number][] = [
 const MAX_MIN = 13;
 /** Viewports de scroll que tardan en dibujar la curva completa. */
 const SCROLL_VIEWPORTS = 0.8;
+/** Píxeles de rueda (acumulados) para dibujar la curva completa. */
+const WHEEL_RANGE = 900;
 
 const W = 400;
 const H = 260;
@@ -52,6 +59,8 @@ function tempAt(minute: number): number {
   return DATA[DATA.length - 1][1];
 }
 
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
 const CRACK = pt(9, 189);
 
 interface RoastCurveProps {
@@ -69,26 +78,58 @@ export function RoastCurve({
   // para poder verla dibujarse; al retirarlo vuelve a su lugar (eq. sticky
   // de la demo 12, gatillado por hover).
   const [pinned, setPinned] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
+  // Estado del modo de dibujo (refs: los handlers son listeners nativos,
+  // no se pueden re-suscribir por render).
+  const hoveringRef = useRef(false);
+  const doneRef = useRef(false);
+  /** Offset de la rueda respecto al progreso del scroll (continuidad entre
+   * modos: dibuje con rueda → al hacer scroll la curva continúa de ahí). */
+  const baseRef = useRef(0);
 
   useEffect(() => {
-    // Todos los setProgress van dentro de rAF (no en el cuerpo del efecto).
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const id = requestAnimationFrame(() => setProgress(1));
+      const id = requestAnimationFrame(() => {
+        doneRef.current = true;
+        setProgress(1);
+      });
       return () => cancelAnimationFrame(id);
     }
+
+    const scrollProgress = () =>
+      clamp01(window.scrollY / (window.innerHeight * SCROLL_VIEWPORTS));
+
     const onScroll = () => {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = requestAnimationFrame(() => {
-        const total = window.innerHeight * SCROLL_VIEWPORTS;
-        setProgress(Math.min(1, Math.max(0, window.scrollY / total)));
+        if (hoveringRef.current || doneRef.current) return;
+        setProgress(clamp01(scrollProgress() + baseRef.current));
       });
     };
+
+    // Wheel con captura: la rueda dibuja la curva y la página NO se mueve
+    // hasta que el tueste termina. Listener nativo { passive: false }
+    // porque el onWheel de React no permite preventDefault.
+    const box = boxRef.current;
+    const onWheel = (e: WheelEvent) => {
+      if (!hoveringRef.current || doneRef.current) return;
+      e.preventDefault(); // página quieta: el scroll aplica solo a la curva
+      // deltaMode 1 = líneas (~16px), 2 = páginas; normalizamos a px
+      const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1);
+      baseRef.current = Math.min(1, Math.max(-1, baseRef.current + delta / WHEEL_RANGE));
+      const next = clamp01(scrollProgress() + baseRef.current);
+      setProgress(next);
+      if (next >= 1) doneRef.current = true; // tueste completo: liberar página
+    };
+    box?.addEventListener("wheel", onWheel, { passive: false });
+
     // Lectura inicial también diferida a un frame.
     const initial = requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      box?.removeEventListener("wheel", onWheel);
       cancelAnimationFrame(rafRef.current);
       cancelAnimationFrame(initial);
     };
@@ -99,8 +140,15 @@ export function RoastCurve({
 
   return (
     <div
-      onPointerEnter={() => setPinned(true)}
-      onPointerLeave={() => setPinned(false)}
+      ref={boxRef}
+      onPointerEnter={() => {
+        hoveringRef.current = true;
+        setPinned(true);
+      }}
+      onPointerLeave={() => {
+        hoveringRef.current = false;
+        setPinned(false);
+      }}
       className={cn(
         "border-[2.5px] border-foreground bg-white/55 p-6 shadow-hard-sm transition-shadow",
         pinned && "md:sticky md:top-24 md:z-20 shadow-hard",
@@ -110,7 +158,7 @@ export function RoastCurve({
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label="Curva de tueste: de 25 °C al minuto 0 a 202 °C al minuto 13, con primer crack a los 9 minutos. Se dibuja con el scroll."
+        aria-label="Curva de tueste: de 25 °C al minuto 0 a 202 °C al minuto 13, con primer crack a los 9 minutos. Se dibuja con el scroll; con el cursor encima, la rueda la dibuja sin mover la página."
         className="block h-auto w-full"
       >
         {/* ejes */}
@@ -128,7 +176,7 @@ export function RoastCurve({
           strokeLinecap="round"
         />
 
-        {/* curva dibujada con el scroll (pathLength=1 normaliza el trazo) */}
+        {/* curva dibujada (pathLength=1 normaliza el trazo) */}
         <path
           d={PATH_D}
           fill="none"
@@ -186,6 +234,7 @@ export function RoastCurve({
       <div className="mt-2.5 flex justify-between font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         <span>{caption}</span>
         <span aria-live="off">
+          {pinned && progress < 1 ? "rueda ↓ " : ""}
           {minute.toFixed(1)} min · {Math.round(tempAt(minute))} °C
         </span>
       </div>
