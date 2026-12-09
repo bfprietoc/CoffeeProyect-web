@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 — Kinetic type</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ece5d8; --ink:#191613; --accent:#d84b1e; --muted:#7c7365; --line:#191613; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:"Archivo",sans-serif; }
+  .mono { font-family:"Space Mono",monospace; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 32px; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+  .brand { font-family:"Archivo Black",sans-serif; font-size:17px; letter-spacing:-.01em; }
+  nav .links { display:flex; gap:26px; font-family:"Space Mono",monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; }
+  nav a { color:var(--ink); text-decoration:none; } nav a:hover { color:var(--accent); }
+
+  .wordmark { padding:6vh 0 0; border-bottom:2px solid var(--line); overflow:hidden; }
+  .wordmark h1 { font-family:"Archivo Black",sans-serif; text-transform:uppercase; letter-spacing:-.03em; line-height:.85;
+    font-size:clamp(64px,13.5vw,208px); }
+  .wordmark h1 .row2 { display:flex; align-items:baseline; gap:2.4vw; }
+  .wordmark h1 .dot { color:var(--accent); }
+  .wordmark .under { display:flex; justify-content:space-between; align-items:center; padding:18px 0 22px;
+    font-family:"Space Mono",monospace; font-size:12px; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); flex-wrap:wrap; gap:10px; }
+  .wordmark .under b { color:var(--ink); }
+
+  @keyframes slide { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  .marquee { border-bottom:2px solid var(--line); overflow:hidden; padding:14px 0; background:var(--ink); color:var(--bg); }
+  .marquee .track { display:flex; width:max-content; animation:slide 22s linear infinite; }
+  .marquee span { font-family:"Archivo Black",sans-serif; font-size:20px; text-transform:uppercase; white-space:nowrap; margin-right:60px; }
+  .marquee .o { color:transparent; -webkit-text-stroke:1.2px var(--bg); }
+  .marquee .a { color:var(--accent); }
+
+  .big-numbers { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:2px solid var(--line); }
+  .big-numbers div { padding:36px 28px; border-right:2px solid var(--line); }
+  .big-numbers div:last-child { border-right:0; }
+  .big-numbers b { font-family:"Archivo Black",sans-serif; font-size:clamp(34px,4.5vw,62px); letter-spacing:-.03em; display:block; line-height:1; }
+  .big-numbers b em { font-style:normal; color:var(--accent); }
+  .big-numbers span { font-family:"Space Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); display:block; margin-top:12px; }
+
+  .lots { padding:70px 0 30px; }
+  .lots .sec { font-family:"Space Mono",monospace; font-size:12px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted); margin-bottom:30px; }
+  .lot { display:grid; grid-template-columns:auto 1fr auto; gap:36px; align-items:center; border-top:2px solid var(--line); padding:40px 0; }
+  .lot:last-child { border-bottom:2px solid var(--line); }
+  .lot .big { font-family:"Archivo Black",sans-serif; font-size:clamp(40px,6vw,84px); letter-spacing:-.03em; line-height:.9; text-transform:uppercase; transition:color .15s; cursor:pointer; }
+  .lot:hover .big { color:var(--accent); }
+  .lot .mid .farm { font-family:"Space Mono",monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:8px; }
+  .lot .mid .notes { font-size:16px; font-weight:500; }
+  .lot .mid .specs { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .lot .mid .specs span { font-family:"Space Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
+    border:1.5px solid var(--line); padding:4px 11px; border-radius:99px; }
+  .lot .right { text-align:right; }
+  .lot .right .p { font-family:"Archivo Black",sans-serif; font-size:30px; letter-spacing:-.02em; }
+  .lot .right .p small { display:block; font-family:"Space Mono",monospace; font-size:10px; font-weight:400; color:var(--muted); letter-spacing:.12em; margin-top:4px; }
+  .lot .right button { margin-top:16px; font-family:"Space Mono",monospace; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+    background:var(--ink); color:var(--bg); border:2px solid var(--ink); padding:11px 22px; cursor:pointer; transition:all .12s; }
+  .lot .right button:hover { background:var(--accent); border-color:var(--accent); }
+
+  .statement { padding:90px 0; border-bottom:2px solid var(--line); }
+  .statement p { font-family:"Archivo Black",sans-serif; font-size:clamp(26px,4.2vw,56px); text-transform:uppercase; line-height:1.08; letter-spacing:-.02em; max-width:24ch; }
+  .statement p em { font-style:normal; color:var(--accent); }
+  .statement .steps { display:flex; gap:40px; margin-top:52px; flex-wrap:wrap; }
+  .statement .steps div { max-width:26ch; }
+  .statement .steps b { font-family:"Space Mono",monospace; font-size:11px; color:var(--accent); letter-spacing:.16em; }
+  .statement .steps h4 { font-size:17px; font-weight:600; margin:8px 0 6px; text-transform:uppercase; }
+  .statement .steps p { font-family:"Archivo",sans-serif; font-size:14px; font-weight:400; text-transform:none; line-height:1.65; color:var(--muted); letter-spacing:0; max-width:30ch; }
+
+  footer { padding:30px 0 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:"Space Mono",monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+  @media (max-width:900px){
+    .big-numbers{grid-template-columns:1fr 1fr;} .big-numbers div{border-bottom:2px solid var(--line);}
+    .lot{grid-template-columns:1fr;gap:18px;} .lot .right{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">COFFEEPROYECT®</span>
+    <span class="links"><a href="#lotes">Lotes</a><a href="#">Finca</a><a href="#">Cuenta</a></span>
+  </nav>
+</div>
+
+<div class="wordmark">
+  <div class="wrap">
+    <h1>
+      CAFÉ<br>
+      <span class="row2">DE LA <span class="dot">FINCA</span></span>
+    </h1>
+    <div class="under">
+      <span><b>03</b> lotes activos</span>
+      <span>HUILA — NARIÑO — TOLIMA</span>
+      <span>TUESTE <b>BAJO PEDIDO</b></span>
+      <span>2°32′N 75°39′O</span>
+    </div>
+  </div>
+</div>
+
+<div class="marquee">
+  <div class="track">
+    <span>CAFÉ DE ESPECIALIDAD</span><span class="o">COLOMBIA</span><span class="a">★</span>
+    <span>TUESTE BAJO PEDIDO</span><span class="o">72 HORAS</span><span class="a">★</span>
+    <span>PAGO PSE</span><span class="o">ENVÍOS NACIONALES</span><span class="a">★</span>
+    <span>CAFÉ DE ESPECIALIDAD</span><span class="o">COLOMBIA</span><span class="a">★</span>
+    <span>TUESTE BAJO PEDIDO</span><span class="o">72 HORAS</span><span class="a">★</span>
+    <span>PAGO PSE</span><span class="o">ENVÍOS NACIONALES</span><span class="a">★</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="big-numbers">
+    <div><b><em>03</em></b><span>Lotes en carta</span></div>
+    <div><b>88<em>.</em>0</b><span>Taza más alta</span></div>
+    <div><b>72<em>h</em></b><span>Del tueste a tu puerta</span></div>
+    <div><b>1<em>.950</em>m</b><span>Altitud máxima</span></div>
+  </div>
+
+  <section class="lots" id="lotes">
+    <p class="sec">// Lotes — edición 14 · 2026</p>
+
+    <article class="lot">
+      <span class="big">HUILA<br>CATURRA</span>
+      <div class="mid">
+        <p class="farm">Finca El Mirador · Pitalito, Huila</p>
+        <p class="notes">Panela, mandarina, cuerpo sedoso.</p>
+        <div class="specs"><span>Natural</span><span>Tueste medio</span><span>1.750 msnm</span><span>Catación 86.5</span></div>
+      </div>
+      <div class="right"><span class="p">$30.000<small>COP / 250 G</small></span><button>+ Al pedido</button></div>
+    </article>
+
+    <article class="lot">
+      <span class="big">NARIÑO<br>GEISHA</span>
+      <div class="mid">
+        <p class="farm">Finca La Esperanza · Buesaco, Nariño</p>
+        <p class="notes">Jazmín, bergamota, miel de caña.</p>
+        <div class="specs"><span>Lavado</span><span>Tueste claro</span><span>1.950 msnm</span><span>Catación 88.0</span></div>
+      </div>
+      <div class="right"><span class="p">$32.000<small>COP / 250 G</small></span><button>+ Al pedido</button></div>
+    </article>
+
+    <article class="lot">
+      <span class="big">TOLIMA<br>CARBONIC</span>
+      <div class="mid">
+        <p class="farm">Finca La Esperanza · Planadas, Tolima</p>
+        <p class="notes">Fresa, cacao, final balsámico.</p>
+        <div class="specs"><span>Carbonic</span><span>Tueste medio-claro</span><span>1.680 msnm</span><span>Catación 85.0</span></div>
+      </div>
+      <div class="right"><span class="p">$24.000<small>COP / 250 G</small></span><button>+ Al pedido</button></div>
+    </article>
+  </section>
+
+  <section class="statement">
+    <p>El café que <em>se nombra</em> es el café que se respeta.</p>
+    <div class="steps">
+      <div><b>PASO 01</b><h4>Pides</h4><p>Eliges lote y cantidad. Sin registro, sin formularios eternos.</p></div>
+      <div><b>PASO 02</b><h4>Pagas</h4><p>Te enviamos el dato PSE y confirmamos tu pedido a mano.</p></div>
+      <div><b>PASO 03</b><h4>Tostamos</h4><p>El martes. Tu bolsa sale con su ficha de tueste impresa.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 COFFEEPROYECT</span>
+    <span>BOGOTÁ — COLOMBIA</span>
+    <span>HOLA@COFFEEPROYECT.CO</span>
+  </footer>
+</div>
+</body>
+</html>

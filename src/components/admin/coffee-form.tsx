@@ -22,7 +22,7 @@ const ROAST_OPTIONS = [
 ];
 
 const selectClasses =
-  "h-9 w-full rounded-lg border border-input bg-background px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
+  "h-9 w-full border-2 border-foreground bg-background px-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
 
 interface CoffeeFormProps {
   mode: "create" | "edit";
@@ -127,10 +127,10 @@ export function CoffeeForm({ mode, coffee, onDone }: CoffeeFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <div>
-        <h2 className="text-lg font-semibold">
+        <h2 className="font-display text-2xl uppercase">
           {mode === "create" ? "Nuevo café" : `Editar: ${coffee?.name ?? ""}`}
         </h2>
-        <p className="mt-0.5 text-sm text-muted-foreground">
+        <p className="mt-0.5 font-mono text-xs text-muted-foreground">
           {mode === "create"
             ? "Los campos marcados con * son obligatorios (el backend los valida)."
             : "Productor, finca y stock no son editables aquí: el backend los conserva. El stock se ajusta desde «Stock»."}

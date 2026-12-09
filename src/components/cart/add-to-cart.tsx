@@ -34,10 +34,16 @@ export function AddToCart({ coffeeId, coffeeName }: { coffeeId: string; coffeeNa
   return (
     <div className="mt-3 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-muted-foreground">Cantidad</span>
+        <span className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+          Cantidad
+        </span>
         <QuantityStepper value={quantity} onChange={setQuantity} label={coffeeName} max={20} />
       </div>
-      <Button className="w-full" onClick={handleAdd} disabled={add.isPending}>
+      <Button
+        className="w-full border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
+        onClick={handleAdd}
+        disabled={add.isPending}
+      >
         {added ? "Agregado ✓" : add.isPending ? "Agregando…" : "Agregar al carrito"}
       </Button>
       {add.isError && (

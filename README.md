@@ -4,6 +4,15 @@ Frontend de [CoffeeProyect](https://github.com/bfprietoc/CoffeeProyect) — tien
 
 ## Estado
 
+**Rediseño visual mural ✅** (rama `feat/mural-fase-0`) — identidad
+zine×lab basada en la demo 32 del showroom (`public/landings/`): paleta
+paper/ink + acentos zine en hex exactos, fuentes Anton/Karla/Caveat/
+Space Mono vía `next/font`, primitives (`Sticker`, `Tape`, `DoodleLink`,
+`Marquee`, `BeanField`, `RoastCurve`), curva de tueste scrollytelling en
+el hero con captura de rueda, y granos de fondo que se tuestean con la
+curva. Detalle y fases: [MURAL_DESIGN_PLAN.md](./MURAL_DESIGN_PLAN.md).
+Release pendiente: **v1.3.0** (breaking visual).
+
 **Release `v1.2.5` en `main`** (2026-12-03) — `develop` = `main` en ambos repos.
 **Login con Google ✅** (verificado en vivo + cableado en producción wake-agent).
 **Flujo de pago manual ✅** — los pagos se confirman a mano vía Rappi Link PSE:
@@ -32,7 +41,7 @@ Plan completo de features y fases: [FRONTEND_PLAN.md](./FRONTEND_PLAN.md).
 - Next.js (App Router) + TypeScript
 - Tailwind CSS
 - TanStack Query (server state) / Zustand (client state)
-- Vitest + Testing Library (148 tests), Playwright E2E (19 tests)
+- Vitest + Testing Library (193 tests), Playwright E2E (19 tests)
 
 ## Desarrollo
 

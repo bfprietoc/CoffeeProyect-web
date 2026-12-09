@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 — Zine collage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f5f0e0; --ink:#1d1a14; --pink:#f0567a; --blue:#3457d5; --yellow:#f5c531; --orange:#f0762b; --green:#3f8f5f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Karla",sans-serif; overflow-x:hidden;
+    background-image:radial-gradient(rgba(29,26,20,.05) 1.2px, transparent 1.2px); background-size:22px 22px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; position:relative; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:22px 0; }
+  .brand { font-family:"Anton",sans-serif; font-size:26px; text-transform:uppercase; letter-spacing:.02em;
+    background:var(--ink); color:var(--bg); padding:8px 16px; transform:rotate(-2deg); display:inline-block; }
+  nav .links { display:flex; gap:8px; }
+  nav a { font-weight:700; font-size:13px; text-transform:uppercase; text-decoration:none; color:var(--ink);
+    border:2px solid var(--ink); padding:6px 13px; background:#fff; box-shadow:3px 3px 0 var(--ink); }
+  nav a:nth-child(2) { transform:rotate(1.5deg); background:var(--yellow); }
+  nav a:nth-child(3) { transform:rotate(-1deg); background:var(--pink); color:#fff; }
+
+  .hero { padding:60px 0 30px; position:relative; }
+  .hero h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.9; letter-spacing:.005em;
+    font-size:clamp(56px,10vw,140px); }
+  .hero h1 .l1 { display:block; }
+  .hero h1 .l2 { display:block; color:var(--pink); -webkit-text-stroke:2.5px var(--ink); text-shadow:5px 5px 0 var(--ink); transform:rotate(-1.5deg); margin:6px 0; }
+  .hero h1 .l3 { display:block; background:var(--blue); color:#fff; padding:0 16px; display:inline-block; transform:rotate(.8deg); text-shadow:none; -webkit-text-stroke:0; }
+  .hand { font-family:"Caveat",cursive; font-size:26px; font-weight:700; color:var(--orange); transform:rotate(-4deg); display:inline-block; margin-top:26px; }
+  .hero p { max-width:44ch; margin-top:14px; font-size:17px; line-height:1.6; font-weight:500; }
+  .doodle { position:absolute; border:2.5px solid var(--ink); background:var(--yellow); padding:10px 16px;
+    font-weight:700; font-size:13px; text-transform:uppercase; box-shadow:4px 4px 0 var(--ink); }
+  .d1 { top:10px; right:0; transform:rotate(6deg); background:var(--green); color:#fff; }
+  .d2 { top:150px; right:60px; transform:rotate(-5deg); }
+
+  .marquee { border-top:2.5px solid var(--ink); border-bottom:2.5px solid var(--ink); background:var(--ink); color:var(--bg);
+    padding:10px 0; font-family:"Anton",sans-serif; font-size:16px; text-transform:uppercase; letter-spacing:.1em;
+    white-space:nowrap; overflow:hidden; margin:40px 0 0; }
+  .marquee span { margin:0 28px; }
+  .marquee .p { color:var(--yellow); }
+
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; padding:56px 0; }
+  .post { background:#fff; border:2.5px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:20px; position:relative; }
+  .post:nth-child(1) { transform:rotate(-1.6deg); }
+  .post:nth-child(2) { transform:rotate(1.2deg) translateY(14px); }
+  .post:nth-child(3) { transform:rotate(-.8deg); }
+  .post:hover { transform:rotate(0) translateY(-3px); box-shadow:9px 9px 0 var(--ink); transition:all .12s; }
+  .post .tape { position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-2deg); width:90px; height:26px;
+    background:rgba(240,198,49,.75); border:1px solid rgba(29,26,20,.15); }
+  .post .sticker { position:absolute; top:-16px; right:-14px; width:58px; height:58px; border-radius:50%;
+    background:var(--pink); color:#fff; border:2.5px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    font-family:"Anton",sans-serif; font-size:13px; text-transform:uppercase; transform:rotate(10deg); text-align:center; line-height:1; }
+  .post h3 { font-family:"Anton",sans-serif; font-size:26px; text-transform:uppercase; margin:12px 0 4px; line-height:1; }
+  .post .sub { font-size:12px; font-weight:700; text-transform:uppercase; color:#8a8272; letter-spacing:.06em; }
+  .post .notes { margin-top:14px; font-style:italic; font-size:15px; border-top:2px dashed var(--ink); padding-top:12px; }
+  .post .foot { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .post .price { font-family:"Anton",sans-serif; font-size:28px; }
+  .post .price small { font-family:"Karla",sans-serif; font-size:11px; font-weight:700; color:#8a8272; }
+  .post button { font-family:"Karla",sans-serif; font-weight:700; font-size:13px; text-transform:uppercase; cursor:pointer;
+    background:var(--blue); color:#fff; border:2.5px solid var(--ink); padding:8px 14px; box-shadow:3px 3px 0 var(--ink); }
+  .post button:hover { background:var(--orange); }
+
+  .how { display:flex; gap:22px; padding:20px 0 70px; flex-wrap:wrap; }
+  .how div { flex:1; min-width:240px; border:2.5px solid var(--ink); background:var(--bg); padding:20px; position:relative; box-shadow:5px 5px 0 var(--ink); }
+  .how div:nth-child(2) { background:var(--yellow); }
+  .how div:nth-child(3) { background:var(--pink); color:#fff; }
+  .how b { font-family:"Anton",sans-serif; font-size:18px; text-transform:uppercase; display:block; margin-bottom:8px; }
+  .how p { font-size:14.5px; line-height:1.55; font-weight:500; }
+
+  footer { border-top:2.5px solid var(--ink); padding:24px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-weight:700; font-size:12.5px; text-transform:uppercase; }
+  @media (max-width:880px){ .grid{grid-template-columns:1fr;} .doodle{display:none;} .post{transform:none !important;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect</span>
+    <span class="links"><a href="#">Catálogo</a><a href="#">Finca</a><a href="#">Carrito (0)</a></span>
+  </nav>
+
+  <section class="hero">
+    <span class="doodle d1">¡Nuevo lote! ☕</span>
+    <span class="doodle d2">Tostado los martes</span>
+    <h1><span class="l1">Café</span><span class="l2">con oficio,</span><span class="l3">no con humo</span></h1>
+    <span class="hand">← directo de la finca, sin intermediarios</span>
+    <p>Fincas verificadas, tueste bajo pedido y notas de cata honestas. Si no suena bien, no lo tostamos. Así de simple.</p>
+  </section>
+
+  <div class="marquee">
+    <span>✦ HUILA NATURAL CATURRA — $30.000</span><span class="p">✦ NARIÑO GEISHA — $32.000</span><span>✦ TOLIMA CARBONIC — $24.000</span><span class="p">✦ PAGO PSE</span><span>✦ ENVÍOS A TODA COLOMBIA</span>
+  </div>
+
+  <section class="grid">
+    <article class="post">
+      <span class="tape"></span><span class="sticker">top<br>venta</span>
+      <h3>Huila Caturra</h3>
+      <span class="sub">Lote 01 · Natural · 1.750 msnm</span>
+      <p class="notes">«Panela, mandarina y un cuerpo que abraza.» — taza 86.5</p>
+      <div class="foot"><span class="price">$30.000 <small>/250g</small></span><button>+ pedido</button></div>
+    </article>
+    <article class="post">
+      <span class="tape"></span>
+      <h3>Nariño Geisha</h3>
+      <span class="sub">Lote 02 · Lavado · 1.950 msnm</span>
+      <p class="notes">«Jazmín y bergamota. El café evento.» — taza 88.0</p>
+      <div class="foot"><span class="price">$32.000 <small>/250g</small></span><button>+ pedido</button></div>
+    </article>
+    <article class="post">
+      <span class="tape"></span><span class="sticker" style="background:var(--green)">raro<br>sabroso</span>
+      <h3>Tolima Carbonic</h3>
+      <span class="sub">Lote 03 · Carbonic · 1.680 msnm</span>
+      <p class="notes">«Fresa, cacao y un final que no viste venir.» — taza 85.0</p>
+      <div class="foot"><span class="price">$24.000 <small>/250g</small></span><button>+ pedido</button></div>
+    </article>
+  </section>
+
+  <section class="how">
+    <div><b>01 · Pides</b><p>Armás tu pedido en la web o por WhatsApp. Sin registro obligatorio.</p></div>
+    <div><b>02 · Pagás</b><p>Te enviamos el dato PSE. Guardás el comprobante y listo.</p></div>
+    <div><b>03 · Tostamos</b><p>El martes siguiente tu café sale del tostador. 72 horas y en camino.</p></div>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>Hecho a mano en Bogotá</span>
+  </footer>
+</div>
+</body>
+</html>

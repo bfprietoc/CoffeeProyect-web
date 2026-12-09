@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useSession } from "@/lib/auth/use-session";
 import { useMe } from "@/lib/query/cart";
 import { Button } from "@/components/ui/button";
+import { DoodleLink } from "@/components/ui/doodle-link";
 import { CartButton } from "@/components/cart/cart-button";
 
 /** Acciones del header: carrito + (invitado | usuario logueado). */
@@ -15,33 +15,29 @@ export function HeaderActions() {
     <>
       <CartButton />
       {isAuthenticated ? (
-        <div className="flex items-center gap-2">
-          <Link
-            href="/account"
-            className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
+        <div className="flex items-center gap-2 sm:gap-3">
+          <DoodleLink href="/account" tone="yellow" tilt={1}>
             Mi cuenta
-          </Link>
-          <Link
-            href="/orders"
-            className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
+          </DoodleLink>
+          <DoodleLink href="/orders" tone="green" tilt={-1} className="hidden sm:inline-flex">
             Mis pedidos
-          </Link>
-          <span className="hidden text-sm text-muted-foreground sm:inline">
+          </DoodleLink>
+          <span className="hidden text-sm text-muted-foreground lg:inline">
             Hola, {me.data?.name ?? "…"}
           </span>
-          <Button variant="ghost" size="sm" onClick={logout}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={logout}
+            className="border-2 border-foreground font-bold uppercase"
+          >
             Salir
           </Button>
         </div>
       ) : (
-        <Link
-          href="/login"
-          className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        >
+        <DoodleLink href="/login" tone="ink" tilt={1}>
           Ingresar
-        </Link>
+        </DoodleLink>
       )}
     </>
   );

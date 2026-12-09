@@ -111,7 +111,7 @@ function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">Crear cuenta</h1>
+      <h1 className="font-display text-2xl uppercase">Crear cuenta</h1>
       <p className="text-sm text-muted-foreground">
         Haz seguimiento de tus pedidos y guarda tus direcciones.
       </p>
@@ -188,7 +188,7 @@ function RegisterForm() {
         ¿Ya tienes cuenta?{" "}
         <Link
           href="/login"
-          className="font-medium text-foreground transition-colors hover:text-primary"
+          className="font-bold text-zine-orange underline-offset-4 transition-colors hover:underline"
         >
           Inicia sesión
         </Link>

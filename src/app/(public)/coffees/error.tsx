@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -20,17 +22,17 @@ export default function CoffeesError({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold tracking-tight">Catálogo</h1>
-      <div className="mt-10 rounded-lg border bg-card p-10 text-center">
-        <p className="font-medium">No pudimos cargar el catálogo.</p>
+      <h1 className="font-display text-3xl uppercase">Catálogo</h1>
+      <div className="mt-10 border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard">
+        <p className="font-display text-xl uppercase">No pudimos cargar el catálogo.</p>
         <p className="mt-1 text-sm text-muted-foreground">
           El servidor no responde o devolvió una respuesta inesperada.
         </p>
         <div className="mt-4 flex justify-center gap-3">
           <Button onClick={reset}>Reintentar</Button>
-          <Button variant="outline" render={<Link href="/" />}>
+          <Link href="/" className={cn(buttonVariants({ variant: "outline" }), "border-2 border-foreground font-bold uppercase")}>
             Ir a la portada
-          </Button>
+          </Link>
         </div>
       </div>
     </div>

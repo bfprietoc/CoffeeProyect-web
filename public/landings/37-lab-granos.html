@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>37 — Lab × Granos (bitácora con tambor de fondo)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f2efe6; --ink:#23211b; --line:#23211b; --blue:#2244aa; --red:#bb3322; --muted:#78735f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"IBM Plex Mono",monospace; position:relative; }
+  #beans { position:fixed; inset:0; width:100%; height:100%; opacity:.16; pointer-events:none; z-index:0; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:2; }
+
+  .doc-head { border:2px solid var(--line); margin-top:28px; background:rgba(255,255,255,.65); }
+  .doc-head .top { display:flex; justify-content:space-between; border-bottom:2px solid var(--line); padding:13px 20px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .doc-head .title-row { padding:36px 20px 26px; }
+  .doc-head h1 { font-size:clamp(28px,4.6vw,52px); font-weight:700; letter-spacing:-.02em; line-height:1.06; text-transform:uppercase; }
+  .doc-head h1 .o { color:var(--blue); }
+  .doc-head .sub { margin-top:14px; font-family:"Inter",sans-serif; font-size:13.5px; color:var(--muted); max-width:66ch; line-height:1.7; }
+  .doc-head .fields { display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--line); }
+  .doc-head .fields div { padding:12px 20px; border-right:2px solid var(--line); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+  .doc-head .fields div:last-child { border-right:0; }
+  .doc-head .fields b { display:block; color:var(--ink); font-size:13px; margin-top:5px; font-weight:600; }
+  .stamp { display:inline-block; border:2.5px solid var(--red); color:var(--red); padding:8px 18px; font-size:12px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.2em; transform:rotate(-3deg); margin-top:16px; background:var(--bg); }
+
+  .sheet { border:2px solid var(--line); background:rgba(255,255,255,.7); margin:30px 0 20px; }
+  .sheet .s-head { display:grid; grid-template-columns:auto 1fr auto auto; gap:20px; align-items:center; padding:20px 24px; }
+  .sheet .code { border:2px solid var(--line); padding:8px 12px; font-weight:700; font-size:13px; background:var(--bg); }
+  .sheet h3 { font-size:19px; font-weight:700; letter-spacing:-.01em; }
+  .sheet h3 small { display:block; font-size:10.5px; font-weight:400; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-top:4px; }
+  .sheet .price { font-size:20px; font-weight:700; }
+  .sheet .price small { font-size:10px; color:var(--muted); display:block; text-align:right; letter-spacing:.1em; }
+  .sheet .add { border:2px solid var(--line); background:var(--ink); color:var(--bg); font-family:inherit; font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.12em; padding:10px 16px; cursor:pointer; }
+  .sheet .add:hover { background:var(--blue); border-color:var(--blue); }
+  .sheet .s-body { border-top:1px dashed var(--line); display:grid; grid-template-columns:repeat(5,1fr); }
+  .sheet .s-body div { padding:12px 24px 14px; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); border-right:1px dashed var(--line); }
+  .sheet .s-body div:last-child { border-right:0; }
+  .sheet .s-body b { display:block; color:var(--ink); font-size:12px; margin-top:5px; text-transform:none; letter-spacing:0; font-weight:500; }
+  .sheet .notes-line { border-top:1px dashed var(--line); padding:12px 24px; font-size:12.5px; font-style:italic; color:var(--muted); }
+  .sheet .notes-line::before { content:"notas → "; font-style:normal; font-weight:700; color:var(--red); text-transform:uppercase; font-size:10px; letter-spacing:.14em; }
+  .sheet.out { opacity:.55; } .sheet.out .add { background:transparent; color:var(--red); border-color:var(--red); }
+  .sheet.out .s-body div b.low { color:var(--red); }
+
+  footer { border-top:2px solid var(--line); padding:20px 0 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+  @media (max-width:860px){
+    .doc-head .fields{grid-template-columns:1fr 1fr;} .doc-head .fields div{border-bottom:2px solid var(--line);}
+    .sheet .s-head{grid-template-columns:1fr;gap:12px;} .sheet .price small{text-align:left;}
+    .sheet .s-body{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<canvas id="beans"></canvas>
+<div class="wrap">
+
+  <div class="doc-head">
+    <div class="top"><span>REGISTRO DE TOSTIÓN — CP/2026</span><span>DOC. 014 · REV. C</span></div>
+    <div class="title-row">
+      <h1>Bitácora del <span class="o">tostador</span> — con tambor de fondo</h1>
+      <p class="sub">Catálogo vivo con los datos del backend real (seed.sql → GET /api/coffees). El fondo son granos dibujados en canvas que huyen de tu cursor: la bitácora, pero se mueve.</p>
+      <span class="stamp">● 5 lotes · stock en vivo</span>
+    </div>
+    <div class="fields">
+      <div>Origen<b>Cauca · Valle · Huila · Nariño · Antioquia</b></div>
+      <div>Productores<b>5 registrados</b></div>
+      <div>Formatos<b>250 / 340 / 500 g</b></div>
+      <div>Pago<b>PSE manual</b></div>
+    </div>
+  </div>
+
+  <div id="sheets" style="padding-bottom:30px"></div>
+
+  <footer>
+    <span>© 2026 CoffeeProyect — Bogotá</span>
+    <span>demo 37 · lab × granos</span>
+    <span>Registro CP/2026</span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+makeBeanField(document.getElementById("beans"), 160);
+
+const sheets = document.getElementById("sheets");
+CATALOG.forEach((c, i) => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "sheet" + (avail ? "" : " out");
+  el.innerHTML = `
+    <div class="s-head">
+      <span class="code">L-${String(i+1).padStart(2,"0")}</span>
+      <h3>${c.name}<small>${c.farm} · ${c.region} · ${c.producer}</small></h3>
+      <span class="price">${fmtCOP(c.price_cents)}<small>COP / ${c.grams} g</small></span>
+      <button class="add">${avail ? "+ Al pedido" : "Waitlist"}</button>
+    </div>
+    <div class="s-body">
+      <div>Proceso<b>${processEs(c.process)}</b></div>
+      <div>Tueste<b>${roastEs(c.roast)}</b></div>
+      <div>Finca<b>${c.farm}</b></div>
+      <div>Formato<b>${c.grams} g</b></div>
+      <div>Stock<b class="${c.stock <= 8 ? "low" : ""}">${avail ? c.stock + " bolsas" : "AGOTADO"}</b></div>
+    </div>
+    <p class="notes-line">${c.notes.join(", ")}</p>`;
+  sheets.appendChild(el);
+});
+</script>
+</body>
+</html>

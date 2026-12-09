@@ -13,11 +13,11 @@ export function CartButton() {
     <Link
       href="/cart"
       aria-label={`Carrito, ${count} ${count === 1 ? "artículo" : "artículos"}`}
-      className="relative rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="relative inline-flex items-center border-[2.5px] border-foreground bg-primary p-2 text-primary-foreground shadow-[3px_3px_0_var(--zine-pink)] transition-all motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] motion-safe:hover:shadow-[1.5px_1.5px_0_var(--zine-pink)]"
     >
-      <ShoppingCart className="size-5" aria-hidden />
+      <ShoppingCart className="size-4" aria-hidden />
       {count > 0 && (
-        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+        <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-foreground bg-zine-pink px-1 font-mono text-[10px] font-bold text-white">
           {count}
         </span>
       )}

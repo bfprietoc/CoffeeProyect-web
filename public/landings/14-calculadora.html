@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 — Calculadora de preparación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#101418; --panel:#171d23; --ink:#e9e4d8; --muted:#8b95a0; --line:#2a333c; --amber:#e8a33d; --water:#4a90c2; --coffee:#a05c2c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Archivo",sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--line); }
+  .brand { font-weight:900; font-size:15px; text-transform:uppercase; letter-spacing:.04em; }
+  nav a { color:var(--muted); text-decoration:none; font-size:13px; margin-left:22px; }
+  nav a:hover { color:var(--amber); }
+
+  .head { padding:54px 0 30px; }
+  .head h1 { font-weight:900; font-size:clamp(32px,5vw,58px); letter-spacing:-.03em; line-height:1.02; }
+  .head h1 span { color:var(--amber); }
+  .head p { margin-top:14px; color:var(--muted); max-width:54ch; line-height:1.7; font-size:15px; }
+
+  .methods { display:flex; gap:10px; flex-wrap:wrap; padding:26px 0 34px; }
+  .methods button { font-family:"Space Mono",monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:.08em;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:11px 20px; cursor:pointer; border-radius:8px; transition:all .15s; }
+  .methods button:hover { border-color:var(--amber); }
+  .methods button.on { background:var(--amber); color:#101418; border-color:var(--amber); font-weight:700; }
+
+  .lab { display:grid; grid-template-columns:1fr 1fr; gap:26px; padding-bottom:70px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .card h3 { font-size:12px; font-family:"Space Mono",monospace; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); margin-bottom:20px; }
+
+  .dose { display:flex; align-items:baseline; gap:14px; }
+  .dose input[type=range] { flex:1; accent-color:var(--amber); }
+  .dose .g { font-family:"Space Mono",monospace; font-size:30px; font-weight:700; min-width:110px; text-align:right; }
+  .dose .g small { font-size:12px; color:var(--muted); font-weight:400; }
+
+  .results { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px; }
+  .res { border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .res .k { font-family:"Space Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+  .res .v { font-family:"Space Mono",monospace; font-size:24px; font-weight:700; margin-top:8px; }
+  .res .v small { font-size:12px; color:var(--muted); font-weight:400; }
+  .res.water .v { color:var(--water); }
+  .res.coffee .v { color:var(--coffee); }
+
+  .steps { margin-top:26px; border-top:1px solid var(--line); padding-top:20px; }
+  .steps li { list-style:none; display:flex; gap:14px; padding:10px 0; font-size:14px; line-height:1.55; color:#c9c3b6; }
+  .steps li b { font-family:"Space Mono",monospace; color:var(--amber); font-size:12px; min-width:52px; }
+
+  .glass { position:relative; height:340px; display:flex; align-items:flex-end; justify-content:center; }
+  .glass .cup { position:relative; width:170px; height:250px; border:2px solid var(--line); border-top:none;
+    border-radius:0 0 26px 26px; overflow:hidden; background:rgba(255,255,255,.02); }
+  .glass .fill { position:absolute; bottom:0; left:0; right:0; height:0%; transition:height .5s cubic-bezier(.2,.8,.3,1); }
+  .glass .fill .w { position:absolute; inset:0; background:linear-gradient(180deg, rgba(74,144,194,.75), rgba(74,144,194,.45)); }
+  .glass .fill .c { position:absolute; inset:0; background:linear-gradient(180deg, rgba(160,92,44,.85), rgba(90,48,22,.95)); opacity:0; transition:opacity 1.2s; }
+  .glass .ml { position:absolute; right:14px; top:50%; transform:translateY(-50%); font-family:"Space Mono",monospace;
+    font-size:10px; color:var(--muted); text-align:right; line-height:3.6; }
+  .glass .pour { position:absolute; top:0; left:50%; transform:translateX(-50%); width:5px; height:0;
+    background:linear-gradient(180deg, var(--water), transparent); border-radius:3px; transition:height .4s; }
+  .glass-caption { text-align:center; font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); margin-top:14px; letter-spacing:.1em; text-transform:uppercase; }
+
+  footer { border-top:1px solid var(--line); padding:26px 0 44px; display:flex; justify-content:space-between;
+    font-family:"Space Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); flex-wrap:wrap; gap:8px; }
+  @media (max-width:880px){ .lab{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect · Laboratorio</span>
+    <span><a href="#">Catálogo</a><a href="#">Finca</a><a href="#">Cuenta</a></span>
+  </nav>
+
+  <section class="head">
+    <h1>Tu café, <span>medido.</span></h1>
+    <p>Elige tu método, mueve la dosis y la calculadora te da agua, molienda y tiempos. La misma tabla que usamos en catación — adaptada a tu taza.</p>
+  </section>
+
+  <div class="methods" id="methods">
+    <button data-m="v60" class="on">V60</button>
+    <button data-m="chemex">Chemex</button>
+    <button data-m="aeropress">Aeropress</button>
+    <button data-m="prensa">Prensa francesa</button>
+    <button data-m="espresso">Espresso</button>
+  </div>
+
+  <section class="lab">
+    <div class="card">
+      <h3>Dosis de café</h3>
+      <div class="dose">
+        <input type="range" id="grams" min="10" max="60" step="1" value="15">
+        <span class="g"><span id="g-out">15</span><small> g</small></span>
+      </div>
+      <div class="results">
+        <div class="res water"><div class="k">Agua</div><div class="v"><span id="water-out">250</span><small> ml</small></div></div>
+        <div class="res"><div class="k">Ratio</div><div class="v" id="ratio-out">1:16.7</div></div>
+        <div class="res coffee"><div class="k">Molienda</div><div class="v" style="font-size:16px" id="grind-out">Media-fina</div></div>
+        <div class="res"><div class="k">Temp. agua</div><div class="v"><span id="temp-out">94</span><small> °C</small></div></div>
+      </div>
+      <div class="steps"><ul id="steps"></ul></div>
+    </div>
+
+    <div class="card">
+      <h3>Vista de la receta</h3>
+      <div class="glass">
+        <div class="pour" id="pour"></div>
+        <div class="cup">
+          <div class="fill" id="fill"><div class="w"></div><div class="c" id="coffeeFill"></div></div>
+          <div class="ml"><span id="ml-top">250</span><br>—<br>—<br><span id="ml-bot">0</span></div>
+        </div>
+      </div>
+      <p class="glass-caption" id="cap">Agua: 250 ml · Café: 15 g · Ratio 1:16.7</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>Recetas de catación — ed. 14</span>
+    <span>Bogotá · 1.040 msnm</span>
+  </footer>
+</div>
+
+<script>
+const recipes = {
+  v60:       { name:"V60", ratio:16.7, grind:"Media-fina", temp:94, steps:[
+    ["0:00","Enjuaga el filtro con agua caliente y desecha esa agua."],
+    ["0:30","Pre-infusión: el doble del peso del café en agua, 30 s en espiral."],
+    ["1:00","Verte en tres etapas hasta el peso total de agua."],
+    ["2:30","Drenaje completo; la cama debe quedar plana."]]},
+  chemex:    { name:"Chemex", ratio:15, grind:"Media-gruesa", temp:96, steps:[
+    ["0:00","Enjuaga el filtro (el doble lado) y precalienta la jarra."],
+    ["0:45","Pre-infusión 45 s con el doble del peso del café."],
+    ["1:30","Verte en espiral lenta manteniendo el nivel."],
+    ["4:00","Drenaje; retire el filtro apenas termine."]]},
+  aeropress: { name:"Aeropress", ratio:13, grind:"Fina-media", temp:88, steps:[
+    ["0:00","Café dentro, agua hasta el filtro (inmersión total)."],
+    ["1:00","Revuelve suavemente 3 veces."],
+    ["2:00","Tapa y espera; no presiones aún."],
+    ["3:30","Presiona suave 20-30 s hasta oír el silbido."]]},
+  prensa:    { name:"Prensa francesa", ratio:12, grind:"Gruesa", temp:95, steps:[
+    ["0:00","Todo el agua de una vez sobre el café."],
+    ["4:00","Rompe la costra y retira la espuma."],
+    ["5:00","Coloca el émbolo sin presionar, deja reposar."],
+    ["6:00","Sirve despacio o pasa a otra jarra."]]},
+  espresso:  { name:"Espresso", ratio:2, grind:"Muy fina", temp:93, steps:[
+    ["—","Dosis 18 g → rendimos 36 ml (1:2) en 25-30 s."],
+    ["0:00","Tamiza, nivela y talla con 15 kg de presión."],
+    ["0:05","Primeros gotas oscuras: ahí empieza la extracción."],
+    ["0:28","Corta: si sabe amargo seco, muele más grueso."]]},
+};
+
+const grams = document.getElementById("grams");
+const $ = id => document.getElementById(id);
+let method = "v60";
+
+function render(){
+  const r = recipes[method];
+  const g = +grams.value;
+  let water = Math.round(g * r.ratio);
+  if (method === "espresso") water = Math.round(g * 2);
+  $("g-out").textContent = g;
+  $("water-out").textContent = water;
+  $("ratio-out").textContent = "1:" + (water/g).toFixed(1);
+  $("grind-out").textContent = r.grind;
+  $("temp-out").textContent = r.temp;
+  $("cap").textContent = `Agua: ${water} ml · Café: ${g} g · Ratio 1:${(water/g).toFixed(1)}`;
+  $("ml-top").textContent = water;
+  $("steps").innerHTML = r.steps.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join("");
+
+  // vaso: llenar proporcional
+  const pct = Math.min(88, (water / 400) * 100);
+  $("fill").style.height = pct + "%";
+  $("ml-bot").textContent = "0";
+  // chorro + café
+  $("pour").style.height = "60px";
+  setTimeout(() => { $("pour").style.height = "0"; }, 700);
+  $("coffeeFill").style.opacity = "0";
+  setTimeout(() => { $("coffeeFill").style.opacity = "1"; }, 500);
+}
+
+document.querySelectorAll("#methods button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#methods button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    method = b.dataset.m;
+    if (method === "espresso"){ grams.min = 14; grams.max = 22; grams.value = 18; }
+    else { grams.min = 10; grams.max = 60; grams.value = method === "prensa" ? 30 : method === "aeropress" ? 15 : 15; }
+    render();
+  };
+});
+grams.oninput = render;
+render();
+</script>
+</body>
+</html>

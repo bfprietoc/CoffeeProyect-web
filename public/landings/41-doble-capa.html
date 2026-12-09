@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>41 — Crema × Granos × Lab (hero doble con ficha técnica)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f2efe6; --ink:#23211b; --line:#23211b; --blue:#2244aa; --red:#bb3322; --muted:#78735f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"IBM Plex Mono",monospace; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  .hero { position:relative; border-bottom:2px solid var(--line); overflow:hidden; min-height:64vh; display:flex; align-items:center; }
+  #gl, #beans { position:absolute; inset:0; width:100%; height:100%; }
+  #beans { opacity:.8; }
+  .hero .doc { position:relative; z-index:2; padding:56px 0; }
+  .hero .k { font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--red);
+    border:2px solid var(--red); display:inline-block; padding:6px 14px; transform:rotate(-2deg); background:var(--bg); }
+  .hero h1 { font-family:"Fraunces",serif; font-weight:600; font-size:clamp(34px,5.6vw,66px); line-height:1.04; margin-top:20px;
+    text-shadow:0 1px 26px rgba(242,239,230,.85); max-width:18ch; }
+  .hero h1 em { font-style:italic; font-weight:300; }
+  .hero p { margin-top:16px; max-width:52ch; font-family:"Inter",sans-serif; font-size:13.5px; line-height:1.7;
+    background:rgba(242,239,230,.88); border:1px solid var(--line); padding:12px 16px; }
+
+  .spec { margin:40px 0; border:2px solid var(--line); background:rgba(255,255,255,.65); }
+  .spec .head { padding:13px 20px; border-bottom:2px solid var(--line); display:flex; justify-content:space-between;
+    font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+  .cell { border-right:1px dashed var(--line); border-bottom:1px dashed var(--line); padding:22px; }
+  .cell .top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .cell h3 { font-size:16px; font-weight:700; line-height:1.3; }
+  .cell .id { font-size:10.5px; color:var(--blue); font-weight:700; white-space:nowrap; }
+  .cell .farm { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; margin-top:5px; }
+  .cell dl { margin-top:14px; font-size:11.5px; }
+  .cell dl div { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dotted rgba(35,33,27,.25); }
+  .cell dt { color:var(--muted); text-transform:uppercase; font-size:9.5px; letter-spacing:.1em; align-self:center; }
+  .cell dd { font-weight:500; }
+  .cell .notes { margin-top:12px; font-style:italic; font-size:12.5px; color:var(--muted); }
+  .cell .foot { margin-top:14px; display:flex; justify-content:space-between; align-items:center; }
+  .cell .p { font-weight:700; font-size:18px; }
+  .cell button { border:2px solid var(--line); background:var(--ink); color:var(--bg); font-family:inherit; font-size:10.5px;
+    font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding:8px 13px; cursor:pointer; }
+  .cell button:hover { background:var(--blue); border-color:var(--blue); }
+  .cell.out { opacity:.55; } .cell.out button { background:transparent; color:var(--red); border-color:var(--red); }
+  .cell .low { color:var(--red); }
+
+  footer { border-top:2px solid var(--line); padding:18px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="hero">
+  <canvas id="gl"></canvas>
+  <canvas id="beans"></canvas>
+  <div class="wrap">
+    <div class="doc">
+      <span class="k">● Demo 41 — crema + granos + ficha técnica</span>
+      <h1>Fichas técnicas con <em>doble capa viva.</em></h1>
+      <p>Shader de crema + campo de granos detrás del documento. Cada lote abajo es una ficha completa: proceso, tueste, finca, productor, stock y precio — espejo de GET /api/coffees.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="spec">
+    <div class="head"><span>FICHAS — ED. 14 · 2026</span><span>5 LOTES · DATOS REALES</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%">
+    <span>© 2026 CoffeeProyect — Bogotá</span>
+    <span>demo 41 · triple capa</span>
+    <span>Registro CP/2026</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+makeCremaShader(document.getElementById("gl"), { phase: 0.55 });
+makeBeanField(document.getElementById("beans"), 130);
+
+const grid = document.getElementById("grid");
+CATALOG.forEach((c, i) => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "cell" + (avail ? "" : " out");
+  el.innerHTML = `
+    <div class="top"><h3>${c.name}</h3><span class="id">L-${String(i+1).padStart(2,"0")}</span></div>
+    <p class="farm">${c.farm} · ${c.region} · ${c.producer}</p>
+    <dl>
+      <div><dt>Proceso</dt><dd>${processEs(c.process)}</dd></div>
+      <div><dt>Tueste</dt><dd>${roastEs(c.roast)}</dd></div>
+      <div><dt>Formato</dt><dd>${c.grams} g</dd></div>
+      <div><dt>Stock</dt><dd class="${c.stock <= 8 ? "low" : ""}">${avail ? c.stock + " bolsas" : "AGOTADO"}</dd></div>
+    </dl>
+    <p class="notes">« ${c.notes.join(" · ")} »</p>
+    <div class="foot"><span class="p">${fmtCOP(c.price_cents)}</span><button>${avail ? "+ pedido" : "waitlist"}</button></div>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>

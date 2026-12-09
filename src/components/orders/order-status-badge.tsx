@@ -12,5 +12,12 @@ const STATUS_META: Record<OrderStatus, { label: string; variant: "default" | "se
 /** Badge con la etiqueta en español de cada estado del backend. */
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
   const meta = STATUS_META[status];
-  return <Badge variant={meta.variant}>{meta.label}</Badge>;
+  return (
+    <Badge
+      variant={meta.variant}
+      className="border-2 border-foreground font-mono text-[10px] uppercase"
+    >
+      {meta.label}
+    </Badge>
+  );
 }

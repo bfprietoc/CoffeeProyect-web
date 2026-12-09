@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>40 — Zine × Lab × Crema (la fusión completa)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; --green:#3f8f5f; --red:#c0392b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif; overflow-x:hidden; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+
+  .hero { position:relative; min-height:80vh; display:flex; align-items:center; overflow:hidden; border-bottom:3px solid var(--ink); }
+  #gl { position:absolute; inset:0; width:100%; height:100%; opacity:.9; }
+  .hero .content { position:relative; z-index:2; padding:60px 0; }
+  .hero .stamp { display:inline-block; border:2.5px solid var(--red); color:var(--red); background:var(--paper);
+    padding:7px 16px; font-family:"Space Mono",monospace; font-size:11.5px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.18em; transform:rotate(-2.5deg); box-shadow:4px 4px 0 var(--ink); }
+  .hero h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.9; font-size:clamp(50px,9.5vw,128px); margin-top:20px;
+    text-shadow:0 2px 34px rgba(0,0,0,.4); }
+  .hero h1 .l2 { display:inline-block; color:var(--pink); -webkit-text-stroke:2.5px var(--ink); text-shadow:5px 5px 0 var(--ink); transform:rotate(-1.2deg); }
+  .hero h1 .l3 { display:inline-block; background:var(--blue); color:#fff; padding:0 14px; transform:rotate(.7deg); }
+  .hero p { margin-top:24px; max-width:46ch; font-weight:700; font-size:16px; line-height:1.6;
+    background:rgba(245,240,224,.9); border:2.5px solid var(--ink); padding:14px 18px; box-shadow:5px 5px 0 var(--ink); }
+  .hand { font-family:"Caveat",cursive; font-size:24px; font-weight:700; color:var(--orange); transform:rotate(-3deg); display:inline-block; margin-top:18px; }
+
+  .marquee { background:var(--ink); color:var(--paper); padding:11px 0; overflow:hidden; white-space:nowrap;
+    font-family:"Anton",sans-serif; font-size:15.5px; text-transform:uppercase; }
+  .marquee span { margin:0 24px; } .marquee .y { color:var(--yellow); } .marquee .p { color:var(--pink); }
+
+  .board { display:grid; grid-template-columns:1.25fr .75fr; gap:30px; padding:54px 0; align-items:start; }
+
+  .lab { border:2.5px solid var(--ink); background:rgba(255,255,255,.7); box-shadow:7px 7px 0 var(--ink); }
+  .lab .head { display:flex; justify-content:space-between; padding:13px 18px; border-bottom:2.5px solid var(--ink);
+    font-family:"Space Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; background:var(--yellow); }
+  .row { display:grid; grid-template-columns:1fr auto auto; gap:16px; align-items:center; padding:16px 18px; border-bottom:1.5px dashed rgba(29,26,20,.35); }
+  .row:last-child { border-bottom:0; }
+  .row h3 { font-family:"Anton",sans-serif; font-size:17px; text-transform:uppercase; letter-spacing:.01em; }
+  .row .meta { font-family:"Space Mono",monospace; font-size:10px; color:#6f6857; text-transform:uppercase; letter-spacing:.06em; margin-top:3px; }
+  .row .p { font-family:"Anton",sans-serif; font-size:19px; white-space:nowrap; }
+  .row button { font-family:"Karla",sans-serif; font-weight:700; font-size:11.5px; text-transform:uppercase; cursor:pointer;
+    background:var(--green); color:#fff; border:2px solid var(--ink); padding:7px 12px; box-shadow:3px 3px 0 var(--ink); white-space:nowrap; }
+  .row button:hover { background:var(--orange); }
+  .row.out { opacity:.55; } .row.out button { background:#999; }
+
+  .side { display:flex; flex-direction:column; gap:22px; }
+  .note { border:2.5px solid var(--ink); background:#fff; padding:18px; position:relative; box-shadow:5px 5px 0 var(--ink); }
+  .note:nth-child(1){transform:rotate(-1.2deg); background:var(--yellow);}
+  .note:nth-child(2){transform:rotate(1deg);}
+  .note:nth-child(3){transform:rotate(-.6deg); background:#dff0e2;}
+  .note b { font-family:"Anton",sans-serif; font-size:15px; text-transform:uppercase; display:block; margin-bottom:6px; }
+  .note p { font-size:13.5px; line-height:1.6; }
+  .note .tape { position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-2deg); width:76px; height:22px;
+    background:rgba(240,86,122,.5); border:1px solid rgba(29,26,20,.12); }
+
+  footer { border-top:3px solid var(--ink); padding:22px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:12px; text-transform:uppercase; }
+  @media (max-width:900px){ .board{grid-template-columns:1fr;} .note{transform:none !important;} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <canvas id="gl"></canvas>
+  <div class="wrap">
+    <div class="content">
+      <span class="stamp">● Fusión 40 — zine × lab × crema webgl</span>
+      <h1>LA BITÁCORA<br><span class="l2">DEL TOSTADOR,</span><br><span class="l3">PERO PUNK</span></h1>
+      <p>Arriba: la crema WebGL moviéndose con tu cursor. Abajo: la bitácora con los 5 lotes reales — precios de seed.sql, stock en vivo, productores de verdad.</p>
+      <span class="hand">← todo en una sola página, como debe ser</span>
+    </div>
+  </div>
+</div>
+
+<div class="marquee">
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="y">✦</span><span class="p">WUSH WUSH — $ 92.000</span><span>✦</span>
+  <span class="y">HUILA NATURAL — $ 55.000</span><span>✦</span><span class="p">NARIÑO HONEY GESHA — $ 110.000</span><span>✦</span>
+  <span>ANTIOQUIA DARK — AGOTADO</span><span class="y">✦</span><span>PAGO PSE</span><span class="y">✦</span>
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="p">✦</span><span class="y">WUSH WUSH — $ 92.000</span><span>✦</span>
+  <span>HUILA NATURAL — $ 55.000</span><span class="y">✦</span>
+</div>
+
+<div class="wrap">
+  <section class="board">
+    <div class="lab">
+      <div class="head"><span>REGISTRO CP/2026 — CATÁLOGO REAL</span><span>REV. C</span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="side">
+      <div class="note"><span class="tape"></span><b>Datos, no humo</b><p>Precios y stock salen del mismo backend que la app (GET /api/coffees). Si dice 6 bolsas, son 6.</p></div>
+      <div class="note"><span class="tape"></span><b>Pago conversado</b><p>Pides, te enviamos el dato PSE, confirmamos a mano. Sin pasarelas que se coman el margen.</p></div>
+      <div class="note"><span class="tape"></span><b>El agotado también vende</b><p>Antioquia Dark está en 0 — y aun así aparece. La waitlist existe para no perder al que llegó tarde.</p></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%">
+    <span>© 2026 CoffeeProyect</span>
+    <span>demo 40 · la fusión</span>
+    <span>Hecho a mano en Bogotá</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+makeCremaShader(document.getElementById("gl"), { phase: 0.65 });
+
+const rows = document.getElementById("rows");
+CATALOG.forEach((c, i) => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "row" + (avail ? "" : " out");
+  el.innerHTML = `
+    <div><h3>L-${String(i+1).padStart(2,"0")} · ${c.name}</h3>
+    <p class="meta">${processEs(c.process)} · ${roastEs(c.roast)} · ${c.grams} g · ${c.farm}, ${c.region} · ${avail ? c.stock+" uds" : "agotado"}</p></div>
+    <span class="p">${fmtCOP(c.price_cents)}</span>
+    <button>${avail ? "+ pedido" : "waitlist"}</button>`;
+  rows.appendChild(el);
+});
+</script>
+</body>
+</html>

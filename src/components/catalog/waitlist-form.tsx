@@ -51,7 +51,7 @@ export function WaitlistForm({ coffeeId, coffeeName }: WaitlistFormProps) {
 
   if (status === "success") {
     return (
-      <p className="rounded-lg bg-secondary px-4 py-3 text-sm font-medium">
+      <p className="border-2 border-foreground bg-zine-green/15 px-4 py-3 text-sm font-bold shadow-hard-sm">
         ✅ ¡Listo! Te avisaremos cuando {coffeeName} vuelva a estar disponible.
       </p>
     );
@@ -59,7 +59,9 @@ export function WaitlistForm({ coffeeId, coffeeName }: WaitlistFormProps) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2">
-      <Label htmlFor={`waitlist-email-${coffeeId}`}>Correo electrónico</Label>
+      <Label htmlFor={`waitlist-email-${coffeeId}`} className="font-mono text-[10px] font-bold tracking-wider uppercase">
+        Correo electrónico
+      </Label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <Input
           id={`waitlist-email-${coffeeId}`}

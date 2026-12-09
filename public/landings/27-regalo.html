@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>27 — Gift finder (para quién es el regalo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8f3ea; --ink:#2b2318; --muted:#87795f; --line:#e2d8c2; --rose:#b04a5a; --green:#4a6b45; --blue:#3f5d78; --gold:#c99a3a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Karla",sans-serif; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 28px; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:22px 0; }
+  .brand { font-family:"Fraunces",serif; font-weight:600; font-size:19px; }
+  nav a { color:var(--muted); text-decoration:none; font-size:13.5px; margin-left:20px; }
+
+  .head { text-align:center; padding:40px 0 24px; }
+  .head .k { font-size:11.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--rose); font-weight:700; }
+  .head h1 { font-family:"Fraunces",serif; font-weight:400; font-size:clamp(34px,5.5vw,58px); line-height:1.06; margin-top:14px; }
+  .head h1 em { font-style:italic; color:var(--rose); }
+  .head p { margin:16px auto 0; max-width:50ch; color:var(--muted); line-height:1.7; font-size:15px; }
+
+  .picker { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:36px 0; max-width:760px; margin-left:auto; margin-right:auto; }
+  .picker button { display:flex; align-items:center; gap:16px; background:#fff; border:2px solid var(--line); border-radius:16px;
+    padding:20px 22px; cursor:pointer; font-family:inherit; text-align:left; transition:all .15s; }
+  .picker button .ic { font-size:30px; }
+  .picker button b { font-size:16px; display:block; }
+  .picker button span { font-size:12.5px; color:var(--muted); }
+  .picker button:hover { border-color:var(--rose); transform:translateY(-2px); }
+  .picker button.on { border-color:var(--rose); background:#fdf6f0; box-shadow:0 12px 26px -16px rgba(176,74,90,.4); }
+
+  .gift { display:none; background:#fff; border:2px solid var(--line); border-radius:20px; padding:34px; max-width:860px; margin:0 auto 60px; }
+  .gift.on { display:grid; grid-template-columns:200px 1fr; gap:34px; animation:pop .35s ease; }
+  @keyframes pop { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .gift .art { position:relative; }
+  .gift .art .box { width:170px; height:170px; border-radius:14px; background:linear-gradient(150deg,#f3ead8,#e8dabc); position:relative;
+    display:flex; align-items:center; justify-content:center; }
+  .gift .art .box::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:26px; transform:translateX(-50%); background:var(--rose); opacity:.85; }
+  .gift .art .box::after { content:""; position:absolute; top:50%; left:0; right:0; height:26px; transform:translateY(-50%); background:var(--rose); opacity:.85; }
+  .gift .art .bow { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:34px; z-index:2; }
+  .gift h2 { font-family:"Fraunces",serif; font-weight:600; font-size:28px; }
+  .gift .for { color:var(--rose); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.1em; margin:6px 0 14px; }
+  .gift p.desc { font-size:15px; line-height:1.75; color:#5a5140; }
+  .gift .items { margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+  .gift .it { display:flex; justify-content:space-between; align-items:center; background:var(--bg); border-radius:10px; padding:12px 16px; font-size:14px; }
+  .gift .it b { font-weight:700; } .gift .it span { color:var(--muted); font-size:12.5px; }
+  .gift .foot { margin-top:22px; display:flex; justify-content:space-between; align-items:center; }
+  .gift .foot .total { font-family:"Fraunces",serif; font-size:24px; font-weight:600; }
+  .gift .foot .total s { color:var(--muted); font-size:15px; margin-right:10px; }
+  .gift .foot button { background:var(--rose); color:#fff; border:0; font-family:inherit; font-weight:700; font-size:14.5px; padding:14px 28px; border-radius:99px; cursor:pointer; }
+  .gift .foot button:hover { filter:brightness(1.08); }
+  .gift .note { margin-top:14px; font-size:12.5px; color:var(--muted); }
+
+  .occasion { text-align:center; padding-bottom:60px; }
+  .occasion p { color:var(--muted); font-size:14px; }
+
+  footer { border-top:1px solid var(--line); padding:24px 0 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--muted); }
+  @media (max-width:760px){ .picker{grid-template-columns:1fr;} .gift.on{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect · Regalos</span>
+    <span><a href="#">Catálogo</a><a href="#">Suscripción</a><a href="#">Cuenta</a></span>
+  </nav>
+
+  <section class="head">
+    <span class="k">Encuentra el regalo correcto</span>
+    <h1>¿Para quién<br>es <em>esta bolsa?</em></h1>
+    <p>El café es el regalo más personal que existe — si sabes a quién va. Elige un perfil y te armamos la combinación exacta, con tarjeta escrita a mano incluida.</p>
+  </section>
+
+  <div class="picker" id="picker">
+    <button data-g="mama"><span class="ic">🌷</span><span><b>La que siempre está ocupada</b><span>mamá, la jefa, tu hermana</span></span></button>
+    <button data-g="novio"><span class="ic">🌙</span><span><b>El que se toma el café en serio</b><span>pareja, mejor amigo, colega</span></span></button>
+    <button data-g="jefe"><span class="ic">🎩</span><span><b>El que lo tiene todo</b><span>jefe, cliente, suegro difícil</span></span></button>
+    <button data-g="yo"><span class="ic">🪞</span><span><b>Para ti, que mereces un descanso</b><span>autocuidado sin culpa</span></span></button>
+  </div>
+
+  <div class="gift" id="gift"></div>
+
+  <section class="occasion">
+    <p>¿Fecha especial? Añadir tarjeta manuscrita y empaque de regalo es gratis en todos los combos.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>regalos con trazabilidad · tarjetas a mano</span>
+    <span>Bogotá, Colombia</span>
+  </footer>
+</div>
+
+<script>
+const gifts = {
+  mama: {
+    for:"Para la que siempre está ocupada",
+    title:"Combo «Pausa merecida»",
+    desc:"El Huila es el café que acompaña sin imponerse: dulce, reconfortante, perfecto con leche. La muestra de cata le permite preparar una taza perfecta desde el día uno, sin experiencia.",
+    items:[["Huila Natural Caturra","250 g · el más reconfortante","$30.000"],["Muestra de cata 10 g","para su primera taza perfecta","incluido"],["Tarjeta manuscrita","tu mensaje, nuestra caligrafía","gratis"]],
+    total:"$30.000", old:"",
+    note:"Se envuelve en papel kraft con listón — llega listo para entregar."
+  },
+  novio: {
+    for:"Para el que se toma el café en serio",
+    title:"Combo «Catador en casa»",
+    desc:"El Geisha de Nariño es la pieza de catálogo más alta: 88 puntos, jazmín y bergamota. Si esta persona prepara su café con cuidado, este es su nivel. La ficha de tueste le va a encantar.",
+    items:[["Nariño Geisha Lavado","250 g · taza 88.0","$32.000"],["Tolima Carbonic","250 g · para sorprenderlo","$24.000"],["Ficha de catación","la curva completa de ambos lotes","incluido"]],
+    total:"$56.000", old:"$60.000",
+    note:"Descuento de combo: $4.000. Empaque rigido + tarjeta."
+  },
+  jefe: {
+    for:"Para el que lo tiene todo",
+    title:"Combo «El regalo obvio (en el buen sentido)»",
+    desc:"Cuando alguien lo tiene todo, se regala lo más difícil de conseguir: frescura absoluta. Este combo es la edición limitada con la puntuación más alta del año, y la historia de la finca impresa.",
+    items:[["Nariño Geisha Lavado","250 g · edición limitada · 88 pts","$32.000"],["Huila Natural Caturra","250 g · el clásico que nunca falla","$30.000"],["Carta de la finca","firmada por la familia productora","incluido"]],
+    total:"$62.000", old:"$66.000",
+    note:"Caja de madera reutilizable grabada. Presentación ejecutiva."
+  },
+  yo: {
+    for:"Para ti, que mereces un descanso",
+    title:"Combo «Desconexión total»",
+    desc:"Un mes sin decidir: dos bolsas rotativas elegidas por el tostador, la muestra de cata para aprender a prepararlas, y la suspensión de cualquier notificación. El único regalo que se da uno mismo sin culpa.",
+    items:[["2 bolsas rotativas","elegidas por el equipo de tueste","$54.000"],["Muestra de cata 10 g","para afinar tu método","incluido"],["Suscripción 1 mes","pausa ilimitada, cancela cuando quieras","opcional"]],
+    total:"$54.000", old:"",
+    note:"Incluye receta impresa de tu método favorito (pregunta cuál)."
+  },
+};
+
+const giftEl = document.getElementById("gift");
+document.querySelectorAll("#picker button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#picker button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  const g = gifts[b.dataset.g];
+  giftEl.classList.add("on");
+  giftEl.innerHTML = `
+    <div class="art"><span class="bow">🎀</span><div class="box"></div></div>
+    <div>
+      <h2>${g.title}</h2>
+      <p class="for">${g.for}</p>
+      <p class="desc">${g.desc}</p>
+      <div class="items">${g.items.map(i => `<div class="it"><span><b>${i[0]}</b><br><span>${i[1]}</span></span><span>${i[2]}</span></div>`).join("")}</div>
+      <div class="foot">
+        <span class="total">${g.old ? `<s>${g.old}</s>` : ""}${g.total}</span>
+        <button>Enviar este regalo →</button>
+      </div>
+      <p class="note">${g.note}</p>
+    </div>`;
+  giftEl.scrollIntoView({ behavior:"smooth", block:"nearest" });
+});
+</script>
+</body>
+</html>

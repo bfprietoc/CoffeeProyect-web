@@ -13,5 +13,12 @@ const PAYMENT_META: Record<
 /** Badge con la etiqueta en español del estado de pago de un pedido. */
 export function PaymentBadge({ status }: { status: PaymentStatus }) {
   const meta = PAYMENT_META[status] ?? PAYMENT_META.pending;
-  return <Badge variant={meta.variant}>{meta.label}</Badge>;
+  return (
+    <Badge
+      variant={meta.variant}
+      className="border-2 border-foreground font-mono text-[10px] uppercase"
+    >
+      {meta.label}
+    </Badge>
+  );
 }

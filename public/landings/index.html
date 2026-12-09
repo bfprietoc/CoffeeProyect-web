@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoffeeProyect — Showroom de estilos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #16130f;
+    --surface: #201b15;
+    --line: #3a3128;
+    --ink: #f0e9dd;
+    --muted: #a99c88;
+    --accent: #d98e32;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Space Grotesk", sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    padding: 32px 40px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px;
+  }
+  header h1 { font-family: "Fraunces", serif; font-weight: 300; font-size: 28px; }
+  header p { color: var(--muted); font-size: 14px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px; padding: 32px 40px 60px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .thumb { position: relative; height: 180px; overflow: hidden; background: #fff; cursor: pointer; }
+  .thumb iframe {
+    width: 1440px; height: 900px; border: 0;
+    transform: scale(.25); transform-origin: 0 0; pointer-events: none;
+  }
+  .thumb .num {
+    position: absolute; top: 8px; left: 8px; z-index: 2;
+    background: var(--bg); color: var(--accent);
+    font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .meta { padding: 14px 16px 16px; }
+  .meta h3 { font-size: 16px; font-weight: 500; }
+  .meta p { font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-family: "IBM Plex Mono", monospace; font-size: 10.5px;
+    border: 1px solid var(--line); border-radius: 99px;
+    padding: 2px 9px; color: var(--muted);
+  }
+  .open {
+    display: inline-block; margin-top: 12px;
+    color: var(--accent); font-size: 13px; text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .open:hover { border-bottom-color: var(--accent); }
+
+  
+  .pager { display:flex; align-items:center; justify-content:center; gap:10px; padding:6px 0 30px; }
+  .pager button { background:var(--surface); border:1px solid var(--line); color:var(--muted);
+    font-family:"IBM Plex Mono",monospace; font-size:12px; padding:7px 16px; border-radius:6px; cursor:pointer; }
+  .pager button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+  .pager button:disabled { opacity:.35; cursor:default; }
+  .pager .info { font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); }
+  .card.hidden { display:none; }
+
+  /* Vista detallada */
+  #viewer { position: fixed; inset: 0; background: #0d0b08; z-index: 50; display: none; flex-direction: column; }
+  #viewer.on { display: flex; }
+  .vbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--bg);
+  }
+  .vbar h2 { font-size: 15px; font-weight: 500; margin-right: auto; }
+  .vbar button {
+    background: transparent; border: 1px solid var(--line); color: var(--muted);
+    font-family: "IBM Plex Mono", monospace; font-size: 12px;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  }
+  .vbar button.active { border-color: var(--accent); color: var(--accent); }
+  .vframe { flex: 1; display: flex; justify-content: center; overflow: auto; padding: 0; background: #0d0b08; }
+  .vframe iframe { border: 0; background: #fff; transition: width .2s; }
+  .w-desktop iframe { width: 1440px; height: 100%; }
+  .w-tablet  iframe { width: 820px;  height: 100%; }
+  .w-mobile  iframe { width: 390px;  height: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CoffeeProyect · Showroom de estilos</h1>
+  <p>10 direcciones visuales para la landing — clic en una tarjeta para inspeccionar · desktop / tablet / mobile</p>
+</header>
+
+<div class="pager" id="pager"></div>
+<div class="grid" id="grid"></div>
+<div class="pager" id="pager2"></div>
+
+<div id="viewer">
+  <div class="vbar">
+    <h2 id="vtitle"></h2>
+    <button data-w="desktop" class="active">Desktop 1440</button>
+    <button data-w="tablet">Tablet 820</button>
+    <button data-w="mobile">Mobile 390</button>
+    <button id="vnew">↗ Abrir pestaña</button>
+    <button id="vclose">✕ Cerrar</button>
+  </div>
+  <div class="vframe w-desktop" id="vframe"><iframe id="vifr"></iframe></div>
+</div>
+
+<script>
+const demos = [
+  { file: "01-editorial.html",   name: "01 · Editorial broadsheet", desc: "Titular serif gigante, reglas finas, metadatos en mayúsculas espaciadas. Revista impresa convertida en web.", tags: ["serif", "tipografía", "anti-slop"], theme: "#faf6ee" },
+  { file: "02-tactile.html",     name: "02 · Tactile brutalism", desc: "Fondo kraft con grano, bordes oscuros, sombras duras desplazadas, botones tipo sello.", tags: ["brutalista", "textura", "cálido"], theme: "#e8dcc8" },
+  { file: "03-swiss.html",       name: "03 · Swiss grid", desc: "Rejilla estricta, Helvetica, un rojo de acento, números enormes. Suizo puro.", tags: ["minimal", "grid", "rojo"], theme: "#f4f4f2" },
+  { file: "04-quiet.html",       name: "04 · Quiet luxury", desc: "Aesop/kinfolk: whitespace enorme, serif ligera, hairlines, fotos grandes, casi cero chrome.", tags: ["elegante", "calma", "premium"], theme: "#f7f5f0" },
+  { file: "05-fieldnotes.html",  name: "05 · Field notes / lab", desc: "Cuaderno de catación: monoespaciada, sellos, coordenadas de finca, datos como textura.", tags: ["mono", "datos", "tostador"], theme: "#f2efe6" },
+  { file: "06-darkroast.html",   name: "06 · Dark roast", desc: "Tostado oscuro: casi negro con acento ámbar, cinematográfico, tipografía condensada.", tags: ["dark", "ámbar", "cinema"], theme: "#141110" },
+  { file: "07-zine.html",        name: "07 · Zine collage", desc: "Stickers rotados, tipografías mixtas, recortes, energía manual. Contra-corriente total.", tags: ["collage", "punk", "manual"], theme: "#f5f0e0" },
+  { file: "08-specsheet.html",   name: "08 · Spec sheet", desc: "El producto como protagonista: ficha técnica enorme, precio dominante, cero decoración.", tags: ["producto", "precios", "Apple×Aesop"], theme: "#ffffff" },
+  { file: "09-vintage.html",     name: "09 · Etiqueta vintage", desc: "Bolsa de café clásica: sellos, bordes perforados, paleta de empaque, textura de papel.", tags: ["retro", "packaging", "sellos"], theme: "#efe6d3" },
+  { file: "10-kinetic.html",     name: "10 · Kinetic type", desc: "Wordmark gigante que llena el viewport, marquesinas, números enormes. La marca es el héroe.", tags: ["typographic", "oversized", "movimiento"], theme: "#ece5d8" },
+  { file: "11-liquido.html",     name: "11 · Líquido WebGL ✦", desc: "Shader de ruido fractal: la crema de un espresso viva que fluye hacia tu cursor. WebGL puro.", tags: ["webgl", "shader", "interactivo"], theme: "#0d0906" },
+  { file: "12-scrolltueste.html", name: "12 · Scroll del tueste ✦", desc: "Scrollytelling: al hacer scroll sube la temperatura, cambia el color del grano y se dibuja la curva de tueste real.", tags: ["scrollytelling", "svg", "datos vivos"], theme: "#f4efe4" },
+  { file: "13-rueda.html",       name: "13 · Rueda de sabores ✦", desc: "Carta de sabores SCA interactiva: rueda SVG de 8 familias que conecta con los lotes al hover/click.", tags: ["svg", "dataviz", "interactivo"], theme: "#f6f3ea" },
+  { file: "14-calculadora.html", name: "14 · Laboratorio ✦", desc: "Calculadora de preparación: método + dosis → agua, molienda, tiempos y vaso que se llena animado.", tags: ["herramienta", "interactivo", "dark"], theme: "#101418" },
+  { file: "15-granos.html",      name: "15 · Campo de granos ✦", desc: "Canvas generativo: 260 granos dibujados uno a uno que huyen de tu cursor como al revolver el tambor.", tags: ["canvas", "generativo", "física"], theme: "#0e0b08" },
+  { file: "16-social.html",      name: "16 · Prueba social en vivo ✦", desc: "Feed de compras en tiempo real, avatares, conteos de reseñas y línea de confianza — el stack DTC que más convierte.", tags: ["conversión", "social proof", "live"], theme: "#faf8f3" },
+  { file: "17-funnel.html",      name: "17 · Funnel DTC completo ✦", desc: "La landing de venta clásica 2026: announce bar, benefits strip, testimonios, garantía, FAQ y sticky CTA al scrollear.", tags: ["conversión", "funnel", "sticky CTA"], theme: "#fdfbf6" },
+  { file: "18-countdown.html",   name: "18 · Countdown de drop ✦", desc: "Drop model: countdown real hasta el cierre, barra de stock viva, lotes agotándose — escasez honesta.", tags: ["escasez", "countdown", "drops"], theme: "#0f1210" },
+  { file: "19-suscripcion.html", name: "19 · Suscripción ✦", desc: "Calculadora interactiva de ahorro por frecuencia + 3 planes con precios dinámicos. Modelo recurring revenue.", tags: ["suscripción", "pricing", "interactivo"], theme: "#f7f4ec" },
+  { file: "20-mapa.html",        name: "20 · Mapa de origen ✦", desc: "Mapa SVG de Colombia con pines animados por finca: clic y aparece la ficha completa con coordenadas reales.", tags: ["mapa", "svg", "trazabilidad"], theme: "#eef1ea" },
+  { file: "21-comparador.html",  name: "21 · Comparador a ciegas ✦", desc: "Slider arrastrable estilo antes/después: café de estante vs café de finca, punto por punto.", tags: ["comparación", "drag", "honesto"], theme: "#f5f2ea" },
+  { file: "22-quiz.html",        name: "22 · Quiz match ✦", desc: "3 preguntas de paladar → recomendación de lote con lógica de scoring real. Barra de progreso animada.", tags: ["quiz", "personalización", "gamificación"], theme: "#1a1611" },
+  { file: "23-terminal.html",    name: "23 · Terminal ✦", desc: "La tienda como shell: comandos reales (cat menu.txt, order huila 2, brew v60, cart) con carrito funcional.", tags: ["CLI", "juguetón", "comandos"], theme: "#0c0f0a" },
+  { file: "24-storyline.html",   name: "24 · Storyline ✦", desc: "Timeline vertical con sellos: día 0 en la parcela → secado → tueste → tu mesa. La bolsa como biografía.", tags: ["storytelling", "timeline", "proceso"], theme: "#fbf9f4" },
+  { file: "25-precios.html",     name: "25 · Precio transparente ✦", desc: "Desglose animado del precio: cuánto va al productor, al tueste, al envío. Tabla comparativa con la cadena tradicional.", tags: ["transparencia", "barras", "pricing"], theme: "#f4f3ef" },
+  { file: "26-unboxing.html",    name: "26 · Unboxing scroll ✦", desc: "La caja 3D se abre con el scroll (rotateX), la bolsa sube y revelan qué hay adentro. Scroll-driven real.", tags: ["scroll", "3D", "experiencia"], theme: "#0f0e0c" },
+  { file: "27-regalo.html",      name: "27 · Gift finder ✦", desc: "Elige para quién es el regalo (mamá, el exigente, el jefe, tú) y arma el combo con total y empaque incluido.", tags: ["regalos", "wizard", "combos"], theme: "#f8f3ea" },
+  { file: "28-menu.html",        name: "28 · Menú de restaurante ✦", desc: "El café como carta de fine dining: puntos de relleno, serif elegante, dourures. El lote como plato de temporada.", tags: ["menú", "fine dining", "serif"], theme: "#141210" },
+  { file: "29-dual.html",        name: "29 · Dual morning/night ✦", desc: "Dos paneles de marca opuestos: la versión 7am y la 11pm del mismo grano. Identidad segmentada por momento.", tags: ["dual", "segmentación", "branding"], theme: "#0d0f12" },
+  { file: "30-anti.html",        name: "30 · Anti-landing ✦", desc: "La página honesta: copy largo, cero decoración, datos duros y un CTA. Lo anti-slop llevado al extremo editorial.", tags: ["anti-slop", "copy", "minimal"], theme: "#fdfdfa" },
+  { file: "31-lab-crema.html",   name: "31 · Lab + Crema ✦ fusion", desc: "Bitácora del tostador con hero WebGL de crema viva. Catálogo con los 5 lotes REALES del seed.sql.", tags: ["5×11", "datos reales", "webgl"], theme: "#f2efe6" },
+  { file: "32-zine-granos.html", name: "32 · Zine + Granos ✦ fusion", desc: "Collage punk sobre campo de granos generativo. Precios y stock del backend real, waitlist para el agotado.", tags: ["7×15", "datos reales", "canvas"], theme: "#f5f0e0" },
+  { file: "33-scroll-lab.html",  name: "33 · Scroll + Lab ✦ fusion", desc: "Scrollytelling de la curva de tueste estilo bitácora + lista de lotes reales al final.", tags: ["12×5", "datos reales", "scrolly"], theme: "#f4efe4" },
+  { file: "34-crema-zine.html",  name: "34 · Crema + Zine ✦ fusion", desc: "Hero shader a pantalla completa con stickers y tarjetas collage. Los 5 lotes con descripción del backend.", tags: ["11×7", "datos reales", "webgl"], theme: "#f5f0e0" },
+  { file: "35-granos-crema.html", name: "35 · Granos + Crema ✦ fusion", desc: "Doble capa viva: shader de crema + 220 granos que huyen del cursor. Catálogo en lista elegante oscura.", tags: ["15×11", "datos reales", "doble canvas"], theme: "#0e0b08" },
+  { file: "36-scroll-granos.html", name: "36 · Scroll + Granos ✦ fusion", desc: "Los granos del fondo SE TOSTAN contigo: cambian de color según la fase del tueste al scrollear.", tags: ["12×15", "datos reales", "scrolly"], theme: "#f4efe4" },
+  { file: "37-lab-granos.html",  name: "37 · Lab + Granos ✦ fusion", desc: "Fichas técnicas estilo registro de tuestión sobre tambor de granos fijo de fondo. 5 campos de datos por lote.", tags: ["5×15", "datos reales", "fichas"], theme: "#f2efe6" },
+  { file: "38-zine-scroll.html", name: "38 · Zine + Scroll ✦ fusion", desc: "Grano gigante que cambia de color fase por fase al scrollear, en formato collage punk.", tags: ["7×12", "datos reales", "scrolly"], theme: "#f5f0e0" },
+  { file: "39-crema-scroll.html", name: "39 · Crema + Scroll ✦ fusion", desc: "El shader se tueste contigo: la paleta va de verde crudo a tostado oscuro según el scroll.", tags: ["11×12", "datos reales", "scrolly"], theme: "#0e0b08" },
+  { file: "40-fusion.html",      name: "40 · La fusión triple ✦", desc: "Zine × Lab × Crema en una página: hero shader + marquesina + bitácora punk + notas adhesivas.", tags: ["7×5×11", "datos reales", "fusión"], theme: "#f5f0e0" },
+  { file: "41-doble-capa.html",  name: "41 · Doble capa ✦ fusion", desc: "Crema + granos detrás del documento lab, con fichas técnicas completas por lote (proceso, tueste, finca, stock).", tags: ["11×15×5", "datos reales", "fichas"], theme: "#f2efe6" },
+  { file: "42-lab-scroll-crema.html", name: "42 · Bitácora interactiva ✦", desc: "Panel lab fija mientras el shader se tueste al scrollear. Catálogo real debajo, con waitlist.", tags: ["5×11×12", "datos reales", "scrolly"], theme: "#f4efe4" },
+  { file: "43-mural.html",       name: "43 · Mural de la tostaduría ✦", desc: "Fichas pegadas con cinta sobre granos de fondo: el catálogo completo como mural zine-lab.", tags: ["7×5×15", "datos reales", "mural"], theme: "#f5f0e0" },
+  { file: "44-scroll-crema-zine.html", name: "44 · Tueste narrado ✦", desc: "La historia del tueste en tarjeta sticker sobre shader que cambia de paleta. Marquee + lotes reales.", tags: ["7×11×12", "datos reales", "scrolly"], theme: "#f5f0e0" },
+  { file: "45-definitiva.html",  name: "45 · LA DEFINITIVA ✦✦", desc: "Las 5 en una: crema WebGL + granos + stickers zine + scroll de tueste + fichas lab. Con datos del seed.sql.", tags: ["5×7×11×12×15", "datos reales", "fusión total"], theme: "#f5f0e0" },
+];
+
+const grid = document.getElementById("grid");
+const PER_PAGE = 5;
+let page = 0;
+const cards = [];
+demos.forEach((d, i) => {
+  const card = document.createElement("div");
+  card.className = "card hidden";
+  card.innerHTML = `
+    <div class="thumb" style="background:${d.theme}" data-i="${i}">
+      <span class="num">${String(i + 1).padStart(2, "0")}</span>
+      <iframe data-src="${d.file}" loading="lazy" tabindex="-1"></iframe>
+    </div>
+    <div class="meta">
+      <h3>${d.name}</h3>
+      <p>${d.desc}</p>
+      <div class="tags">${d.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      <a class="open" href="${d.file}" target="_blank">Abrir a pantalla completa ↗</a>
+    </div>`;
+  card.querySelector(".thumb").addEventListener("click", () => openViewer(i));
+  grid.appendChild(card);
+  cards.push(card);
+});
+const pages = Math.ceil(demos.length / PER_PAGE);
+function renderPager() {
+  const html = `
+    <button id="prev" ${page === 0 ? "disabled" : ""}>&#8592; anterior</button>
+    <span class="info">pagina ${page + 1} / ${pages} (${demos.length} demos)</span>
+    <button id="next" ${page === pages - 1 ? "disabled" : ""}>siguiente &#8594;</button>`;
+  document.getElementById("pager").innerHTML = html;
+  document.getElementById("pager2").innerHTML = html;
+  document.getElementById("prev").onclick = () => go(page - 1);
+  document.getElementById("next").onclick = () => go(page + 1);
+}
+function go(p) {
+  page = Math.max(0, Math.min(pages - 1, p));
+  cards.forEach((c, i) => {
+    const show = i >= page * PER_PAGE && i < (page + 1) * PER_PAGE;
+    c.classList.toggle("hidden", !show);
+    const ifr = c.querySelector("iframe");
+    if (!show) { if (ifr.getAttribute("src")) ifr.removeAttribute("src"); }
+    else if (!ifr.getAttribute("src")) ifr.src = ifr.dataset.src;
+  });
+  renderPager();
+  window.scrollTo({ top: 0 });
+}
+go(0);
+
+const viewer = document.getElementById("viewer");
+const vifr = document.getElementById("vifr");
+const vframe = document.getElementById("vframe");
+let current = 0;
+
+function openViewer(i) {
+  current = i;
+  document.getElementById("vtitle").textContent = demos[i].name + " — " + demos[i].desc;
+  vifr.src = demos[i].file;
+  viewer.classList.add("on");
+}
+document.getElementById("vclose").onclick = () => { viewer.classList.remove("on"); vifr.src = "about:blank"; };
+document.getElementById("vnew").onclick = () => window.open(demos[current].file, "_blank");
+document.querySelectorAll(".vbar button[data-w]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".vbar button[data-w]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    vframe.className = "vframe w-" + b.dataset.w;
+  };
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("vclose").click(); });
+</script>
+</body>
+</html>

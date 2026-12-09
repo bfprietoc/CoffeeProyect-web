@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>45 — La definitiva: las 5 fusión (crema + granos + scroll + lab + zine)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; --green:#3f8f5f; --red:#c0392b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif; overflow-x:hidden; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
+
+  /* HERO: crema WebGL + granos encima + stickers zine */
+  .hero { position:relative; min-height:92vh; display:flex; align-items:center; overflow:hidden; border-bottom:3px solid var(--ink); }
+  #gl { position:absolute; inset:0; width:100%; height:100%; }
+  #beans { position:absolute; inset:0; width:100%; height:100%; }
+  .hero .content { position:relative; z-index:2; padding:70px 0; }
+  .hero .stamp { display:inline-block; border:2.5px solid var(--red); color:var(--red); background:var(--paper);
+    padding:7px 16px; font-family:"Space Mono",monospace; font-size:11px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.16em; transform:rotate(-2.5deg); box-shadow:4px 4px 0 var(--ink); }
+  .hero h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.9; font-size:clamp(48px,9vw,120px); margin-top:22px;
+    text-shadow:0 2px 36px rgba(0,0,0,.45); }
+  .hero h1 .l2 { display:inline-block; color:var(--pink); -webkit-text-stroke:2.5px var(--ink); text-shadow:5px 5px 0 var(--ink); transform:rotate(-1.2deg); }
+  .hero h1 .l3 { display:inline-block; background:var(--blue); color:#fff; padding:0 14px; transform:rotate(.7deg); }
+  .hero p { margin-top:26px; max-width:48ch; font-weight:700; font-size:15.5px; line-height:1.6;
+    background:rgba(245,240,224,.9); border:2.5px solid var(--ink); padding:14px 18px; box-shadow:5px 5px 0 var(--ink); }
+  .hand { font-family:"Caveat",cursive; font-size:24px; font-weight:700; color:var(--orange); transform:rotate(-3deg); display:inline-block; margin-top:18px;
+    text-shadow:0 1px 12px rgba(0,0,0,.3); }
+
+  .marquee { background:var(--ink); color:var(--paper); padding:11px 0; overflow:hidden; white-space:nowrap;
+    font-family:"Anton",sans-serif; font-size:15px; text-transform:uppercase; }
+  .marquee span { margin:0 24px; } .marquee .y { color:var(--yellow); } .marquee .p { color:var(--pink); }
+
+  /* SECCIÓN SCROLL-TOAST: tarjeta lab fija, shader detrás */
+  #journey { position:relative; border-bottom:3px solid var(--ink); }
+  .sticky { position:sticky; top:0; height:100vh; overflow:hidden; display:flex; align-items:center; transition:background-color .25s linear; }
+  #gl2 { position:absolute; inset:0; width:100%; height:100%; opacity:.85; }
+  .sticky .card { position:relative; z-index:2; max-width:520px; margin-left:6vw; background:rgba(245,240,224,.94);
+    border:2.5px solid var(--ink); box-shadow:9px 9px 0 var(--ink); padding:28px 30px; }
+  .card .when { font-family:"Space Mono",monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--pink); font-weight:700; }
+  .card h2 { font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(28px,4.4vw,48px); line-height:.98; margin:12px 0; }
+  .card .temp { font-family:"Anton",sans-serif; font-size:clamp(38px,5.4vw,64px); }
+  .card .temp small { font-size:.4em; }
+  .card p { font-size:14px; line-height:1.65; margin-top:10px; font-weight:500; color:#4a443a; }
+  .card .bar { height:6px; background:rgba(29,26,20,.15); margin-top:18px; border-radius:3px; overflow:hidden; }
+  .card .bar i { display:block; height:100%; width:0; background:var(--pink); }
+  .steps { margin-top:-100vh; pointer-events:none; }
+  .steps .step { height:100vh; }
+
+  /* CATÁLOGO: fichas lab estilo zine */
+  .board { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:26px; padding:56px 0 70px; }
+  .ficha { background:#fff; border:2.5px solid var(--ink); box-shadow:6px 6px 0 var(--ink); position:relative; }
+  .ficha:nth-child(3n+1){transform:rotate(-.8deg);} .ficha:nth-child(3n+2){transform:rotate(.7deg);}
+  .ficha:hover { transform:rotate(0) translateY(-3px); transition:all .12s; }
+  .ficha .strip { background:var(--ink); color:var(--paper); font-family:"Space Mono",monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:.14em; padding:8px 16px; display:flex; justify-content:space-between; }
+  .ficha .strip .lote { color:var(--yellow); font-weight:700; }
+  .ficha .body { padding:18px 20px 20px; }
+  .ficha h3 { font-family:"Anton",sans-serif; font-size:19px; text-transform:uppercase; line-height:1.06; }
+  .ficha .farm { font-size:11px; font-weight:700; text-transform:uppercase; color:#8a8272; margin-top:5px; }
+  .ficha table { width:100%; margin-top:12px; border-collapse:collapse; font-family:"Space Mono",monospace; font-size:10.5px; }
+  .ficha td { padding:5px 0; border-bottom:1px dashed rgba(29,26,20,.3); }
+  .ficha td:first-child { color:#8a8272; text-transform:uppercase; font-size:9px; letter-spacing:.1em; }
+  .ficha td:last-child { text-align:right; font-weight:700; }
+  .ficha .notes { margin-top:10px; font-style:italic; font-size:13px; }
+  .ficha .foot { margin-top:14px; display:flex; justify-content:space-between; align-items:center; }
+  .ficha .p { font-family:"Anton",sans-serif; font-size:23px; }
+  .ficha button { font-family:"Karla",sans-serif; font-weight:700; font-size:11.5px; text-transform:uppercase; cursor:pointer;
+    background:var(--green); color:#fff; border:2.5px solid var(--ink); padding:8px 13px; box-shadow:3px 3px 0 var(--ink); }
+  .ficha button:hover { background:var(--orange); }
+  .ficha.out { opacity:.6; } .ficha.out button { background:#999; }
+
+  footer { border-top:3px solid var(--ink); padding:22px 0 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:12px; text-transform:uppercase; }
+  @media (max-width:700px){ .ficha{transform:none !important;} .sticky .card{margin:0 24px;} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <canvas id="gl"></canvas>
+  <canvas id="beans"></canvas>
+  <div class="wrap">
+    <div class="content">
+      <span class="stamp">● Demo 45 — las 5 en una: crema + granos + scroll + lab + zine</span>
+      <h1>LA DEFINITIVA:<br><span class="l2">TODO EL TOSTADOR,</span><br><span class="l3">EN UNA PÁGINA</span></h1>
+      <p>Hero con shader de crema + campo de granos + stickers. Scroll narrado que tueste la paleta fase por fase. Catálogo con fichas de laboratorio. Y todo con los datos reales del backend: precios, stock, fincas y productores.</p>
+      <span class="hand">← muévelo, scrolléalo, pídelo</span>
+    </div>
+  </div>
+</div>
+
+<div class="marquee">
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="y">✦</span><span class="p">WUSH WUSH — $ 92.000</span><span>✦</span>
+  <span class="y">HUILA NATURAL — $ 55.000</span><span>✦</span><span class="p">NARIÑO HONEY GESHA — $ 110.000</span><span>✦</span>
+  <span>ANTIOQUIA DARK — AGOTADO (WAITLIST)</span><span class="y">✦</span>
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="p">✦</span><span class="y">WUSH WUSH — $ 92.000</span><span>✦</span>
+</div>
+
+<div id="journey">
+  <div class="sticky">
+    <canvas id="gl2"></canvas>
+    <div class="card">
+      <span class="when" id="p-when">Minuto 0 / 13</span>
+      <h2 id="p-name">Carga verde</h2>
+      <div class="temp"><span id="p-temp">25</span><small>°C</small></div>
+      <p id="p-desc">El grano verde entra al tambor. Todavía no es café.</p>
+      <div class="bar"><i id="p-bar"></i></div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="board" id="board"></section>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%">
+    <span>© 2026 CoffeeProyect</span>
+    <span>demo 45 · la definitiva</span>
+    <span>Hecho a mano en Bogotá</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+makeCremaShader(document.getElementById("gl"), { phase: 0.6 });
+makeBeanField(document.getElementById("beans"), 200);
+const shader2 = makeCremaShader(document.getElementById("gl2"), { phase: 0.02 });
+
+const journey = document.getElementById("journey");
+const $ = id => document.getElementById(id);
+const phases = [
+  { at:0.00, name:"Carga verde", temp:25, phase:0.02, desc:"El grano verde entra al tambor. Huele a pasto seco; todavía no es café." },
+  { at:0.18, name:"Secado", temp:120, phase:0.28, desc:"Se evapora la humedad. El aroma pasa a pan tostado y la temperatura sube sin prisa." },
+  { at:0.38, name:"Maillard", temp:158, phase:0.5, desc:"Azúcares y aminoácidos se marrones. Aquí nace el olor a café de verdad." },
+  { at:0.58, name:"Primer crack", temp:189, phase:0.7, desc:"El grano truena como palomita. ¡Suena! El tueste ya empezó en serio." },
+  { at:0.80, name:"Desarrollo", temp:198, phase:0.86, desc:"Los azúcares se caramelizan. 90 segundos de decisión: medio, o medio-oscuro." },
+  { at:1.00, name:"Descarga", temp:202, phase:1.0, desc:"Sale del tambor al ensanche. 24 h de reposo y en 72 h está en tu mesa." },
+];
+function render(){
+  const r = journey.getBoundingClientRect();
+  const prog = Math.min(1, Math.max(0, -r.top / (journey.clientHeight - innerHeight)));
+  let ph = phases[0];
+  for (const p of phases) if (prog >= p.at) ph = p;
+  $("p-name").textContent = ph.name;
+  $("p-temp").textContent = ph.temp;
+  $("p-desc").textContent = ph.desc;
+  $("p-when").textContent = `Minuto ${(prog*13).toFixed(1)} / 13`;
+  $("p-bar").style.width = (prog*100).toFixed(1)+"%";
+  shader2.setPhase(ph.phase);
+}
+let ticking=false;
+addEventListener("scroll",()=>{ if(!ticking){ requestAnimationFrame(()=>{render();ticking=false;}); ticking=true; } });
+render();
+
+const board = $("board");
+CATALOG.forEach((c, i) => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "ficha" + (avail ? "" : " out");
+  el.innerHTML = `
+    <div class="strip"><span class="lote">LOTE L-${String(i+1).padStart(2,"0")}</span><span>${c.region.toUpperCase()}</span></div>
+    <div class="body">
+      <h3>${c.name}</h3>
+      <p class="farm">${c.farm} · ${c.producer}</p>
+      <table>
+        <tr><td>Proceso</td><td>${processEs(c.process)}</td></tr>
+        <tr><td>Tueste</td><td>${roastEs(c.roast)}</td></tr>
+        <tr><td>Formato</td><td>${c.grams} g</td></tr>
+        <tr><td>Stock</td><td>${avail ? c.stock + " bolsas" : "0 — waitlist"}</td></tr>
+      </table>
+      <p class="notes">« ${c.notes.join(" · ")} »</p>
+      <div class="foot"><span class="p">${fmtCOP(c.price_cents)}</span><button>${avail ? "+ pedido" : "avísame"}</button></div>
+    </div>`;
+  board.appendChild(el);
+});
+</script>
+</body>
+</html>

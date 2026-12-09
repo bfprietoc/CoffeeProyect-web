@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>34 — Crema WebGL × Zine (líquido con stickers)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+
+  .hero { position:relative; min-height:92vh; display:flex; align-items:center; overflow:hidden; border-bottom:3px solid var(--ink); }
+  #gl { position:absolute; inset:0; width:100%; height:100%; }
+  .hero .content { position:relative; z-index:2; pointer-events:none; }
+  .hero h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.92; font-size:clamp(48px,9vw,120px);
+    text-shadow:0 2px 30px rgba(0,0,0,.35); color:#fff; }
+  .hero h1 .hl { display:inline-block; background:var(--pink); -webkit-text-stroke:2.5px var(--ink);
+    text-shadow:5px 5px 0 var(--ink); transform:rotate(-1.5deg); padding:0 12px; }
+  .hero p { margin-top:22px; max-width:44ch; font-size:16.5px; font-weight:700; line-height:1.6;
+    background:rgba(245,240,224,.88); border:2.5px solid var(--ink); padding:14px 18px; box-shadow:5px 5px 0 var(--ink); }
+  .hero .cta { display:inline-block; margin-top:26px; pointer-events:auto; font-family:"Anton",sans-serif; font-size:16px;
+    text-transform:uppercase; background:var(--yellow); color:var(--ink); border:2.5px solid var(--ink);
+    padding:14px 30px; text-decoration:none; box-shadow:6px 6px 0 var(--ink); }
+  .hero .cta:hover { transform:translate(3px,3px); box-shadow:3px 3px 0 var(--ink); }
+  .sticker { position:absolute; z-index:3; border:2.5px solid var(--ink); padding:9px 15px; font-weight:700;
+    font-size:12.5px; text-transform:uppercase; box-shadow:4px 4px 0 var(--ink); background:var(--paper); }
+  .s1 { top:7%; right:4%; transform:rotate(7deg); background:var(--yellow); }
+  .s2 { bottom:10%; right:10%; transform:rotate(-6deg); background:var(--pink); color:#fff; }
+
+  .marquee { background:var(--ink); color:var(--paper); padding:11px 0; overflow:hidden; white-space:nowrap;
+    font-family:"Anton",sans-serif; font-size:16px; text-transform:uppercase; border-bottom:3px solid var(--ink); }
+  .marquee span { margin:0 26px; } .marquee .p { color:var(--pink); } .marquee .y { color:var(--yellow); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:26px; padding:54px 0; }
+  .post { background:#fff; border:2.5px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:20px; position:relative; }
+  .post:hover { transform:translate(-2px,-2px); box-shadow:9px 9px 0 var(--ink); transition:all .1s; }
+  .post .tape { position:absolute; top:-13px; left:50%; transform:translateX(-50%) rotate(-2deg); width:84px; height:24px;
+    background:rgba(240,198,49,.8); border:1px solid rgba(29,26,20,.15); }
+  .post h3 { font-family:"Anton",sans-serif; font-size:22px; text-transform:uppercase; margin:10px 0 3px; line-height:1.04; }
+  .post .sub { font-size:11.5px; font-weight:700; text-transform:uppercase; color:#8a8272; }
+  .post .desc { font-size:13.5px; line-height:1.6; margin-top:10px; color:#4a443a; }
+  .post .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .post .chips span { font-family:"Space Mono",monospace; font-size:9.5px; border:1.5px solid var(--ink); padding:2px 8px; border-radius:99px; }
+  .post .foot { display:flex; justify-content:space-between; align-items:center; margin-top:16px; border-top:2px dashed var(--ink); padding-top:12px; }
+  .post .price { font-family:"Anton",sans-serif; font-size:25px; }
+  .post button { font-family:"Karla",sans-serif; font-weight:700; font-size:12.5px; text-transform:uppercase; cursor:pointer;
+    background:var(--blue); color:#fff; border:2.5px solid var(--ink); padding:8px 14px; box-shadow:3px 3px 0 var(--ink); }
+  .post button:hover { background:var(--orange); }
+  .post.out { opacity:.6; } .post.out button { background:#999; }
+  .post .badge { position:absolute; top:-15px; right:-12px; width:58px; height:58px; border-radius:50%;
+    background:var(--orange); color:#fff; border:2.5px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    font-family:"Anton",sans-serif; font-size:11.5px; text-transform:uppercase; transform:rotate(9deg); text-align:center; line-height:1.05; }
+
+  footer { border-top:3px solid var(--ink); padding:22px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:12px; text-transform:uppercase; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <canvas id="gl"></canvas>
+  <span class="sticker s1">el líquido reacciona ↯</span>
+  <span class="sticker s2">precios del backend real</span>
+  <div class="wrap">
+    <div class="content">
+      <h1>LA CREMA<br><span class="hl">SE MUEVE,</span><br>EL CAFÉ LLega</h1>
+      <p>Fondo WebGL con la crema de un espresso viva — muévela con el cursor. Arriba: los 5 lotes del catálogo real, con stock de verdad.</p>
+      <a class="cta" href="#lotes">Bajar a los lotes ↓</a>
+    </div>
+  </div>
+</div>
+
+<div class="marquee">
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="p">★</span><span class="y">WUSH WUSH — $ 92.000</span><span class="p">★</span>
+  <span>HUILA NATURAL — $ 55.000</span><span class="y">★</span><span>NARIÑO HONEY GESHA — $ 110.000</span><span class="p">★</span>
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="y">★</span><span class="p">WUSH WUSH — $ 92.000</span><span>★</span>
+  <span>HUILA NATURAL — $ 55.000</span><span class="y">★</span><span>NARIÑO HONEY GESHA — $ 110.000</span><span class="p">★</span>
+</div>
+
+<div class="wrap">
+  <section class="grid" id="lotes"></section>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%">
+    <span>© 2026 CoffeeProyect</span>
+    <span>demo 34 · webgl × zine</span>
+    <span>Bogotá, Colombia</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+makeCremaShader(document.getElementById("gl"), { phase: 0.7 });
+
+const badges = { 0:"anaeróbico!", 1:"wush wush", 3:"gesha 88+", 4:"espresso" };
+const grid = document.getElementById("lotes");
+CATALOG.forEach(c => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "post" + (avail ? "" : " out");
+  el.innerHTML = `
+    <span class="tape"></span>
+    ${badges[c.id.slice(-1)] && avail ? `<span class="badge">${badges[c.id.slice(-1)]}</span>` : ""}
+    <h3>${c.name}</h3>
+    <span class="sub">${c.farm} · ${c.region} · ${c.producer}</span>
+    <p class="desc">${c.description}</p>
+    <div class="chips"><span>${processEs(c.process)}</span><span>${roastEs(c.roast)}</span><span>${c.grams} g</span><span>${avail ? c.stock+" uds" : "agotado"}</span></div>
+    <div class="foot"><span class="price">${fmtCOP(c.price_cents)}</span><button>${avail ? "+ pedido" : "waitlist"}</button></div>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>

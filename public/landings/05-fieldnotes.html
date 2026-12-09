@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 — Field notes / lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f2efe6; --ink:#23211b; --line:#23211b; --blue:#2244aa; --red:#bb3322; --muted:#78735f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"IBM Plex Mono",monospace;
+    background-image:linear-gradient(rgba(35,33,27,.045) 1px, transparent 1px);
+    background-size:100% 28px; }
+  .sans { font-family:"Inter",sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  .doc-head { border:2px solid var(--line); margin:28px 0 0; background:rgba(255,255,255,.5); }
+  .doc-head .top { display:flex; justify-content:space-between; border-bottom:2px solid var(--line); padding:14px 20px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .doc-head .title-row { padding:34px 20px 26px; }
+  .doc-head h1 { font-size:clamp(30px,5vw,58px); font-weight:600; letter-spacing:-.02em; line-height:1.05; text-transform:uppercase; }
+  .doc-head h1 .o { color:var(--blue); }
+  .doc-head .sub { margin-top:14px; font-size:13px; color:var(--muted); max-width:64ch; line-height:1.7; }
+  .doc-head .fields { display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--line); }
+  .doc-head .fields div { padding:12px 20px; border-right:2px solid var(--line); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+  .doc-head .fields div:last-child { border-right:0; }
+  .doc-head .fields b { display:block; color:var(--ink); font-size:13px; margin-top:5px; font-weight:600; }
+
+  .stamp { position:relative; display:inline-block; border:2.5px solid var(--red); color:var(--red);
+    padding:8px 18px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.2em;
+    transform:rotate(-3deg); margin-top:-14px; margin-left:12px; background:var(--bg); }
+
+  .catalog { margin-top:48px; }
+  .cat-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:20px; font-size:11px; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); }
+  .sheet { border:2px solid var(--line); background:rgba(255,255,255,.55); margin-bottom:26px; }
+  .sheet .s-head { display:grid; grid-template-columns:auto 1fr auto auto; gap:22px; align-items:center; padding:20px 24px; }
+  .sheet .code { border:2px solid var(--line); padding:8px 12px; font-weight:600; font-size:13px; background:var(--bg); }
+  .sheet h3 { font-size:21px; font-weight:600; letter-spacing:-.01em; }
+  .sheet h3 small { display:block; font-size:10.5px; font-weight:400; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-top:4px; }
+  .sheet .price { font-size:22px; font-weight:600; }
+  .sheet .price small { font-size:10px; color:var(--muted); display:block; text-align:right; letter-spacing:.1em; }
+  .sheet .add { border:2px solid var(--line); background:var(--ink); color:var(--bg); font-family:inherit;
+    font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.12em; padding:10px 16px; cursor:pointer; }
+  .sheet .add:hover { background:var(--blue); border-color:var(--blue); }
+  .sheet .s-body { border-top:1px dashed var(--line); display:grid; grid-template-columns:repeat(5,1fr); }
+  .sheet .s-body div { padding:12px 24px 14px; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); border-right:1px dashed var(--line); }
+  .sheet .s-body div:last-child { border-right:0; }
+  .sheet .s-body b { display:block; color:var(--ink); font-size:12px; margin-top:5px; text-transform:none; letter-spacing:0; font-weight:500; }
+  .sheet .notes-line { border-top:1px dashed var(--line); padding:12px 24px; font-size:12.5px; font-style:italic; color:var(--muted); }
+  .sheet .notes-line::before { content:"notas → "; font-style:normal; font-weight:600; color:var(--red); text-transform:uppercase; font-size:10px; letter-spacing:.14em; }
+
+  .protocol { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:2px solid var(--line); margin:48px 0; background:rgba(255,255,255,.4); }
+  .protocol div { padding:24px; border-right:2px solid var(--line); }
+  .protocol div:last-child { border-right:0; }
+  .protocol .k { font-size:10px; text-transform:uppercase; letter-spacing:.16em; color:var(--blue); font-weight:600; }
+  .protocol h4 { font-size:15px; font-weight:600; margin:10px 0 8px; text-transform:uppercase; }
+  .protocol p { font-size:12.5px; line-height:1.75; color:var(--muted); }
+
+  footer { border-top:2px solid var(--line); padding:20px 0 40px; display:flex; justify-content:space-between;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); flex-wrap:wrap; gap:8px; }
+  @media (max-width:860px){
+    .doc-head .fields{grid-template-columns:1fr 1fr;} .doc-head .fields div{border-bottom:2px solid var(--line);}
+    .sheet .s-head{grid-template-columns:1fr;gap:12px;} .sheet .price small{text-align:left;}
+    .sheet .s-body{grid-template-columns:1fr 1fr;} .protocol{grid-template-columns:1fr;}
+    .protocol div{border-right:0;border-bottom:2px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-head">
+    <div class="top"><span>REGISTRO DE TOSTIÓN — CP/2026</span><span>DOC. 014 · REV. C</span></div>
+    <div class="title-row">
+      <h1>Bitácora del <span class="o">tostador</span></h1>
+      <p class="sub sans" style="font-family:'Inter',sans-serif">Catálogo vivo de lotes colombianos. Cada bolsa sale con su ficha: finca, altitud, proceso y curva de tueste. Tostamos bajo pedido; el registro se actualiza cada martes.</p>
+      <span class="stamp">● Tostado bajo pedido</span>
+    </div>
+    <div class="fields">
+      <div>Origen<b>Huila · Nariño · Tolima</b></div>
+      <div>Coordenada base<b>2°32′N 75°39′O</b></div>
+      <div>Altitud rango<b>1.680 – 1.950 m</b></div>
+      <div>Últ. tueste<b>martes, 06:00</b></div>
+    </div>
+  </div>
+
+  <section class="catalog">
+    <div class="cat-head"><span>LOTES ACTIVOS — 03</span><span>FORMATO: 250 G EN GRANO</span></div>
+
+    <article class="sheet">
+      <div class="s-head">
+        <span class="code">L-01</span>
+        <h3>Huila Natural Caturra<small>Finca El Mirador · Huila, Colombia</small></h3>
+        <span class="price">$30.000<small>COP / 250 g</small></span>
+        <button class="add">+ Al pedido</button>
+      </div>
+      <div class="s-body">
+        <div>Proceso<b>Natural</b></div><div>Tueste<b>Medio</b></div><div>Altitud<b>1.750 m</b></div><div>Recolección<b>Abr 2026</b></div><div>Stock<b>24 bolsas</b></div>
+      </div>
+      <p class="notes-line">panela, mandarina, cuerpo sedoso — taza 86.5</p>
+    </article>
+
+    <article class="sheet">
+      <div class="s-head">
+        <span class="code">L-02</span>
+        <h3>Nariño Geisha Lavado<small>Finca La Esperanza · Nariño, Colombia</small></h3>
+        <span class="price">$32.000<small>COP / 250 g</small></span>
+        <button class="add">+ Al pedido</button>
+      </div>
+      <div class="s-body">
+        <div>Proceso<b>Lavado</b></div><div>Tueste<b>Claro</b></div><div>Altitud<b>1.950 m</b></div><div>Recolección<b>Mar 2026</b></div><div>Stock<b>12 bolsas</b></div>
+      </div>
+      <p class="notes-line">jazmín, bergamota, miel de caña — taza 88.0</p>
+    </article>
+
+    <article class="sheet">
+      <div class="s-head">
+        <span class="code">L-03</span>
+        <h3>Tolima Caturra Carbonic<small>Finca La Esperanza · Tolima, Colombia</small></h3>
+        <span class="price">$24.000<small>COP / 250 g</small></span>
+        <button class="add">+ Al pedido</button>
+      </div>
+      <div class="s-body">
+        <div>Proceso<b>Carbonic</b></div><div>Tueste<b>Medio-claro</b></div><div>Altitud<b>1.680 m</b></div><div>Recolección<b>Abr 2026</b></div><div>Stock<b>18 bolsas</b></div>
+      </div>
+      <p class="notes-line">fresa, cacao, balsámico — taza 85.0</p>
+    </article>
+  </section>
+
+  <section class="protocol">
+    <div><span class="k">PROTOCOLO 01</span><h4>Pedido → tueste</h4><p>Tu pedido entra en la cola del martes. El tueste dura 14 minutos; el reposo, 24 horas.</p></div>
+    <div><span class="k">PROTOCOLO 02</span><h4>Empaque con ficha</h4><p>Cada bolsa lleva impresa su ficha de tueste: fecha, curva y notas de catación.</p></div>
+    <div><span class="k">PROTOCOLO 03</span><h4>Pago por PSE</h4><p>Confirmas el pedido, enviamos el dato PSE y liberamos el tueste al recibir el comprobante.</p></div>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect — Bogotá</span>
+    <span>Registro CP/2026</span>
+  </footer>
+</div>
+</body>
+</html>

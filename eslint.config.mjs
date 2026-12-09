@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Showroom de landings (scripts planos cargados por <script>, no módulos):
+    "public/landings/**",
   ]),
 ]);
 

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19 — Suscripción con calculadora de ahorro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f7f4ec; --ink:#21271f; --muted:#79806f; --line:#dcd8c8; --green:#2f6b3c; --cream:#fffdf6; --gold:#c99a3a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Bricolage Grotesque",sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 28px; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+  .brand { font-weight:800; font-size:17px; }
+  nav .pill { background:var(--green); color:#fff; font-size:12.5px; font-weight:600; padding:7px 16px; border-radius:99px; }
+
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; padding:44px 0 60px; align-items:center; }
+  .hero .k { font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--green); }
+  .hero h1 { font-weight:800; font-size:clamp(36px,5.4vw,60px); letter-spacing:-.035em; line-height:1.02; margin:16px 0; }
+  .hero h1 em { font-style:normal; color:var(--green); }
+  .hero p { color:var(--muted); font-size:15.5px; line-height:1.75; max-width:46ch; }
+  .hero .mini { display:flex; gap:24px; margin-top:26px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+  .hero .mini b { color:var(--ink); }
+
+  .calc { background:var(--cream); border:1.5px solid var(--line); border-radius:22px; padding:30px; box-shadow:0 24px 50px -30px rgba(33,39,31,.3); }
+  .calc h3 { font-size:15px; font-weight:800; margin-bottom:18px; }
+  .calc .freq { display:flex; gap:8px; margin-bottom:20px; }
+  .calc .freq button { flex:1; font-family:inherit; font-size:13px; font-weight:600; padding:11px 8px; border-radius:10px;
+    border:1.5px solid var(--line); background:#fff; cursor:pointer; color:var(--muted); }
+  .calc .freq button.on { border-color:var(--green); background:var(--green); color:#fff; }
+  .calc .freq button small { display:block; font-size:10px; font-weight:400; margin-top:2px; }
+  .calc .bags { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  .calc .bags span { font-size:13.5px; color:var(--muted); }
+  .calc .stepper { display:flex; align-items:center; gap:14px; }
+  .calc .stepper button { width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line); background:#fff;
+    font-size:17px; cursor:pointer; font-family:inherit; }
+  .calc .stepper b { font-family:"Space Mono",monospace; font-size:19px; min-width:26px; text-align:center; }
+  .calc .result { border-top:1.5px dashed var(--line); padding-top:18px; }
+  .calc .result .line { display:flex; justify-content:space-between; font-size:13.5px; color:var(--muted); padding:4px 0; }
+  .calc .result .line.save b { color:var(--green); }
+  .calc .result .total { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; }
+  .calc .result .total span { font-size:13px; color:var(--muted); }
+  .calc .result .total b { font-family:"Space Mono",monospace; font-size:30px; font-weight:700; }
+  .calc .result .total s { color:var(--muted); font-size:15px; margin-right:8px; }
+  .calc .cta { display:block; margin-top:18px; background:var(--ink); color:#fff; text-align:center; text-decoration:none;
+    font-weight:700; font-size:14.5px; padding:15px; border-radius:12px; }
+  .calc .cta:hover { background:var(--green); }
+  .calc .fine { margin-top:10px; font-size:11.5px; color:var(--muted); text-align:center; }
+
+  .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding-bottom:60px; }
+  .plan { background:var(--cream); border:1.5px solid var(--line); border-radius:18px; padding:26px; position:relative; }
+  .plan.hot { border-color:var(--green); box-shadow:0 18px 40px -24px rgba(47,107,60,.4); }
+  .plan .flag { position:absolute; top:-12px; left:24px; background:var(--gold); color:#fff; font-size:10.5px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.1em; padding:4px 12px; border-radius:99px; }
+  .plan h3 { font-size:18px; font-weight:800; }
+  .plan .desc { font-size:13px; color:var(--muted); margin:8px 0 16px; line-height:1.6; min-height:42px; }
+  .plan .p { font-family:"Space Mono",monospace; font-size:26px; font-weight:700; }
+  .plan .p small { font-size:12px; color:var(--muted); font-weight:400; }
+  .plan ul { list-style:none; margin-top:16px; }
+  .plan li { font-size:13px; padding:6px 0 6px 24px; position:relative; color:#4a5142; }
+  .plan li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700; }
+  .plan button { margin-top:18px; width:100%; font-family:inherit; font-weight:700; font-size:13.5px; padding:12px;
+    border-radius:10px; border:1.5px solid var(--ink); background:transparent; cursor:pointer; }
+  .plan.hot button { background:var(--green); border-color:var(--green); color:#fff; }
+
+  footer { border-top:1px solid var(--line); padding:26px 0 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); }
+  @media (max-width:880px){ .hero{grid-template-columns:1fr;} .plans{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect · Club</span>
+    <span class="pill">Ahorra hasta 18%</span>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="k">Suscripción de café fresco</span>
+      <h1>Nunca más cafeína <em>vieja.</em></h1>
+      <p>Tú eliges el ritmo, nosotros tostamos el martes anterior a cada envío. Cada bolsa sale con fecha de tueste de esa semana — no puede llegar más fresca.</p>
+      <div class="mini">
+        <span><b>Pausa</b> cuando quieras</span>
+        <span><b>Cambia</b> de lote cada mes</span>
+        <span><b>Cancela</b> en un clic</span>
+      </div>
+    </div>
+
+    <div class="calc">
+      <h3>Calcula tu plan</h3>
+      <div class="freq" id="freq">
+        <button data-f="weekly">Semanal<small>el bebedor intensivo</small></button>
+        <button data-f="biweekly" class="on">Quincenal<small>el más popular</small></button>
+        <button data-f="monthly">Mensual<small>el casual</small></button>
+      </div>
+      <div class="bags">
+        <span>Bolsas por envío (250 g)</span>
+        <span class="stepper">
+          <button id="minus">−</button><b id="n">2</b><button id="plus">+</button>
+        </span>
+      </div>
+      <div class="result">
+        <div class="line"><span>Precio normal (3 envíos)</span><span id="normal">$180.000</span></div>
+        <div class="line save"><span>Descuento suscriptor</span><b id="save">−$27.000</b></div>
+        <div class="total"><span>Tu envío:</span><span><s id="old">$180.000</s><b id="new">$153.000</b></span></div>
+        <a class="cta" href="#">Suscribirme y ahorrar →</a>
+        <p class="fine">Primer envío con 18% off · sin permanencia</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans">
+    <article class="plan">
+      <h3>Despertador</h3>
+      <p class="desc">1 bolsa por semana, siempre un lote distinto. Para quien vive del café.</p>
+      <span class="p">$120.000<small>/mes aprox.</small></span>
+      <ul><li>18% off en cada envío</li><li>Ficha de tueste impresa</li><li>Envío gratis nacional</li></ul>
+      <button>Elegir Despertador</button>
+    </article>
+    <article class="plan hot">
+      <span class="flag">Más elegido</span>
+      <h3>Catador</h3>
+      <p class="desc">2 bolsas quincenales: un clásico y un experimental rotativo.</p>
+      <span class="p">$122.400<small>/mes aprox.</small></span>
+      <ul><li>18% off + acceso a drops</li><li>Notas de catación del mes</li><li>Cambia lote cuando quieras</li></ul>
+      <button>Elegir Catador</button>
+    </article>
+    <article class="plan">
+      <h3>Dominguito</h3>
+      <p class="desc">1 bolsa al mes, elegida por el equipo de tueste. Sin decidir nada.</p>
+      <span class="p">$98.400<small>/mes aprox.</small></span>
+      <ul><li>18% off en cada envío</li><li>Surpresa del tostador</li><li>Pausa ilimitada</li></ul>
+      <button>Elegir Dominguito</button>
+    </article>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>suscripciones · pausa · cancela cuando quieras</span>
+    <span>Bogotá, Colombia</span>
+  </footer>
+</div>
+
+<script>
+const fmt = n => "$" + n.toLocaleString("es-CO");
+let freq = "biweekly", bags = 2;
+const pricePerBag = 30000;
+const perMonth = { weekly: 4, biweekly: 2, monthly: 1 };
+const discount = { weekly: .15, biweekly: .18, monthly: .12 };
+
+function render(){
+  const perShipment = bags * pricePerBag;
+  const normal = perShipment * perMonth[freq] * 3;
+  const disc = Math.round(normal * discount[freq]);
+  document.getElementById("n").textContent = bags;
+  document.getElementById("normal").textContent = fmt(normal);
+  document.getElementById("save").textContent = "−" + fmt(disc);
+  document.getElementById("old").textContent = fmt(normal);
+  document.getElementById("new").textContent = fmt(normal - disc);
+}
+document.querySelectorAll("#freq button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#freq button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); freq = b.dataset.f; render();
+});
+document.getElementById("minus").onclick = () => { if (bags > 1){ bags--; render(); } };
+document.getElementById("plus").onclick = () => { if (bags < 6){ bags++; render(); } };
+render();
+</script>
+</body>
+</html>

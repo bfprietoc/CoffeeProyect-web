@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 — Etiqueta vintage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#efe6d3; --paper2:#e6dbc2; --ink:#33291c; --red:#9e3b24; --green:#43552f; --gold:#b98a2f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif;
+    background-image:radial-gradient(rgba(51,41,28,.05) 1px, transparent 1px); background-size:4px 4px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  .ticket-top { display:flex; justify-content:center; gap:0; font-family:"Special Elite",monospace; font-size:11.5px;
+    text-transform:uppercase; letter-spacing:.2em; padding:12px 0; border-bottom:2px solid var(--ink); color:var(--red); flex-wrap:wrap; }
+  .ticket-top span { margin:0 22px; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:22px 0; }
+  .brand { font-family:"Abril Fatface",serif; font-size:30px; letter-spacing:.01em; }
+  .brand small { display:block; font-family:"Special Elite",monospace; font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--red); }
+  nav .links { display:flex; gap:22px; font-family:"Special Elite",monospace; font-size:12px; text-transform:uppercase; letter-spacing:.12em; }
+  nav a { color:var(--ink); text-decoration:none; border-bottom:2px solid transparent; }
+  nav a:hover { border-bottom-color:var(--red); color:var(--red); }
+
+  .hero { text-align:center; padding:56px 0 20px; position:relative; }
+  .hero .frame { border:3px double var(--ink); max-width:760px; margin:0 auto; padding:52px 40px 44px; position:relative; background:rgba(255,252,244,.5); }
+  .hero .frame::before, .hero .frame::after { content:"✦"; position:absolute; top:-14px; background:var(--paper); padding:0 10px; font-size:18px; color:var(--red); }
+  .hero .frame::before { left:24px; } .hero .frame::after { right:24px; }
+  .hero .est { font-family:"Special Elite",monospace; font-size:12px; letter-spacing:.34em; text-transform:uppercase; color:var(--green); }
+  .hero h1 { font-family:"Abril Fatface",serif; font-weight:400; font-size:clamp(44px,7.5vw,92px); line-height:.95; margin:18px 0 10px; }
+  .hero h1 em { font-family:"Playfair Display",serif; font-style:italic; font-weight:500; color:var(--red); }
+  .hero .rule { display:flex; align-items:center; gap:14px; max-width:420px; margin:20px auto; color:var(--gold); }
+  .hero .rule::before, .hero .rule::after { content:""; flex:1; border-top:1px solid var(--gold); }
+  .hero p { font-size:16px; line-height:1.75; max-width:52ch; margin:0 auto; }
+  .hero .seal { position:absolute; right:-26px; top:-26px; width:104px; height:104px; border-radius:50%;
+    border:2.5px solid var(--red); color:var(--red); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:"Special Elite",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.14em; text-align:center;
+    transform:rotate(9deg); background:rgba(239,230,211,.9); line-height:1.5; }
+  .hero .seal b { font-size:17px; font-family:"Playfair Display",serif; letter-spacing:0; }
+  .hero .cta { display:inline-block; margin-top:30px; font-family:"Special Elite",monospace; font-size:13px; text-transform:uppercase;
+    letter-spacing:.18em; background:var(--ink); color:var(--paper); padding:14px 32px; text-decoration:none;
+    box-shadow:4px 4px 0 rgba(51,41,28,.25); }
+  .hero .cta:hover { background:var(--red); }
+
+  .bags { display:grid; grid-template-columns:repeat(3,1fr); gap:34px; padding:64px 0 30px; }
+  .bag { border:2.5px solid var(--ink); background:#fbf7ec; position:relative; padding:30px 24px 24px; text-align:center;
+    box-shadow:6px 6px 0 rgba(51,41,28,.16); }
+  .bag::before { content:""; position:absolute; inset:7px; border:1.5px dashed rgba(51,41,28,.4); pointer-events:none; }
+  .bag .top { font-family:"Special Elite",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.24em; color:var(--green); }
+  .bag h3 { font-family:"Abril Fatface",serif; font-weight:400; font-size:30px; line-height:1; margin:12px 0 4px; }
+  .bag .origin { font-family:"Playfair Display",serif; font-style:italic; font-size:15px; color:var(--red); margin-bottom:16px; }
+  .bag .medallion { width:86px; height:86px; margin:0 auto 16px; border-radius:50%; border:2.5px solid var(--ink);
+    background:var(--paper2); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:"Special Elite",monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:.1em; line-height:1.5; }
+  .bag .medallion b { font-family:"Abril Fatface",serif; font-size:20px; letter-spacing:0; }
+  .bag .notes { font-size:14px; line-height:1.6; min-height:66px; }
+  .bag .price-row { margin-top:18px; border-top:2px solid var(--ink); padding-top:14px; display:flex; justify-content:space-between; align-items:center; }
+  .bag .price { font-family:"Abril Fatface",serif; font-size:26px; }
+  .bag .price small { font-family:"Special Elite",monospace; font-size:10px; letter-spacing:.1em; }
+  .bag button { font-family:"Special Elite",monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em;
+    border:2px solid var(--ink); background:transparent; padding:8px 14px; cursor:pointer; }
+  .bag button:hover { background:var(--ink); color:var(--paper); }
+  .bag .ribbon { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--red); color:var(--paper);
+    font-family:"Special Elite",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.16em; padding:4px 16px; }
+
+  .promise { margin:48px 0; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); padding:34px 0;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:30px; text-align:center; }
+  .promise b { font-family:"Playfair Display",serif; font-style:italic; font-size:19px; display:block; margin-bottom:8px; color:var(--red); }
+  .promise p { font-size:13.5px; line-height:1.6; }
+
+  footer { padding:26px 0 44px; text-align:center; font-family:"Special Elite",monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:.22em; color:rgba(51,41,28,.65); }
+  @media (max-width:880px){ .bags{grid-template-columns:1fr;} .promise{grid-template-columns:1fr;} .hero .seal{display:none;} }
+</style>
+</head>
+<body>
+
+  <div class="ticket-top">
+    <span>Est. 2024</span><span>Tueste artesanal</span><span>Finca → Taza</span><span>Pago PSE</span><span>Envíos toda Colombia</span>
+  </div>
+
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect<small>Café de especialidad</small></span>
+    <span class="links"><a href="#">Catálogo</a><a href="#">La finca</a><a href="#">Su cuenta</a></span>
+  </nav>
+
+  <section class="hero">
+    <div class="frame">
+      <span class="seal"><b>72h</b>del tueste<br>a su puerta</span>
+      <p class="est">— Tostaduría de barrio, orgullo campirano —</p>
+      <h1>Café <em>de la finca,</em><br>a la manera de antes</h1>
+      <div class="rule">✦</div>
+      <p>Tres lotes, tres fincas verificadas, una obsesión: que la bolsa que le lleva su nombre sepa exactamente a lo que debe. Tostamos bajo pedido, como manda la costumbre.</p>
+      <a class="cta" href="#">Ver los lotes ↓</a>
+    </div>
+  </section>
+
+  <section class="bags">
+    <article class="bag">
+      <span class="ribbon">El favorito</span>
+      <span class="top">Lote № 01 · Huila</span>
+      <h3>Caturra<br>Natural</h3>
+      <p class="origin">Finca El Mirador · 1.750 m</p>
+      <div class="medallion"><b>86.5</b>puntos de<br>catación</div>
+      <p class="notes">Panela de bloque, mandarina madura y un cuerpo sedoso que se queda. El de todos los días que se respeta.</p>
+      <div class="price-row"><span class="price">$30.000 <small>/250 g</small></span><button>Agregar</button></div>
+    </article>
+
+    <article class="bag">
+      <span class="top">Lote № 02 · Nariño</span>
+      <h3>Geisha<br>Lavado</h3>
+      <p class="origin">Finca La Esperanza · 1.950 m</p>
+      <div class="medallion"><b>88.0</b>puntos de<br>catación</div>
+      <p class="notes">Jazmín en flor, bergamota y miel de caña. La bolsa que se guarda para los días importantes.</p>
+      <div class="price-row"><span class="price">$32.000 <small>/250 g</small></span><button>Agregar</button></div>
+    </article>
+
+    <article class="bag">
+      <span class="ribbon">Edición rara</span>
+      <span class="top">Lote № 03 · Tolima</span>
+      <h3>Caturra<br>Carbonic</h3>
+      <p class="origin">Finca La Esperanza · 1.680 m</p>
+      <div class="medallion"><b>85.0</b>puntos de<br>catación</div>
+      <p class="notes">Fresa, cacao y un balsámico que llega sin pedir permiso. Fermentación de 96 horas.</p>
+      <div class="price-row"><span class="price">$24.000 <small>/250 g</small></span><button>Agregar</button></div>
+    </article>
+  </section>
+
+  <section class="promise">
+    <div><b>«Nombre en la bolsa»</b><p>Cada café lleva la finca, la fecha y la coordenada. Si no lo podemos nombrar, no lo tostamos.</p></div>
+    <div><b>«Tostado el martes»</b><p>Su café se tuesta el martes siguiente a su pedido. Nunca antes, nunca de más.</p></div>
+    <div><b>«Pago conversado»</b><p>Pedido, dato PSE y comprobante. Una conversación de dos minutos, sin pasarelas.</p></div>
+  </section>
+
+  <footer>© 2026 CoffeeProyect · Bogotá, Colombia · Hecho a mano, con calma</footer>
+</div>
+</body>
+</html>

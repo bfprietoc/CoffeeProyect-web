@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 — Swiss grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4f4f2; --ink:#111; --line:#111; --red:#e02b1a; --muted:#8a8a85; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Inter",sans-serif; }
+  .mono { font-family:"Space Grotesk",monospace; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 40px; }
+
+  header { display:grid; grid-template-columns:1fr 1fr; padding:28px 0; border-bottom:2px solid var(--line); align-items:baseline; }
+  header .brand { font-weight:800; font-size:15px; letter-spacing:.02em; text-transform:uppercase; }
+  header .brand::before { content:"●"; color:var(--red); margin-right:10px; }
+  header nav { display:flex; justify-content:flex-end; gap:32px; font-size:13px; font-weight:500; }
+  header a { color:var(--ink); text-decoration:none; }
+  header a:hover { color:var(--red); }
+
+  .hero { display:grid; grid-template-columns:repeat(12,1fr); gap:0; padding:80px 0 0; border-bottom:2px solid var(--line); }
+  .hero .left { grid-column:1/9; }
+  .hero .right { grid-column:9/13; border-left:2px solid var(--line); padding-left:32px; align-self:end; padding-bottom:8px; }
+  .hero h1 { font-weight:800; font-size:clamp(48px,7.5vw,104px); line-height:.95; letter-spacing:-.045em; }
+  .hero h1 .r { color:var(--red); }
+  .hero .right p { font-size:15px; line-height:1.65; color:#3d3d3a; margin-bottom:20px; }
+  .hero .btn { display:inline-block; background:var(--ink); color:var(--bg); font-size:13px; font-weight:600;
+    text-transform:uppercase; letter-spacing:.08em; padding:14px 28px; text-decoration:none; }
+  .hero .btn:hover { background:var(--red); }
+  .hero .meta { grid-column:1/13; display:flex; gap:48px; padding:28px 0; font-size:11px; font-weight:500;
+    text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+  .hero .meta b { color:var(--ink); font-weight:600; }
+
+  .catalog { padding:0 0 40px; }
+  .row { display:grid; grid-template-columns:60px 4fr 3fr 1.4fr 40px; gap:24px; align-items:center;
+    padding:34px 0; border-bottom:1px solid #cfcdc7; transition:background .12s; cursor:pointer; }
+  .row:hover { background:#eceae5; }
+  .row .n { font-size:12px; font-weight:500; color:var(--muted); font-family:"Space Grotesk",sans-serif; }
+  .row h3 { font-size:26px; font-weight:700; letter-spacing:-.02em; }
+  .row .notes { font-size:13.5px; color:#55554f; line-height:1.55; }
+  .row .price { font-size:22px; font-weight:800; letter-spacing:-.02em; }
+  .row .price small { display:block; font-size:10.5px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-top:3px; }
+  .row .arrow { font-size:20px; color:var(--red); opacity:0; transition:opacity .12s; }
+  .row:hover .arrow { opacity:1; }
+
+  .principles { display:grid; grid-template-columns:repeat(3,1fr); border:2px solid var(--line); margin:64px 0; }
+  .principles > div { padding:36px 32px; border-right:2px solid var(--line); }
+  .principles > div:last-child { border-right:0; }
+  .principles .idx { font-size:44px; font-weight:800; color:var(--red); letter-spacing:-.04em; }
+  .principles h4 { font-size:16px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin:14px 0 10px; }
+  .principles p { font-size:14px; line-height:1.6; color:#4a4a45; }
+
+  footer { border-top:2px solid var(--line); padding:28px 0 44px; display:flex; justify-content:space-between;
+    font-size:11.5px; font-weight:500; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); flex-wrap:wrap; gap:10px; }
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;} .hero .right{grid-column:1;border-left:0;padding-left:0;margin-top:32px;}
+    .row{grid-template-columns:1fr;gap:8px;} .row .arrow{display:none;}
+    .principles{grid-template-columns:1fr;} .principles>div{border-right:0;border-bottom:2px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">CoffeeProyect</span>
+    <nav><a href="#">Catálogo</a><a href="#">Origen</a><a href="#">Cuenta</a></nav>
+  </header>
+
+  <section class="hero">
+    <div class="left">
+      <h1>Café de<br>especialidad.<br>Sin <span class="r">ruido.</span></h1>
+    </div>
+    <div class="right">
+      <p>Tostado bajo pedido desde fincas colombianas verificadas. Un catálogo corto, datos completos de cada lote y pago directo. Nada más.</p>
+      <a class="btn" href="#">Ver catálogo</a>
+    </div>
+    <div class="meta">
+      <span><b>3</b> lotes activos</span>
+      <span>Huila · Nariño · Tolima</span>
+      <span>Tueste <b>martes</b></span>
+      <span>Envío nacional</span>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="row">
+      <span class="n">01</span>
+      <h3>Huila Natural Caturra</h3>
+      <span class="notes">Lavado · tueste medio · 1.750 msnm<br>Panela, mandarina, cuerpo sedoso</span>
+      <span class="price">$30.000<small>250 g · COP</small></span>
+      <span class="arrow">→</span>
+    </div>
+    <div class="row">
+      <span class="n">02</span>
+      <h3>Nariño Geisha Lavado</h3>
+      <span class="notes">Lavado · tueste claro · 1.950 msnm<br>Jazmín, bergamota, miel de caña</span>
+      <span class="price">$32.000<small>250 g · COP</small></span>
+      <span class="arrow">→</span>
+    </div>
+    <div class="row">
+      <span class="n">03</span>
+      <h3>Tolima Caturra Carbonic</h3>
+      <span class="notes">Carbonic · tueste medio-claro · 1.680 msnm<br>Fresa, cacao, balsámico</span>
+      <span class="price">$24.000<small>250 g · COP</small></span>
+      <span class="arrow">→</span>
+    </div>
+  </section>
+
+  <section class="principles">
+    <div><div class="idx">01</div><h4>Trazabilidad</h4><p>Finca, altitud, proceso y fecha de recolección en cada bolsa. Sin cajas negras.</p></div>
+    <div><div class="idx">02</div><h4>Frescura</h4><p>No tostamos hasta que pides. Tu café sale en menos de 72 horas del tostador.</p></div>
+    <div><div class="idx">03</div><h4>Simplicidad</h4><p>Pides, pagas por PSE y confirmamos tu pedido a mano. Una conversación, no un checkout.</p></div>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>Bogotá, Colombia</span>
+    <span>hola@coffeeproyect.co</span>
+  </footer>
+</div>
+</body>
+</html>
