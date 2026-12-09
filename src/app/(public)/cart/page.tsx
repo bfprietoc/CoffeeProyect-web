@@ -18,10 +18,10 @@ export default function CartPage() {
   if (cart.isPending) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-10" aria-busy>
-        <h1 className="text-2xl font-bold tracking-tight">Tu carrito</h1>
+        <h1 className="font-display text-4xl uppercase">Tu carrito</h1>
         <div className="mt-6 space-y-3">
-          <div className="h-16 animate-pulse rounded-lg bg-muted" />
-          <div className="h-16 animate-pulse rounded-lg bg-muted" />
+          <div className="h-16 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
+          <div className="h-16 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
         </div>
       </div>
     );
@@ -30,8 +30,8 @@ export default function CartPage() {
   if (cart.isError) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-10">
-        <h1 className="text-2xl font-bold tracking-tight">Tu carrito</h1>
-        <div className="mt-6 rounded-lg border p-6 text-center">
+        <h1 className="font-display text-4xl uppercase">Tu carrito</h1>
+        <div className="mt-6 border-[2.5px] border-foreground bg-card p-6 text-center shadow-hard">
           <p className="text-muted-foreground">No se pudo cargar el carrito.</p>
           <Button variant="outline" className="mt-3" onClick={() => cart.refetch()}>
             Reintentar
@@ -46,11 +46,11 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-10">
-        <h1 className="text-2xl font-bold tracking-tight">Tu carrito</h1>
-        <div className="mt-6 rounded-lg border p-10 text-center">
+        <h1 className="font-display text-4xl uppercase">Tu carrito</h1>
+        <div className="mt-6 border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard">
           <p className="text-muted-foreground">Tu carrito está vacío.</p>
           <Link href="/coffees" className="mt-3 inline-block">
-            <Button>Ver catálogo</Button>
+            <Button className="border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]">Ver catálogo</Button>
           </Link>
         </div>
       </div>
@@ -76,19 +76,19 @@ function CartItems({
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
-      <h1 className="text-2xl font-bold tracking-tight">Tu carrito</h1>
+      <h1 className="font-display text-4xl uppercase">Tu carrito</h1>
 
-      <ul className="mt-6 divide-y rounded-xl border">
+      <ul className="mt-6 divide-y-2 divide-foreground/20 border-[2.5px] border-foreground bg-card shadow-hard">
         {items.map((item) => (
           <li key={item.coffee_id} className="flex flex-wrap items-center gap-3 p-4">
             <div className="min-w-0 flex-1">
               <Link
                 href={`/coffees/${item.coffee_id}`}
-                className="font-medium transition-colors hover:text-primary"
+                className="font-display text-lg uppercase transition-colors hover:text-zine-orange"
               >
                 {item.coffee_name}
               </Link>
-              <p className="mt-0.5 text-sm text-muted-foreground">
+              <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                 Bolsa de {item.bag_size_grams} g · {formatPrice(item.unit_price_cents, currency)} c/u
               </p>
             </div>
@@ -102,7 +102,7 @@ function CartItems({
               max={20}
             />
 
-            <span className="w-24 text-right font-medium tabular-nums">
+            <span className="w-24 text-right font-bold tabular-nums">
               {formatPrice(item.subtotal_cents, currency)}
             </span>
 
@@ -118,10 +118,10 @@ function CartItems({
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-[2.5px] border-foreground bg-card p-4 shadow-hard">
         <div>
-          <p className="text-sm text-muted-foreground">Total</p>
-          <p className="text-xl font-bold tabular-nums">
+          <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">Total</p>
+          <p className="font-display text-2xl tabular-nums">
             {formatPrice(totalCents, currency)}
           </p>
         </div>
@@ -130,13 +130,13 @@ function CartItems({
             Vaciar carrito
           </Button>
           <Link href={authed ? "/checkout" : "/login?next=/checkout"}>
-            <Button>Ir a pagar</Button>
+            <Button className="border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]">Ir a pagar</Button>
           </Link>
         </div>
       </div>
 
       <p className="mt-4 text-center">
-        <Link href="/coffees" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+        <Link href="/coffees" className="font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground">
           ← Seguir comprando
         </Link>
       </p>
