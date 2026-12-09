@@ -41,13 +41,14 @@ function pt(m: number, t: number): [number, number] {
   return [X0 + (m / MAX_MIN) * (MAX_X - X0), Y0 - (t / MAX_T) * (Y0 - MAX_Y)];
 }
 
-const PATH_D = DATA.map(
-  (d, i) =>
-    (i ? "L" : "M") +
-    pt(d[0], d[1])
-      .map((v) => v.toFixed(1))
-      .join(" "),
-).join(" ");
+const pathD = (rows: [number, number][]) =>
+  rows.map((d, i) => (i ? "L" : "M") + pt(d[0], d[1]).map((v) => v.toFixed(1)).join(" ")).join(" ");
+
+const PATH_D = pathD(DATA);
+/** Fase Maillard (~148°→189°, min 4→9): se resalta en yellow bajo la curva
+ * (halo), como las fases de la demo 12. */
+const MAILLARD_D = pathD(DATA.slice(4, 10));
+const MAI_LABEL = pt(6.2, 172);
 
 /** Temperatura interpolada en el minuto dado (para el punto y el pie). */
 function tempAt(minute: number): number {
@@ -194,6 +195,16 @@ export function RoastCurve({
           strokeLinecap="round"
         />
 
+        {/* halo yellow de la fase Maillard (debajo de la curva principal) */}
+        <path
+          d={MAILLARD_D}
+          fill="none"
+          stroke="var(--zine-yellow)"
+          strokeWidth="7"
+          strokeOpacity="0.9"
+          strokeLinecap="round"
+        />
+
         {/* curva dibujada (pathLength=1 normaliza el trazo) */}
         <path
           d={PATH_D}
@@ -247,6 +258,28 @@ export function RoastCurve({
           fill="var(--foreground)"
         >
           1er crack · 189°
+        </text>
+
+        {/* etiqueta de la fase Maillard (chip yellow, eq. .doodle) */}
+        <rect
+          x={MAI_LABEL[0] - 33}
+          y={MAI_LABEL[1] + 16}
+          width="66"
+          height="16"
+          fill="var(--zine-yellow)"
+          stroke="var(--foreground)"
+          strokeWidth="1.5"
+        />
+        <text
+          x={MAI_LABEL[0]}
+          y={MAI_LABEL[1] + 27.5}
+          textAnchor="middle"
+          fontFamily="var(--font-space-mono), monospace"
+          fontSize="9"
+          fontWeight="700"
+          fill="var(--foreground)"
+        >
+          MAILLARD
         </text>
       </svg>
       <div className="mt-2.5 flex justify-between font-mono text-[10px] tracking-widest text-muted-foreground uppercase">

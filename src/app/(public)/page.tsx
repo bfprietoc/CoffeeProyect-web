@@ -13,7 +13,7 @@ export default async function HomePage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
       {/* Hero mural: título + caja de la curva de tueste (demo 12) a la derecha */}
-      <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(360px,500px)] md:py-24">
+      <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
         <div className="md:self-center">
           <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
             Café de especialidad colombiano
