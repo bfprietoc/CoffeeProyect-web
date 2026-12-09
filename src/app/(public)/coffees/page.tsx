@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import { Suspense } from "react";
 import { CoffeeCard } from "@/components/catalog/coffee-card";
 import { CoffeeFilters } from "@/components/catalog/coffee-filters";
 import { Pagination } from "@/components/catalog/pagination";
-import { Button } from "@/components/ui/button";
 import {
   getCatalogFacets,
   getCatalogPage,
@@ -78,9 +79,15 @@ async function CatalogContent({
           <p className="mt-1 text-sm text-muted-foreground">
             Prueba quitando alguno o explora el catálogo completo.
           </p>
-          <Button variant="outline" className="mt-4" render={<Link href="/coffees" />}>
+          <Link
+            href="/coffees"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "mt-4 border-2 border-foreground font-bold uppercase",
+            )}
+          >
             Ver todo el catálogo
-          </Button>
+          </Link>
         </div>
       ) : (
         <>

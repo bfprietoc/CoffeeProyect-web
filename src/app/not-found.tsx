@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import { HandNote } from "@/components/ui/hand-note";
 
 export default function GlobalNotFound() {
@@ -17,12 +18,15 @@ export default function GlobalNotFound() {
         <p className="mt-2 text-sm text-muted-foreground">
           La ruta que buscas no existe.
         </p>
-        <Button
-          className="mt-5 border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none"
-          render={<Link href="/" />}
+        <Link
+          href="/"
+          className={cn(
+            buttonVariants(),
+            "mt-5 border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none",
+          )}
         >
           Ir a la portada
-        </Button>
+        </Link>
       </div>
     </div>
   );

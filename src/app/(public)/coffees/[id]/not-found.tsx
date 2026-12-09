@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function CoffeeNotFound() {
   return (
@@ -9,9 +10,15 @@ export default function CoffeeNotFound() {
         <p className="mt-1 text-sm text-muted-foreground">
           Este café no existe o ya no está en el catálogo.
         </p>
-        <Button className="mt-4 border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none" render={<Link href="/coffees" />}>
+        <Link
+          href="/coffees"
+          className={cn(
+            buttonVariants(),
+            "mt-4 border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none",
+          )}
+        >
           Ver catálogo
-        </Button>
+        </Link>
       </div>
     </div>
   );

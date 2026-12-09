@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -28,9 +30,9 @@ export default function CoffeesError({
         </p>
         <div className="mt-4 flex justify-center gap-3">
           <Button onClick={reset}>Reintentar</Button>
-          <Button variant="outline" render={<Link href="/" />}>
+          <Link href="/" className={cn(buttonVariants({ variant: "outline" }), "border-2 border-foreground font-bold uppercase")}>
             Ir a la portada
-          </Button>
+          </Link>
         </div>
       </div>
     </div>

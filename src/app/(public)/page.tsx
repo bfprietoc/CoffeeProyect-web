@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { cn } from "cn";
 import { CoffeeCard } from "@/components/catalog/coffee-card";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Marquee } from "@/components/ui/marquee";
 import { HandNote } from "@/components/ui/hand-note";
 import { getFeaturedCoffees } from "@/lib/server/coffees";
@@ -30,13 +31,15 @@ export default async function HomePage() {
           notas de cata en cada bolsa. Tostamos bajo pedido para que lo
           pruebes en su mejor momento.
         </p>
-        <Button
-          size="lg"
-          className="mt-8 h-12 border-[2.5px] border-foreground bg-zine-green px-8 font-bold text-white uppercase shadow-hard-sm hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px]"
-          render={<Link href="/coffees" />}
+        <Link
+          href="/coffees"
+          className={cn(
+            buttonVariants({ size: "lg" }),
+            "mt-8 h-12 border-[2.5px] border-foreground bg-zine-green px-8 font-bold text-white uppercase shadow-hard-sm hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px]",
+          )}
         >
           Ver catálogo →
-        </Button>
+        </Link>
       </section>
 
       {/* Marquesina de la casa */}
