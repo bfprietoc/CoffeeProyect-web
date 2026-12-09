@@ -13,8 +13,11 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         Saltar al contenido
       </a>
 
-      {/* Fondo generativo de granos (demo 43): decorativo, no interactivo */}
-      <BeanField count={260} roast={1} opacity={0.22} />
+      {/* Fondo generativo de granos (demo 32): mismo color/tueste (0.5),
+          misma cantidad (240); decorativo, no interactivo. Opacidad
+          reducida frente a la demo (1.0) porque aquí cubre toda la página
+          y no solo el hero — legibilidad del texto. */}
+      <BeanField count={240} roast={0.5} opacity={0.5} />
 
       <header className="sticky top-0 z-10 border-b-[2.5px] border-foreground bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4">

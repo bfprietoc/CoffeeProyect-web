@@ -20,6 +20,7 @@
   --color-zine-green: var(--zine-green);
   --color-zine-yellow: var(--zine-yellow);
   --color-zine-red: var(--zine-red);
+  --color-zine-tape: var(--zine-tape);
   /* Sombra dura de la identidad */
   --shadow-hard: 6px 6px 0 var(--foreground);
   --shadow-hard-sm: 3px 3px 0 var(--foreground);
@@ -68,34 +69,37 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Paleta mural zine×lab (demo 43). Mapeo shadcn: primary=ink, accent=yellow,
-   destructive=red. Los acentos zine viven en --zine-*. Dark mode: Fase 7. */
+/* Paleta mural zine×lab — valores EXACTOS de la demo 32 (32-zine-granos):
+   --bg/--ink/--pink/--blue/--yellow/--orange/--green del :root de la demo.
+   Mapeo shadcn: primary=ink, accent=yellow, destructive=red (#bb2222,
+   el rojo de stickers de la demo). Dark mode: Fase 7. */
 :root {
-  --background: oklch(0.955 0.018 92);   /* paper #f5f0e0 */
-  --foreground: oklch(0.225 0.012 85);   /* ink #1d1a14 */
-  --card: oklch(1 0 0);                  /* fichas blancas */
-  --card-foreground: oklch(0.225 0.012 85);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.225 0.012 85);
-  --primary: oklch(0.225 0.012 85);      /* ink — botones y bordes fuertes */
-  --primary-foreground: oklch(0.955 0.018 92);
-  --secondary: oklch(0.91 0.025 92);
-  --secondary-foreground: oklch(0.225 0.012 85);
-  --muted: oklch(0.91 0.025 92);
-  --muted-foreground: oklch(0.52 0.03 85); /* #8a8272-ish */
-  --accent: oklch(0.855 0.155 92);       /* yellow #f5c531 */
-  --accent-foreground: oklch(0.225 0.012 85);
-  --destructive: oklch(0.505 0.19 30);   /* red #c0392b */
-  --border: oklch(0.225 0.012 85);       /* bordes ink 2.5px como la demo */
-  --input: oklch(0.225 0.012 85);
-  --ring: oklch(0.225 0.012 85);
-  /* Acentos zine — uso decorativo, no semántico */
-  --zine-pink: oklch(0.665 0.19 5);      /* #f0567a */
-  --zine-blue: oklch(0.51 0.19 265);     /* #3457d5 */
-  --zine-orange: oklch(0.7 0.17 50);     /* #f0762b */
-  --zine-green: oklch(0.6 0.12 155);     /* #3f8f5f */
-  --zine-yellow: oklch(0.855 0.155 92);  /* #f5c531 */
-  --zine-red: oklch(0.505 0.19 30);      /* #c0392b */
+  --background: #f5f0e0;                 /* paper — eq. --bg de la demo 32 */
+  --foreground: #1d1a14;                 /* ink — eq. --ink de la demo 32 */
+  --card: #ffffff;                       /* fichas blancas (eq. .post) */
+  --card-foreground: #1d1a14;
+  --popover: #ffffff;
+  --popover-foreground: #1d1a14;
+  --primary: #1d1a14;                    /* ink — botones y bordes fuertes */
+  --primary-foreground: #f5f0e0;
+  --secondary: #ece5d2;                  /* paper oscuro para chips */
+  --secondary-foreground: #1d1a14;
+  --muted: #ece5d2;
+  --muted-foreground: #8a8272;           /* eq. .sub de la demo 32 */
+  --accent: #f5c531;                     /* yellow — eq. --yellow */
+  --accent-foreground: #1d1a14;
+  --destructive: #bb2222;                /* rojo de stickers de la demo 32 */
+  --border: #1d1a14;                     /* bordes ink 2.5px como la demo */
+  --input: #1d1a14;
+  --ring: #1d1a14;
+  /* Acentos zine — valores exactos de la demo 32 */
+  --zine-pink: #f0567a;
+  --zine-blue: #3457d5;
+  --zine-orange: #f0762b;
+  --zine-green: #3f8f5f;
+  --zine-yellow: #f5c531;
+  --zine-red: #bb2222;
+  --zine-tape: #f0c631;                  /* cinta (eq. rgba(240,198,49,.75)) */
   /* Sombra dura de la identidad */
   --shadow-hard: 6px 6px 0 var(--foreground);
   --shadow-hard-sm: 3px 3px 0 var(--foreground);
@@ -105,15 +109,14 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.955 0.018 92);
-  --sidebar-foreground: oklch(0.225 0.012 85);
-  --sidebar-primary: oklch(0.225 0.012 85);
-  --sidebar-primary-foreground: oklch(0.955 0.018 92);
-  --sidebar-accent: oklch(0.91 0.025 92);
-  --sidebar-accent-foreground: oklch(0.225 0.012 85);
-  --sidebar-border: oklch(0.225 0.012 85);
-  --sidebar-ring: oklch(0.225 0.012 85);
+  --sidebar: #f5f0e0;
+  --sidebar-foreground: #1d1a14;
+  --sidebar-primary: #1d1a14;
+  --sidebar-primary-foreground: #f5f0e0;
+  --sidebar-accent: #ece5d2;
+  --sidebar-accent-foreground: #1d1a14;
+  --sidebar-border: #1d1a14;
+  --sidebar-ring: #1d1a14;
 }
 
 .dark {
