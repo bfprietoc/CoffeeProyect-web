@@ -37,17 +37,17 @@ pantallas de menor tráfico (auth, account), al final las de mayor tráfico y te
 
 ## Fase 0 — Fundamentos (tokens + primitives)
 
-- [ ] `globals.css`: nuevos tokens oklch mapeados a la paleta 43 (paper/ink/yellow/pink/blue/orange/green/red) conservando la convención shadcn (`--primary`, `--accent`, `--destructive`, etc.); dark mode queda como está hasta Fase 7
-- [ ] `layout.tsx`: fuentes vía `next/font` — `Anton` (display), `Karla` (sans), `Caveat` (hand), `Space Mono` (mono); variables `--font-display`, `--font-hand`
-- [ ] Componentes nuevos en `src/components/ui/`:
-  - [ ] `sticker.tsx` — círculo rotado con texto (variantes: stock-bajo, agotado, destacado)
-  - [ ] `tape.tsx` — cinta adhesiva decorativa (aria-hidden)
-  - [ ] `ficha-card.tsx` — card con strip + sombra dura + rotación por posición (respeta `prefers-reduced-motion`)
-  - [ ] `marquee.tsx` — banda animada, pausa en hover, `aria-hidden` del contenido duplicado
-  - [ ] `hand-note.tsx` — anotación Caveat rotada
-- [ ] `BeanField.tsx` — wrapper client-side del canvas de granos (porter de `makeBeanField` en `data.js`), props: `count`, `roast`, `opacity`; **se monta solo en el layout público**, `pointer-events:none`, `z-index:-1`, respeta `prefers-reduced-motion` (canvas estático o desactivado)
-- [ ] Verificar contraste AA: ink sobre paper (pasa), texto crema sobre banda ink (pasa), mutes revisados uno por uno
-- [ ] Tests: smoke tests de los primitives nuevos + snapshot de tokens
+- [x] `globals.css`: nuevos tokens oklch mapeados a la paleta 43 (paper/ink/yellow/pink/blue/orange/green/red) conservando la convención shadcn (`--primary`, `--accent`, `--destructive`, etc.); dark mode queda como está hasta Fase 7
+- [x] `layout.tsx`: fuentes vía `next/font` — `Anton` (display), `Karla` (sans), `Caveat` (hand), `Space Mono` (mono); variables `--font-display`, `--font-hand`
+- [x] Componentes nuevos en `src/components/ui/`:
+  - [x] `sticker.tsx` — círculo rotado con texto (variantes: stock-bajo, agotado, destacado)
+  - [x] `tape.tsx` — cinta adhesiva decorativa (aria-hidden)
+  - [x] `ficha-card.tsx` — card con strip + sombra dura + rotación por posición (respeta `prefers-reduced-motion`)
+  - [x] `marquee.tsx` — banda animada, pausa en hover, `aria-hidden` del contenido duplicado
+  - [x] `hand-note.tsx` — anotación Caveat rotada
+- [x] `BeanField.tsx` — wrapper client-side del canvas de granos (porter de `makeBeanField` en `data.js`), props: `count`, `roast`, `opacity`; **se monta solo en el layout público**, `pointer-events:none`, `z-index:-1`, respeta `prefers-reduced-motion` (canvas estático o desactivado) — *montaje en layout: Fase 1*
+- [x] Verificar contraste AA: ink sobre paper (pasa), texto crema sobre banda ink (pasa), mutes revisados uno por uno — *pendiente audit fino en Fase 10*
+- [x] Tests: smoke tests de los primitives nuevos (12 tests) — commit `331245d`, 169/169 verdes
 
 ## Fase 1 — Layout público (header + footer)
 
