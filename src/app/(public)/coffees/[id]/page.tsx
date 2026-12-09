@@ -49,17 +49,15 @@ async function CoffeeDetail({
         <div className="space-y-8">
           <section>
             <h2 className="font-display text-2xl uppercase">Notas de cata</h2>
-            <div className="mt-3 flex flex-wrap gap-2.5">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {coffee.tasting_notes.map((note) => (
-                <span key={note} className="relative">
-                  <Tape className="-top-2 h-3.5 w-11" />
-                  <Badge
-                    variant="secondary"
-                    className="border-2 border-foreground font-mono text-[10px] uppercase"
-                  >
-                    {note}
-                  </Badge>
-                </span>
+                <Badge
+                  key={note}
+                  variant="secondary"
+                  className="border-2 border-foreground font-mono text-[10px] uppercase"
+                >
+                  {note}
+                </Badge>
               ))}
             </div>
           </section>
@@ -72,7 +70,9 @@ async function CoffeeDetail({
           </section>
         </div>
 
-        <aside className="h-fit border-[2.5px] border-foreground bg-card p-5 shadow-hard">
+        <aside className="relative h-fit border-[2.5px] border-foreground bg-card p-5 shadow-hard">
+          {/* Cinta superior (eq. .tape de la demo 32) */}
+          <Tape />
           <dl className="space-y-3 text-sm">
             <div>
               <dt className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">

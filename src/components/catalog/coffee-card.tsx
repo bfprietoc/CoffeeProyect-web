@@ -35,6 +35,9 @@ export function CoffeeCard({
         <Sticker tone="pink">¡Quedan {coffee.stock_bags}!</Sticker>
       ) : null}
 
+      {/* Cinta superior (eq. .tape de la demo 32) */}
+      <Tape />
+
       <div className="border-b-2 border-dashed border-foreground/30 px-5 pt-5 pb-3">
         <h3 className="line-clamp-1 font-display text-xl leading-tight uppercase">
           <Link
@@ -50,19 +53,13 @@ export function CoffeeCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-5 py-4">
-        <div className="flex flex-wrap gap-2.5">
-          <span className="relative">
-            <Tape className="-top-2 h-3.5 w-11" />
-            <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
-              {processLabel(coffee.process)}
-            </Badge>
-          </span>
-          <span className="relative">
-            <Tape className="-top-2 h-3.5 w-11" />
-            <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
-              {roastLabel(coffee.roast_level)}
-            </Badge>
-          </span>
+        <div className="flex flex-wrap gap-1.5">
+          <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
+            {processLabel(coffee.process)}
+          </Badge>
+          <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
+            {roastLabel(coffee.roast_level)}
+          </Badge>
         </div>
         {notes.length > 0 && (
           <p className="text-sm italic">« {notes.join(" · ")} »</p>
