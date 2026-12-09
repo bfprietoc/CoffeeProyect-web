@@ -27,7 +27,9 @@ export async function getFeaturedCoffees(limit = 6): Promise<Coffee[]> {
   "use cache";
   cacheLife("minutes");
   try {
-    return await listCoffees({ available: true, limit });
+    // Sin filtro `available`: la sección muestra también los agotados
+    // (con su sticker rojo y botón deshabilitado) — pedido del dueño.
+    return await listCoffees({ limit });
   } catch {
     // La home se prerrenderiza en el build (CI no tiene backend corriendo):
     // sin API, la sección de destacados queda vacía en vez de tumbar el build.

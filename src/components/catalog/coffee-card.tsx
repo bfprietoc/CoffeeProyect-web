@@ -3,6 +3,7 @@ import { formatPrice, processLabel, roastLabel } from "@/lib/format";
 import type { Coffee } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Sticker } from "@/components/ui/sticker";
+import { Tape } from "@/components/ui/tape";
 import { QuickAddButton } from "./quick-add-button";
 
 /**
@@ -49,13 +50,19 @@ export function CoffeeCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-5 py-4">
-        <div className="flex flex-wrap gap-1.5">
-          <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
-            {processLabel(coffee.process)}
-          </Badge>
-          <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
-            {roastLabel(coffee.roast_level)}
-          </Badge>
+        <div className="flex flex-wrap gap-2.5">
+          <span className="relative">
+            <Tape className="-top-2 h-3.5 w-11" />
+            <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
+              {processLabel(coffee.process)}
+            </Badge>
+          </span>
+          <span className="relative">
+            <Tape className="-top-2 h-3.5 w-11" />
+            <Badge variant="secondary" className="border border-foreground/40 font-mono text-[10px] uppercase">
+              {roastLabel(coffee.roast_level)}
+            </Badge>
+          </span>
         </div>
         {notes.length > 0 && (
           <p className="text-sm italic">« {notes.join(" · ")} »</p>

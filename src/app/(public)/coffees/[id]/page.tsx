@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { formatPrice, processLabel, roastLabel } from "@/lib/format";
 import { getCoffeeByIdOrNull } from "@/lib/server/coffees";
 import { Badge } from "@/components/ui/badge";
+import { Tape } from "@/components/ui/tape";
 import { AddToCart } from "@/components/cart/add-to-cart";
 import { StockBadge } from "@/components/catalog/stock-badge";
 import { WaitlistForm } from "@/components/catalog/waitlist-form";
@@ -48,15 +49,17 @@ async function CoffeeDetail({
         <div className="space-y-8">
           <section>
             <h2 className="font-display text-2xl uppercase">Notas de cata</h2>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-3 flex flex-wrap gap-2.5">
               {coffee.tasting_notes.map((note) => (
-                <Badge
-                  key={note}
-                  variant="secondary"
-                  className="border-2 border-foreground font-mono text-[10px] uppercase"
-                >
-                  {note}
-                </Badge>
+                <span key={note} className="relative">
+                  <Tape className="-top-2 h-3.5 w-11" />
+                  <Badge
+                    variant="secondary"
+                    className="border-2 border-foreground font-mono text-[10px] uppercase"
+                  >
+                    {note}
+                  </Badge>
+                </span>
               ))}
             </div>
           </section>
