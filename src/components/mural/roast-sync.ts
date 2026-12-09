@@ -8,8 +8,9 @@
  */
 type Listener = (roast: number) => void;
 
-/** Tueste por defecto: el de la demo 32 (0.5, medio). */
-export const DEFAULT_ROAST = 0.5;
+/** Tueste por defecto: verde crudo (0) — los granos arrancan
+ * claritos/verdes y se oscurecen con el progreso de la curva. */
+export const DEFAULT_ROAST = 0;
 
 let current = DEFAULT_ROAST;
 const listeners = new Set<Listener>();

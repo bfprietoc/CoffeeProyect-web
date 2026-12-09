@@ -39,7 +39,7 @@ interface Bean {
  */
 export function BeanField({
   count = 260,
-  roast = 1,
+  roast = 0,
   opacity = 0.34,
   className,
 }: BeanFieldProps) {
@@ -98,8 +98,15 @@ export function BeanField({
       ctx!.save();
       ctx!.translate(b.x, b.y);
       ctx!.rotate(b.rot);
-      const t = b.tone * (0.35 + liveRoast * 0.65);
-      ctx!.fillStyle = `rgba(${Math.round(70 + t * 90)},${Math.round(48 + t * 55)},${Math.round(26 + t * 22)},${0.5 + t * 0.4})`;
+      // Rampa propia (pedido del dueño): 0 = verde crudo clarito,
+      // 1 = café un pelo más oscuro que el tope de la demo 32.
+      // `v` conserva la variación por grano del original.
+      const k = liveRoast;
+      const v = 0.88 + b.tone * 0.24;
+      const r = Math.round((146 + (140 - 146) * k) * v);
+      const g = Math.round((156 + (78 - 156) * k) * v);
+      const bl = Math.round((104 + (34 - 104) * k) * v);
+      ctx!.fillStyle = `rgba(${r},${g},${bl},${0.5 + k * 0.35})`;
       ctx!.beginPath();
       ctx!.ellipse(0, 0, b.size, b.size * 0.68, 0, 0, Math.PI * 2);
       ctx!.fill();

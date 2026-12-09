@@ -17,7 +17,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
       {/* Fondo generativo de granos (demo 32): mismo color/tueste (0.5),
           misma cantidad (240), opacidad casi la de la demo (1.0) — se
           mantiene 0.85 solo para que el texto largo conserve contraste. */}
-      <BeanField count={240} roast={0.5} opacity={0.85} />
+      <BeanField count={240} roast={0} opacity={0.85} />
 
       <header className="sticky top-0 z-10 border-b-[2.5px] border-foreground bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4">

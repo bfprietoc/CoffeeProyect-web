@@ -96,6 +96,7 @@ export function RoastCurve({
       const id = requestAnimationFrame(() => {
         doneRef.current = true;
         setProgress(1);
+        setBeanRoast(1); // curva completa = granos tostados
       });
       return () => cancelAnimationFrame(id);
     }

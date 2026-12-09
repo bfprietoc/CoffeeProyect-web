@@ -11,9 +11,9 @@ describe("roast-sync", () => {
     setBeanRoast(DEFAULT_ROAST);
   });
 
-  it("arranca y retorna al tueste medio por defecto (0.5)", () => {
-    expect(DEFAULT_ROAST).toBe(0.5);
-    expect(getBeanRoast()).toBe(0.5);
+  it("arranca en crudo (0) — los granos base son claritos/verdes", () => {
+    expect(DEFAULT_ROAST).toBe(0);
+    expect(getBeanRoast()).toBe(0);
   });
 
   it("setBeanRoast clampea a [0, 1]", () => {
