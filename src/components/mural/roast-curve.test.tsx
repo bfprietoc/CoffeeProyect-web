@@ -110,6 +110,13 @@ describe("RoastCurve", () => {
 
       expect(screen.getByText(/13\.0 min · 202 °C/)).toBeInTheDocument();
 
+      // el chip DROP aparece al completar la curva
+      const dropGroup = Array.from(container.querySelectorAll("g")).find(
+        (g) => g.textContent?.includes("DROP"),
+      );
+      expect(dropGroup).toBeTruthy();
+      expect((dropGroup as SVGElement).style.opacity).toBe("1");
+
       // tueste completo: la rueda ya no captura
       let prevented2 = true;
       act(() => {
@@ -133,6 +140,16 @@ describe("RoastCurve", () => {
       });
       expect(prevented).toBe(false);
       expect(screen.getByText("0.0 min · 25 °C")).toBeInTheDocument();
+    });
+
+    it("el chip DROP está oculto mientras la curva no está completa", () => {
+      mockRafSync();
+      const { container } = render(<RoastCurve />);
+      const dropGroup = Array.from(container.querySelectorAll("g")).find(
+        (g) => g.textContent?.includes("DROP"),
+      );
+      expect(dropGroup).toBeTruthy();
+      expect((dropGroup as SVGElement).style.opacity).toBe("0");
     });
   });
 });

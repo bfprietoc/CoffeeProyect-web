@@ -284,27 +284,46 @@ export function RoastCurve({
           MAILLARD
         </text>
 
-        {/* etiqueta de la descarga (chip naranja, eq. .doodle) */}
-        <rect
-          x={DROP_LABEL[0] - 24}
-          y={DROP_LABEL[1] + 16}
-          width="48"
-          height="16"
-          fill="var(--zine-orange)"
-          stroke="var(--foreground)"
-          strokeWidth="1.5"
-        />
-        <text
-          x={DROP_LABEL[0]}
-          y={DROP_LABEL[1] + 27.5}
-          textAnchor="middle"
-          fontFamily="var(--font-space-mono), monospace"
-          fontSize="9"
-          fontWeight="700"
-          fill="#ffffff"
+        {/* DROP: aparece (con su línea guía) solo cuando la curva llega
+            al final — el tueste terminó en la descarga */}
+        <g
+          style={{
+            opacity: progress >= DONE_AT ? 1 : 0,
+            transition: "opacity 0.35s ease",
+          }}
+          aria-hidden="true"
         >
-          DROP
-        </text>
+          {/* línea guía del chip al punto final (descarga) */}
+          <line
+            x1={DROP_LABEL[0]}
+            y1={DROP_LABEL[1] + 16}
+            x2={pt(MAX_MIN, 202)[0]}
+            y2={pt(MAX_MIN, 202)[1]}
+            stroke="var(--foreground)"
+            strokeWidth="1.5"
+            strokeDasharray="3 3"
+          />
+          <rect
+            x={DROP_LABEL[0] - 24}
+            y={DROP_LABEL[1] + 16}
+            width="48"
+            height="16"
+            fill="var(--zine-orange)"
+            stroke="var(--foreground)"
+            strokeWidth="1.5"
+          />
+          <text
+            x={DROP_LABEL[0]}
+            y={DROP_LABEL[1] + 27.5}
+            textAnchor="middle"
+            fontFamily="var(--font-space-mono), monospace"
+            fontSize="9"
+            fontWeight="700"
+            fill="#ffffff"
+          >
+            DROP
+          </text>
+        </g>
       </svg>
       <div className="mt-2.5 flex justify-between font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         <span>{caption}</span>
