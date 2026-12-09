@@ -16,7 +16,7 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
 };
 
 const selectClasses =
-  "h-9 w-full rounded-lg border border-input bg-background px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
+  "h-9 w-full border-2 border-foreground bg-background px-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
 
 /**
  * Pestaña «Órdenes» del panel: todas las órdenes de todos los usuarios
@@ -30,15 +30,15 @@ export function OrdersTab() {
   if (orders.isPending) {
     return (
       <div className="space-y-3" aria-busy>
-        <div className="h-10 w-40 animate-pulse rounded-lg bg-muted" />
-        <div className="h-48 animate-pulse rounded-xl bg-muted" />
+        <div className="h-10 w-40 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
+        <div className="h-48 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
       </div>
     );
   }
 
   if (orders.isError) {
     return (
-      <div className="rounded-lg border p-6 text-center">
+      <div className="border-[2.5px] border-foreground bg-card p-6 text-center shadow-hard-sm">
         <p className="text-muted-foreground">No se pudieron cargar las órdenes.</p>
         <Button variant="outline" className="mt-3" onClick={() => orders.refetch()}>
           Reintentar
@@ -50,7 +50,7 @@ export function OrdersTab() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="flex w-full max-w-56 flex-col gap-1 text-xs font-medium text-muted-foreground">
+        <label className="flex w-full max-w-56 flex-col gap-1 font-mono text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
           Filtrar por estado
           <select
             className={selectClasses}
@@ -75,13 +75,13 @@ export function OrdersTab() {
       </div>
 
       {orders.data.length === 0 ? (
-        <div className="rounded-lg border p-10 text-center">
+        <div className="border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard-sm">
           <p className="font-medium">
             {status ? `No hay órdenes «${STATUS_LABELS[status]}».` : "Aún no hay órdenes."}
           </p>
         </div>
       ) : (
-        <ul className="divide-y overflow-x-auto rounded-xl border">
+        <ul className="divide-y-2 divide-foreground/20 overflow-x-auto border-[2.5px] border-foreground bg-card shadow-hard-sm">
           {orders.data.map((order) => (
             <AdminOrderRow key={order.id} order={order} />
           ))}

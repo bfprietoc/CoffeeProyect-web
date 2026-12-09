@@ -42,7 +42,7 @@ export function AdminLoginForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Panel admin</h1>
+        <h1 className="font-display text-2xl uppercase">Panel admin</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Ingresa la API key de administración (ADMIN_API_KEY del backend).
         </p>

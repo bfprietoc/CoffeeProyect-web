@@ -13,7 +13,7 @@ const dateFmt = new Intl.DateTimeFormat("es-CO", {
 });
 
 const selectClasses =
-  "h-9 w-full rounded-lg border border-input bg-background px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
+  "h-9 w-full border-2 border-foreground bg-background px-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
 
 interface StockPanelProps {
   coffeeId: string;
@@ -68,7 +68,7 @@ export function StockPanel({ coffeeId, coffeeName, onBack }: StockPanelProps) {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">Stock: {coffeeName}</h2>
+          <h2 className="font-display text-2xl uppercase">Stock: {coffeeName}</h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
             Ajustes registrados como movimientos auditables.
           </p>
@@ -80,8 +80,8 @@ export function StockPanel({ coffeeId, coffeeName, onBack }: StockPanelProps) {
 
       <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
         {/* Ajuste */}
-        <form onSubmit={handleAdjust} className="flex flex-col gap-3 self-start rounded-xl border p-4">
-          <h3 className="text-sm font-semibold">Ajustar stock</h3>
+        <form onSubmit={handleAdjust} className="flex flex-col gap-3 self-start border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+          <h3 className="font-display text-base uppercase">Ajustar stock</h3>
 
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="stock-operation">Operación</Label>
@@ -137,9 +137,9 @@ export function StockPanel({ coffeeId, coffeeName, onBack }: StockPanelProps) {
         {/* Stock actual + movimientos */}
         <div className="flex flex-col gap-4">
           {stock.isPending ? (
-            <div className="h-40 animate-pulse rounded-xl bg-muted" aria-busy />
+            <div className="h-40 animate-pulse border-[2.5px] border-foreground/30 bg-muted" aria-busy />
           ) : stock.isError ? (
-            <div className="rounded-lg border p-6 text-center">
+            <div className="border-2 border-foreground bg-card p-6 text-center">
               <p className="text-muted-foreground">No se pudo cargar el stock.</p>
               <Button variant="outline" className="mt-3" onClick={() => stock.refetch()}>
                 Reintentar
@@ -147,9 +147,9 @@ export function StockPanel({ coffeeId, coffeeName, onBack }: StockPanelProps) {
             </div>
           ) : (
             <>
-              <div className="rounded-xl border p-4">
-                <p className="text-sm text-muted-foreground">Stock actual</p>
-                <p className="text-3xl font-bold tracking-tight">
+              <div className="border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+                <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Stock actual</p>
+                <p className="font-display text-3xl">
                   {stock.data.stock_bags}{" "}
                   <span className="text-base font-normal text-muted-foreground">
                     bolsas
@@ -157,8 +157,8 @@ export function StockPanel({ coffeeId, coffeeName, onBack }: StockPanelProps) {
                 </p>
               </div>
 
-              <div className="rounded-xl border">
-                <h3 className="border-b px-4 py-3 text-sm font-semibold">
+              <div className="border-2 border-foreground">
+                <h3 className="border-b-2 border-dashed border-foreground/30 px-4 py-3 font-display text-base uppercase">
                   Movimientos ({stock.data.movements.length})
                 </h3>
                 {stock.data.movements.length === 0 ? (
@@ -167,7 +167,7 @@ export function StockPanel({ coffeeId, coffeeName, onBack }: StockPanelProps) {
                     movimiento.
                   </p>
                 ) : (
-                  <ul className="divide-y">
+                  <ul className="divide-y divide-foreground/20">
                     {stock.data.movements.map((m) => (
                       <li key={m.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
                         <span
@@ -183,7 +183,7 @@ export function StockPanel({ coffeeId, coffeeName, onBack }: StockPanelProps) {
                         <span className="min-w-0 flex-1 truncate text-sm">
                           {m.note || <em className="text-muted-foreground">sin nota</em>}
                         </span>
-                        <span className="text-xs text-muted-foreground">
+                        <span className="font-mono text-xs text-muted-foreground">
                           {dateFmt.format(new Date(m.created_at))}
                         </span>
                       </li>

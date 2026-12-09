@@ -25,7 +25,7 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
 };
 
 const selectClasses =
-  "h-9 w-full rounded-lg border border-input bg-background px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
+  "h-9 w-full border-2 border-foreground bg-background px-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
 
 const dateFmt = new Intl.DateTimeFormat("es-CO", { dateStyle: "medium" });
 
@@ -126,19 +126,19 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
         <div className="min-w-28">
           <p className="font-mono text-sm font-medium">#{order.id.slice(0, 8)}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="font-mono text-xs text-muted-foreground">
             {dateFmt.format(new Date(order.created_at))}
           </p>
         </div>
         <div className="min-w-32 flex-1">
-          <p className="text-sm">
+          <p className="font-mono text-xs">
             {order.shipping_city}, {order.shipping_department}
           </p>
           <p className="text-xs text-muted-foreground">
             {itemCount} {itemCount === 1 ? "bolsa" : "bolsas"}
           </p>
         </div>
-        <p className="text-sm font-medium tabular-nums">
+        <p className="font-bold tabular-nums">
           {formatPrice(order.total_cents, order.currency)}
         </p>
         <PaymentBadge status={order.payment_status} />
@@ -148,18 +148,18 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
             {order.tracking_number}
           </span>
         )}
-        <Button variant="outline" size="sm" onClick={() => setExpanded(!expanded)}>
+        <Button variant="outline" size="sm" className="border-2 border-foreground font-bold uppercase" onClick={() => setExpanded(!expanded)}>
           {expanded ? "Ocultar" : "Gestionar"}
         </Button>
       </div>
 
       {/* Detalle expandible */}
       {expanded && (
-        <div className="border-t bg-muted/30 px-4 py-4">
+        <div className="border-t-2 border-dashed border-foreground/30 bg-muted/30 px-4 py-4">
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="flex flex-col gap-3">
-              <h4 className="text-sm font-semibold">Ítems</h4>
-              <ul className="divide-y rounded-lg border bg-background">
+              <h4 className="font-display text-base uppercase">Ítems</h4>
+              <ul className="divide-y divide-foreground/20 border-2 border-foreground bg-background">
                 {order.items.map((it) => (
                   <li key={it.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
                     <span>
@@ -173,16 +173,16 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
               </ul>
 
               <div className="text-sm">
-                <h4 className="font-semibold">Dirección de envío</h4>
-                <p className="mt-1 text-muted-foreground">
+                <h4 className="font-display text-base uppercase">Dirección de envío</h4>
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
                   {order.shipping_street}, {order.shipping_city},{" "}
                   {order.shipping_department}, {order.shipping_country}
                 </p>
               </div>
             </div>
 
-            <form onSubmit={handleApply} className="flex flex-col gap-3 self-start rounded-lg border bg-background p-4">
-              <h4 className="text-sm font-semibold">Cambiar estado</h4>
+            <form onSubmit={handleApply} className="flex flex-col gap-3 self-start border-2 border-foreground bg-background p-4 shadow-hard-sm">
+              <h4 className="font-display text-base uppercase">Cambiar estado</h4>
 
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor={`order-status-${order.id}`}>Nuevo estado</Label>
@@ -227,6 +227,7 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
                 <Button
                   type="submit"
                   disabled={!statusChanged || updateStatus.isPending}
+                  className="border-2 border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
                 >
                   {updateStatus.isPending ? "Guardando…" : "Guardar estado"}
                 </Button>
@@ -236,14 +237,14 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
               </div>
 
               {(isPendingPayment || isCancellable) && (
-                <div className="flex flex-wrap items-center gap-2 border-t pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t-2 border-dashed border-foreground/30 pt-3">
                   {isPendingPayment && (
                     <Button
                       type="button"
-                      variant="outline"
                       size="sm"
                       onClick={handleMarkPaid}
                       disabled={markPaid.isPending || cancelOrder.isPending}
+                      className="border-2 border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
                     >
                       {markPaid.isPending ? "Marcando…" : "Marcar pagada"}
                     </Button>
@@ -251,10 +252,10 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
                   {isCancellable && (
                     <Button
                       type="button"
-                      variant="destructive"
                       size="sm"
                       onClick={handleCancel}
                       disabled={markPaid.isPending || cancelOrder.isPending}
+                      className="border-2 border-foreground bg-zine-red font-bold text-white uppercase shadow-hard-sm transition-all hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
                     >
                       {cancelOrder.isPending ? "Cancelando…" : "Cancelar pedido"}
                     </Button>
