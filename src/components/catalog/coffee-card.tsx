@@ -25,6 +25,7 @@ export function CoffeeCard({
 
   return (
     <article
+      data-testid="coffee-card"
       className={`relative flex h-full flex-col border-[2.5px] border-foreground bg-card shadow-hard transition-transform duration-150 motion-safe:hover:-translate-y-[3px] motion-safe:md:hover:rotate-0 ${
         tilt === -1 ? "md:-rotate-[0.8deg]" : tilt === 1 ? "md:rotate-[0.7deg]" : ""
       }`}

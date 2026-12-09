@@ -138,7 +138,7 @@ function OrderDetail({ id }: { id: string }) {
         </ul>
         <div className="mt-3 flex items-center justify-between border-t-2 border-dashed border-foreground/30 pt-3">
           <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Total</p>
-          <p className="font-display text-2xl tabular-nums">
+          <p data-testid="order-total" className="font-display text-2xl tabular-nums">
             {formatPrice(o.total_cents, o.currency)}
           </p>
         </div>

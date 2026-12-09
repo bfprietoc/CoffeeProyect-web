@@ -121,7 +121,7 @@ function CartItems({
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-[2.5px] border-foreground bg-card p-4 shadow-hard">
         <div>
           <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">Total</p>
-          <p className="font-display text-2xl tabular-nums">
+          <p data-testid="cart-total" className="font-display text-2xl tabular-nums">
             {formatPrice(totalCents, currency)}
           </p>
         </div>

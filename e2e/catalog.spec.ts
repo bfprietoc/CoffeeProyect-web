@@ -6,7 +6,7 @@ import { COFFEE, getTestCoffee } from "./helpers";
 test.describe("Catálogo público", () => {
   test("home muestra los cafés destacados disponibles", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /Cafés de especialidad/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Nuestros cafés/ })).toBeVisible();
     await expect(page.getByRole("link", { name: COFFEE.name })).toBeVisible();
   });
 
@@ -52,7 +52,7 @@ test.describe("Catálogo público", () => {
   }) => {
     await page.goto("/coffees");
     const card = page
-      .locator('[data-slot="card"]')
+      .locator('[data-testid="coffee-card"]')
       .filter({ has: page.getByRole("link", { name: COFFEE.name }) });
 
     await card.getByRole("button", { name: "Agregar" }).click();
@@ -72,7 +72,7 @@ test.describe("Catálogo público", () => {
     // available=false (columna generada en el backend).
     await page.goto("/coffees");
     const card = page
-      .locator('[data-slot="card"]')
+      .locator('[data-testid="coffee-card"]')
       .filter({ has: page.getByRole("link", { name: "Antioquia Dark Roast Blend" }) });
 
     await expect(card.getByRole("button", { name: "Agotado" })).toBeDisabled();
