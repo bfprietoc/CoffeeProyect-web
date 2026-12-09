@@ -71,7 +71,7 @@ describe("RoastCurve", () => {
       }) as unknown as MediaQueryList,
     );
     render(<RoastCurve />);
-    expect(screen.getByText("13.0 min · 202 °C")).toBeInTheDocument();
+    expect(screen.getByText(/13\.0 min · 202 °C/)).toBeInTheDocument();
   });
 
   describe("captura con rueda (hover)", () => {
@@ -108,7 +108,7 @@ describe("RoastCurve", () => {
         box.dispatchEvent(new WheelEvent("wheel", { deltaY: 1200, cancelable: true, bubbles: true }));
       });
 
-      expect(screen.getByText("13.0 min · 202 °C")).toBeInTheDocument();
+      expect(screen.getByText(/13\.0 min · 202 °C/)).toBeInTheDocument();
 
       // tueste completo: la rueda ya no captura
       let prevented2 = true;

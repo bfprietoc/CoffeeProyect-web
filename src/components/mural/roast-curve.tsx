@@ -25,6 +25,8 @@ const MAX_MIN = 13;
 const SCROLL_VIEWPORTS = 0.8;
 /** Píxeles de rueda (acumulados) para dibujar la curva completa. */
 const WHEEL_RANGE = 900;
+/** Umbral de completitud: con flotantes, `>= 1` exacto puede nunca darse. */
+const DONE_AT = 0.995;
 
 const W = 400;
 const H = 260;
@@ -84,9 +86,9 @@ export function RoastCurve({
   // no se pueden re-suscribir por render).
   const hoveringRef = useRef(false);
   const doneRef = useRef(false);
-  /** Offset de la rueda respecto al progreso del scroll (continuidad entre
-   * modos: dibuje con rueda → al hacer scroll la curva continúa de ahí). */
-  const baseRef = useRef(0);
+  /** Valor de la rueda durante la captura (null = fuera de captura; la
+   * curva vuelve al progreso del scroll — "devuelve" el trazo). */
+  const captureRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -103,8 +105,12 @@ export function RoastCurve({
     const onScroll = () => {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = requestAnimationFrame(() => {
+        // Replay: volver al tope de la página reinicia la historia (aunque
+        // estuviera "done").
+        if (window.scrollY < window.innerHeight * 0.05) doneRef.current = false;
         if (hoveringRef.current || doneRef.current) return;
-        setProgress(clamp01(scrollProgress() + baseRef.current));
+        captureRef.current = null; // fuera de captura: manda el scroll
+        setProgress(scrollProgress());
       });
     };
 
@@ -117,10 +123,12 @@ export function RoastCurve({
       e.preventDefault(); // página quieta: el scroll aplica solo a la curva
       // deltaMode 1 = líneas (~16px), 2 = páginas; normalizamos a px
       const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1);
-      baseRef.current = Math.min(1, Math.max(-1, baseRef.current + delta / WHEEL_RANGE));
-      const next = clamp01(scrollProgress() + baseRef.current);
+      // La captura empieza desde el progreso visual actual (scroll o rueda)
+      const current = captureRef.current ?? scrollProgress();
+      const next = clamp01(current + delta / WHEEL_RANGE);
+      captureRef.current = next;
       setProgress(next);
-      if (next >= 1) doneRef.current = true; // tueste completo: liberar página
+      if (next >= DONE_AT) doneRef.current = true; // tueste completo: liberar
     };
     box?.addEventListener("wheel", onWheel, { passive: false });
 
@@ -147,6 +155,8 @@ export function RoastCurve({
       }}
       onPointerLeave={() => {
         hoveringRef.current = false;
+        // Sin captura: la curva vuelve al progreso del scroll (devuelve).
+        captureRef.current = null;
         setPinned(false);
       }}
       className={cn(
@@ -234,8 +244,9 @@ export function RoastCurve({
       <div className="mt-2.5 flex justify-between font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
         <span>{caption}</span>
         <span aria-live="off">
-          {pinned && progress < 1 ? "rueda ↓ " : ""}
+          {pinned && progress < DONE_AT ? "rueda ↓ " : ""}
           {minute.toFixed(1)} min · {Math.round(tempAt(minute))} °C
+          {progress >= DONE_AT ? " ✓" : ""}
         </span>
       </div>
     </div>
