@@ -3,7 +3,6 @@ import { formatPrice, processLabel, roastLabel } from "@/lib/format";
 import type { Coffee } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Sticker } from "@/components/ui/sticker";
-import { StockBadge } from "./stock-badge";
 import { QuickAddButton } from "./quick-add-button";
 
 /**
@@ -35,21 +34,18 @@ export function CoffeeCard({
         <Sticker tone="pink">¡Quedan {coffee.stock_bags}!</Sticker>
       ) : null}
 
-      <div className="flex items-start justify-between gap-3 border-b-2 border-dashed border-foreground/30 px-5 pt-5 pb-3">
-        <div className="min-w-0">
-          <h3 className="line-clamp-1 font-display text-xl leading-tight uppercase">
-            <Link
-              href={`/coffees/${coffee.id}`}
-              className="transition-colors hover:text-zine-orange"
-            >
-              {coffee.name}
-            </Link>
-          </h3>
-          <p className="mt-1 line-clamp-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-            {coffee.farm.name} · {coffee.farm.region}, {coffee.farm.country}
-          </p>
-        </div>
-        <StockBadge available={coffee.available} stockBags={coffee.stock_bags} />
+      <div className="border-b-2 border-dashed border-foreground/30 px-5 pt-5 pb-3">
+        <h3 className="line-clamp-1 font-display text-xl leading-tight uppercase">
+          <Link
+            href={`/coffees/${coffee.id}`}
+            className="transition-colors hover:text-zine-orange"
+          >
+            {coffee.name}
+          </Link>
+        </h3>
+        <p className="mt-1 line-clamp-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+          {coffee.farm.name} · {coffee.farm.region}, {coffee.farm.country}
+        </p>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-5 py-4">

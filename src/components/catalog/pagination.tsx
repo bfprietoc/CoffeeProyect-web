@@ -23,15 +23,17 @@ export function Pagination({ page, hasPrev, hasNext, filters }: PaginationProps)
       <Button
         variant="outline"
         size="sm"
+        className="border-2 border-foreground font-bold uppercase shadow-hard-sm transition-all hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
         disabled={!hasPrev}
         render={hasPrev ? <Link href={hrefFor(page - 1)} /> : undefined}
       >
         ← Anterior
       </Button>
-      <span className="text-sm text-muted-foreground">Página {page}</span>
+      <span className="font-mono text-xs tracking-wider uppercase">Página {page}</span>
       <Button
         variant="outline"
         size="sm"
+        className="border-2 border-foreground font-bold uppercase shadow-hard-sm transition-all hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
         disabled={!hasNext}
         render={hasNext ? <Link href={hrefFor(page + 1)} /> : undefined}
       >

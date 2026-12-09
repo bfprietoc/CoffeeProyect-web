@@ -58,8 +58,8 @@ async function CatalogContent({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold tracking-tight">Catálogo</h1>
-      <p className="mt-1 text-muted-foreground">
+      <h1 className="font-display text-4xl uppercase md:text-5xl">Catálogo</h1>
+      <p className="mt-2 font-mono text-xs tracking-wider text-muted-foreground uppercase">
         Cafés de especialidad por origen, proceso y tostado.
       </p>
 
@@ -73,7 +73,7 @@ async function CatalogContent({
       </div>
 
       {coffees.length === 0 ? (
-        <div className="mt-10 rounded-lg border bg-card p-10 text-center">
+        <div className="mt-10 border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard">
           <p className="font-medium">No encontramos cafés con esos filtros.</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Prueba quitando alguno o explora el catálogo completo.
@@ -84,9 +84,13 @@ async function CatalogContent({
         </div>
       ) : (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {coffees.map((coffee) => (
-              <CoffeeCard key={coffee.id} coffee={coffee} />
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {coffees.map((coffee, i) => (
+              <CoffeeCard
+                key={coffee.id}
+                coffee={coffee}
+                tilt={i % 3 === 0 ? -1 : i % 3 === 1 ? 1 : 0}
+              />
             ))}
           </div>
           <div className="mt-8">
@@ -120,9 +124,9 @@ function CatalogSkeleton() {
           <div key={i} className="h-8 w-32 animate-pulse rounded-lg bg-muted" />
         ))}
       </div>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="h-48 animate-pulse rounded-xl bg-muted" />
+          <div key={i} className="h-52 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
         ))}
       </div>
     </div>

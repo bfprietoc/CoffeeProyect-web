@@ -35,9 +35,9 @@ export function QuickAddButton({
   return (
     <Button
       size="sm"
-      variant="outline"
       onClick={handleAdd}
       disabled={disabled || add.isPending}
+      className="border-2 border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
     >
       {added
         ? "Agregado ✓"

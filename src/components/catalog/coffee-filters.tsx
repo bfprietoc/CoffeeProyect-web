@@ -13,7 +13,7 @@ interface CoffeeFiltersProps {
 }
 
 const selectClasses =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
+  "h-9 w-full border-2 border-foreground bg-background px-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
 
 /**
  * Filtros del catálogo (GET /coffees). Cada cambio hace una transición de
@@ -49,7 +49,7 @@ export function CoffeeFilters({
 
   return (
     <div className="flex flex-wrap items-end gap-3">
-      <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
+      <label className="flex flex-col gap-1 font-mono text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
         Tostado
         <select
           className={selectClasses}
@@ -67,7 +67,7 @@ export function CoffeeFilters({
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
+      <label className="flex flex-col gap-1 font-mono text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
         Proceso
         <select
           className={selectClasses}
@@ -83,7 +83,7 @@ export function CoffeeFilters({
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
+      <label className="flex flex-col gap-1 font-mono text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
         País
         <select
           className={selectClasses}
@@ -99,10 +99,10 @@ export function CoffeeFilters({
         </select>
       </label>
 
-      <label className="flex h-8 cursor-pointer items-center gap-2 text-sm">
+      <label className="flex h-9 cursor-pointer items-center gap-2 border-2 border-foreground bg-background px-3 text-sm font-bold uppercase">
         <input
           type="checkbox"
-          className="size-4 accent-[var(--primary)]"
+          className="size-4 accent-zine-green"
           checked={current.available ?? false}
           onChange={(e) => update({ available: e.target.checked || undefined })}
         />
