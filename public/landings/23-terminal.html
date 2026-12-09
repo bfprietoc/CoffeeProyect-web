@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23 — Modo terminal (pedir por CLI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0c0f0a; --panel:#11150f; --ink:#d6e2c8; --dim:#6f7d63; --line:#26301f; --green:#8fce5a; --amber:#e8c45a; --err:#e06c5a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"IBM Plex Mono",monospace; font-size:14px; min-height:100vh; }
+  .wrap { max-width:900px; margin:0 auto; padding:26px 24px 60px; }
+
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; color:var(--dim); font-size:12px; }
+  .topbar .brand { color:var(--green); font-weight:700; }
+  .topbar .brand::before { content:"● "; }
+
+  .term { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .term .bar { display:flex; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line); align-items:center; }
+  .term .bar i { width:11px; height:11px; border-radius:50%; background:var(--line); }
+  .term .bar i:nth-child(1){background:#e06c5a;} .term .bar i:nth-child(2){background:#e8c45a;} .term .bar i:nth-child(3){background:#8fce5a;}
+  .term .bar span { margin-left:12px; color:var(--dim); font-size:12px; }
+  .term .body { padding:20px 22px 26px; min-height:480px; }
+
+  .line { margin-bottom:6px; line-height:1.65; white-space:pre-wrap; }
+  .prompt { color:var(--green); }
+  .prompt::before { content:"visitante@coffeeproyect ~ $ "; color:var(--dim); }
+  .cmd { color:var(--ink); }
+  .out { color:var(--dim); }
+  .out b, .out strong { color:var(--ink); font-weight:700; }
+  .ok { color:var(--green); } .warn { color:var(--amber); } .err { color:var(--err); }
+  .accent { color:var(--amber); }
+
+  .cursor { display:inline-block; width:9px; height:17px; background:var(--green); vertical-align:text-bottom; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50%{opacity:0;} }
+
+  .menu { border:1px solid var(--line); border-radius:8px; margin:10px 0; overflow:hidden; }
+  .menu .m-row { display:grid; grid-template-columns:52px 1fr 100px 90px; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); }
+  .menu .m-row:last-child { border-bottom:0; }
+  .menu .m-row.head-r { color:var(--dim); font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; }
+  .menu .m-row .id { color:var(--amber); }
+  .menu .m-row .st.ok-s { color:var(--green); }
+
+  .hintline { margin-top:14px; color:var(--dim); font-size:12.5px; }
+  .hintline kbd { border:1px solid var(--line); border-radius:4px; padding:1px 7px; color:var(--green); background:rgba(143,206,90,.06); }
+
+  .inputline { display:flex; align-items:center; gap:10px; margin-top:18px; }
+  .inputline .p2 { color:var(--green); white-space:nowrap; }
+  .inputline input { flex:1; background:transparent; border:none; outline:none; color:var(--ink); font-family:inherit; font-size:14px; caret-color:var(--green); }
+
+  .ascii { color:var(--green); font-size:12px; line-height:1.3; white-space:pre; }
+  footer { margin-top:26px; color:var(--dim); font-size:11.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand">coffeeproyect v1.4.0 — modo terminal</span>
+    <span>ssh guest@tostadora · pts/0</span>
+  </div>
+
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>guest@tostadora: ~/pedidos</span></div>
+    <div class="body" id="term">
+      <pre class="ascii line">  ____          _ __ _
+ / ___|___  _ __| | _\ \   _ __  _   _ _   _ _ __ ___
+| |   / _ \| '__| | | | | | '_ \| | | | | | | '_ ` _ \
+| |__| (_) | |  | | |_| | | |_) | |_| | |_| | | | | | |
+ \____\___/|_|  |_|\__, | | .__/ \__, |\__, |_| |_| |_|
+                    __/ | | |     __/ |__ __|
+                   |___/  |_|    |___/
+      café de especialidad · desde la shell</pre>
+      <div class="line out">Último tueste: <b>martes 06:00</b> · stock en vivo: <b class="ok">163 bolsas</b> · edición <b>14</b></div>
+      <div class="line out">Escribe <span class="ok">help</span> para ver los comandos, o <span class="ok">cat menu.txt</span> para el catálogo.</div>
+
+      <div class="inputline">
+        <span class="p2">guest@coffeeproyect ~ $</span>
+        <input id="cmd" autofocus spellcheck="false" autocomplete="off" placeholder="escribe un comando…">
+      </div>
+      <div class="hintline">Prueba: <kbd>help</kbd> <kbd>cat menu.txt</kbd> <kbd>order huila 1</kbd> <kbd>brew v60 --dose 15</kbd> <kbd>status</kbd></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>comandos reales: help · cat menu.txt · order &lt;lote&gt; [n] · brew &lt;método&gt; · status · whoami</span>
+  </footer>
+</div>
+
+<script>
+const term = document.getElementById("term");
+const input = document.getElementById("cmd");
+const lots = {
+  huila:   { name:"Huila Natural Caturra", price:30000 },
+  narino:  { name:"Nariño Geisha Lavado",  price:32000 },
+  tolima:  { name:"Tolima Caturra Carbonic", price:24000 },
+  caturra: { name:"Huila Natural Caturra", price:30000 },
+  geisha:  { name:"Nariño Geisha Lavado",  price:32000 },
+  carbonic:{ name:"Tolima Caturra Carbonic", price:24000 },
+};
+const brews = {
+  v60:"15 g · 250 ml · 94°C · media-fina · 2:30-3:00 total",
+  chemex:"30 g · 450 ml · 96°C · media-gruesa · 4:00-4:30",
+  aeropress:"15 g · 195 ml · 88°C · fina-media · invertido 3:30",
+  prensa:"30 g · 360 ml · 95°C · gruesa · 6:00 sin prensar",
+  espresso:"18 g in → 36 ml out · 93°C · muy fina · 25-30 s",
+};
+let cart = [];
+
+function print(html, cls){
+  const d = document.createElement("div");
+  d.className = "line " + (cls || "out");
+  d.innerHTML = html;
+  term.insertBefore(d, term.querySelector(".inputline"));
+  term.scrollTop = term.scrollHeight;
+}
+function echo(cmd){
+  const d = document.createElement("div");
+  d.className = "line";
+  d.innerHTML = `<span class="prompt"></span><span class="cmd">${cmd.replace(/</g,"&lt;")}</span>`;
+  term.insertBefore(d, term.querySelector(".inputline"));
+}
+
+const HELP = `Comandos disponibles:
+  <b>help</b>              esto mismo
+  <b>cat menu.txt</b>     catálogo con stock en vivo
+  <b>order &lt;lote&gt; [n]</b> agrega al pedido (huila | narino | tolima)
+  <b>cart</b>              ver tu pedido
+  <b>brew &lt;método&gt;</b>    receta (v60 | chemex | aeropress | prensa | espresso)
+  <b>status</b>            estado de la tostadora
+  <b>whoami</b>            ¿quién cata aquí?`;
+
+function run(raw){
+  const cmd = raw.trim();
+  if (!cmd) return;
+  echo(cmd);
+  const [c, ...args] = cmd.split(/\s+/);
+  switch (c.toLowerCase()){
+    case "help": print(HELP); break;
+    case "whoami":
+      print(`guest — visitante con buen paladar. <span class="ok">acceso concedido a la tostaduría.</span>`); break;
+    case "status":
+      print(`tostadora: <span class="ok">EN LÍNEA</span> · próximo tueste: martes 06:00
+stock ed. 14: <b>huila 89</b> · <b class="warn">narino 9</b> · <b>tolima 65</b> · drop cierra el domingo 23:59`); break;
+    case "cat":
+      if ((args[0]||"").includes("menu")){
+        print(`<div class="menu">
+          <div class="m-row head-r"><span>ID</span><span>lote</span><span>precio</span><span>stock</span></div>
+          <div class="m-row"><span class="id">L-01</span><span>huila natural caturra</span><span>$30.000</span><span class="st ok-s">89 ✓</span></div>
+          <div class="m-row"><span class="id">L-02</span><span>nariño geisha lavado</span><span>$32.000</span><span class="st warn">9 ¡!</span></div>
+          <div class="m-row"><span class="id">L-03</span><span>tolima caturra carbonic</span><span>$24.000</span><span class="st ok-s">65 ✓</span></div>
+        </div>
+        <span class="ok">→ para pedir: order huila 2</span>`);
+      } else print(`cat: ${args[0] || "?"}: no such file. Prueba con <b>menu.txt</b>`, "err");
+      break;
+    case "order": {
+      const key = (args[0]||"").toLowerCase();
+      const n = Math.max(1, Math.min(9, parseInt(args[1]) || 1));
+      const l = lots[key];
+      if (!l){ print(`order: lote '${args[0] || "?"}' no encontrado. Opciones: huila, narino, tolima`, "err"); break; }
+      cart.push({ ...l, n });
+      print(`<span class="ok">✓ ${n} × ${l.name}</span> agregado al pedido ($${(l.price*n).toLocaleString("es-CO")}). Escribe <b>cart</b> para verlo.`);
+      break;
+    }
+    case "cart":
+      if (!cart.length){ print("cart: vacío. <b>order &lt;lote&gt;</b> para empezar.", "warn"); break; }
+      const total = cart.reduce((s,i) => s + i.price * i.n, 0);
+      print(cart.map(i => `  ${i.n} × ${i.name} — $${(i.price*i.n).toLocaleString("es-CO")}`).join("\n") +
+        `\n  <b>TOTAL: $${total.toLocaleString("es-CO")}</b> <span class="ok">· listo para pagar por PSE</span>`);
+      break;
+    case "brew": {
+      const m = (args[0]||"").toLowerCase();
+      if (brews[m]) print(`receta <b>${m}</b>: ${brews[m]}`);
+      else print(`brew: método desconocido. Opciones: ${Object.keys(brews).join(", ")}`, "err");
+      break;
+    }
+    case "sudo":
+      print(`guest is not in the sudoers file. This incident will be reported. <span class="out">(a la tostaduría, que aquí somos amables)</span>`, "err");
+      break;
+    case "clear":
+      [...term.querySelectorAll(".line, .menu")].forEach(el => { if (!el.classList.contains("inputline")) el.remove(); });
+      break;
+    default:
+      print(`${c}: command not found. Escribe <b>help</b>.`, "err");
+  }
+}
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter"){ run(input.value); input.value = ""; }
+});
+document.querySelector(".term .body").addEventListener("click", () => input.focus());
+</script>
+</body>
+</html>

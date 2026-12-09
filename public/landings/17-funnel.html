@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17 — Funnel DTC completo (sticky CTA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fdfbf6; --ink:#231c12; --muted:#7d7361; --line:#e7dfcf; --rust:#b34a1e; --cream:#f4ead6; --green:#2e6b46; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Figtree",sans-serif; padding-bottom:74px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 26px; }
+
+  .announce { background:var(--ink); color:var(--cream); text-align:center; font-size:13px; font-weight:600; padding:9px 16px; }
+  .announce b { color:#f0b458; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+  .brand { font-weight:900; font-size:17px; }
+  nav a.txt { color:var(--muted); text-decoration:none; font-size:14px; font-weight:500; }
+
+  .hero { text-align:center; padding:56px 0 40px; }
+  .hero .badge { display:inline-block; background:var(--cream); border:1px solid var(--line); border-radius:99px;
+    font-size:12.5px; font-weight:600; padding:7px 16px; margin-bottom:22px; }
+  .hero h1 { font-weight:900; font-size:clamp(36px,6vw,64px); letter-spacing:-.035em; line-height:1.02; max-width:18ch; margin:0 auto; }
+  .hero h1 em { font-style:normal; color:var(--rust); }
+  .hero p { margin:20px auto 0; max-width:52ch; color:var(--muted); font-size:16.5px; line-height:1.7; }
+  .hero .cta-row { margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { font-weight:700; font-size:15px; padding:15px 32px; border-radius:12px; text-decoration:none; }
+  .btn.main { background:var(--rust); color:#fff; box-shadow:0 10px 24px -10px rgba(179,74,30,.55); }
+  .btn.main:hover { background:#9c3f18; }
+  .btn.ghost { border:1.5px solid var(--line); color:var(--ink); background:#fff; }
+  .hero .micro { margin-top:14px; font-size:12.5px; color:var(--muted); }
+
+  .benefits { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:34px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:26px; }
+  .benefits div { text-align:center; padding:8px 6px; }
+  .benefits .ic { font-size:24px; } .benefits b { display:block; font-size:13.5px; margin-top:8px; }
+  .benefits span { font-size:12px; color:var(--muted); }
+
+  section.block { padding:56px 0 0; }
+  section.block h2 { font-weight:900; font-size:clamp(26px,4vw,38px); letter-spacing:-.025em; text-align:center; }
+  section.block .lead { text-align:center; color:var(--muted); margin-top:10px; font-size:15.5px; }
+
+  .steps-v { margin-top:36px; display:grid; gap:0; }
+  .sv { display:grid; grid-template-columns:64px 1fr; gap:20px; padding:24px 0; border-bottom:1px dashed var(--line); }
+  .sv .n { font-family:"Space Mono",monospace; font-weight:700; font-size:26px; color:var(--rust); }
+  .sv h3 { font-size:17px; font-weight:800; } .sv p { font-size:14.5px; color:var(--muted); line-height:1.65; margin-top:6px; }
+
+  .quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px; }
+  .q { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .q .st { color:#e8a33d; font-size:13px; letter-spacing:2px; }
+  .q p { font-size:14px; line-height:1.6; margin-top:10px; }
+  .q .who { margin-top:14px; font-size:12.5px; color:var(--muted); } .q .who b { color:var(--ink); }
+
+  .guarantee { margin:56px 0 0; background:var(--green); color:#fff; border-radius:18px; padding:36px; text-align:center; }
+  .guarantee h3 { font-weight:900; font-size:24px; }
+  .guarantee p { max-width:52ch; margin:12px auto 0; font-size:14.5px; line-height:1.7; opacity:.92; }
+
+  details { border-bottom:1px solid var(--line); padding:18px 4px; }
+  summary { font-weight:700; font-size:15.5px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; }
+  summary::after { content:"+"; font-weight:400; color:var(--muted); }
+  details[open] summary::after { content:"–"; }
+  details p { margin-top:10px; font-size:14.5px; color:var(--muted); line-height:1.7; }
+
+  .final { text-align:center; padding:64px 0 50px; }
+  .final h2 { font-weight:900; font-size:clamp(28px,4.5vw,44px); letter-spacing:-.03em; }
+  .final p { color:var(--muted); margin-top:12px; }
+
+  .stickybar { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line);
+    padding:12px 20px; display:flex; align-items:center; justify-content:center; gap:18px; z-index:10;
+    transform:translateY(100%); transition:transform .3s; box-shadow:0 -10px 30px -18px rgba(0,0,0,.25); }
+  .stickybar.on { transform:none; }
+  .stickybar .t { font-size:14px; font-weight:600; } .stickybar .t small { display:block; color:var(--muted); font-weight:400; font-size:12px; }
+  .stickybar a { background:var(--rust); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 26px; border-radius:10px; }
+
+  footer { text-align:center; padding:30px 0 40px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); }
+  @media (max-width:760px){ .benefits{grid-template-columns:1fr 1fr;} .quotes{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="announce">🔥 <b>Lote 14</b> — tueste del martes. Los pedidos de hoy salen en la primera hornada.</div>
+
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect</span>
+    <a class="txt" href="#">Mi cuenta</a>
+  </nav>
+
+  <section class="hero">
+    <span class="badge">★ 4.9/5 · 312 reseñas verificadas</span>
+    <h1>Café tostado <em>el martes</em>, en tu taza el jueves.</h1>
+    <p>Fincas verificadas de Huila, Nariño y Tolima. Tostado bajo pedido, trazabilidad completa y pago por PSE sin complicaciones. Si no te gusta, te devolvemos la plata.</p>
+    <div class="cta-row">
+      <a class="btn main" href="#lotes">Quiero mi café →</a>
+      <a class="btn ghost" href="#como">¿Cómo funciona?</a>
+    </div>
+    <p class="micro">Envío a toda Colombia · Sin registro para pedir</p>
+  </section>
+
+  <div class="benefits">
+    <div><span class="ic">🌱</span><b>De la finca</b><span>con coordenada</span></div>
+    <div><span class="ic">🔥</span><b>Tueste fresco</b><span>bajo pedido</span></div>
+    <div><span class="ic">🚚</span><b>72 horas</b><span>al llegar</span></div>
+    <div><span class="ic">↩️</span><b>Garantía</b><span>de sabor</span></div>
+  </div>
+
+  <section class="block" id="como">
+    <h2>Tres pasos, cero fricción</h2>
+    <div class="steps-v">
+      <div class="sv"><span class="n">01</span><div><h3>Pides</h3><p>Eliges lote y cantidad. Sin registro obligatorio, sin formularios eternos.</p></div></div>
+      <div class="sv"><span class="n">02</span><div><h3>Pagas por PSE</h3><p>Te enviamos el dato y confirmamos tu pedido a mano. Guardas el comprobante y listo.</p></div></div>
+      <div class="sv"><span class="n">03</span><div><h3>Tostamos y enviamos</h3><p>El martes tu café sale del tambor. 72 horas después está en tus manos, con su ficha de tueste.</p></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="lotes">
+    <h2>Los tres lotes de la edición 14</h2>
+    <p class="lead">Cada uno con su ficha: finca, altitud, proceso y puntuación de cata.</p>
+    <div class="quotes">
+      <div class="q"><span class="st">★★★★★</span><p>«El Huila sabe a panela de verdad. Ya voy por la tercera bolsa.»</p><p class="who"><b>María G.</b> · Medellín · verifica compra</p></div>
+      <div class="q"><span class="st">★★★★★</span><p>«El Geisha es otro nivel. La ficha impresa en la bolsa me encantó.»</p><p class="who"><b>Julián R.</b> · Bogotá · verifica compra</p></div>
+      <div class="q"><span class="st">★★★★☆</span><p>«El Carbonic sorprende con lo balsámico. Pedir por PSE fue facilísimo.»</p><p class="who"><b>Camila V.</b> · Cali · verifica compra</p></div>
+    </div>
+  </section>
+
+  <div class="guarantee">
+    <h3>Garantía de sabor: 14 días</h3>
+    <p>Si el café no te enamora, escríbenos y te devolvemos el 100% del dinero. Sin preguntas, sin letra menuda. Es así de fácil enamorar a un caficultor de tazas exigentes.</p>
+  </div>
+
+  <section class="block">
+    <h2>Lo que todos preguntan</h2>
+    <details><summary>¿Cuánto demora el envío?</summary><p>72 horas desde el tueste del martes. Destinos principales: 1-2 días adicionales según la ciudad.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Por PSE directo. Confirmas el pedido, recibes el dato bancario y nos envías el comprobante. Confirmamos a mano.</p></details>
+    <details><summary>¿Necesito crear una cuenta?</summary><p>No para pedir. Sí para hacer seguimiento de tu pedido y guardar tus direcciones favoritas.</p></details>
+    <details><summary>¿Qué es la ficha de tueste?</summary><p>Una etiqueta impresa en cada bolsa con la fecha, la curva de tueste y las notas de catación de tu lote exacto.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>El próximo tueste es martes.</h2>
+    <p>Tu bolsa puede estar saliendo del tambor en 48 horas.</p>
+    <div class="cta-row" style="margin-top:26px"><a class="btn main" href="#lotes">Elegir mi lote →</a></div>
+  </section>
+
+  <footer>© 2026 CoffeeProyect · Bogotá, Colombia · hola@coffeeproyect.co</footer>
+</div>
+
+<div class="stickybar" id="bar">
+  <span class="t">Edición 14 — tueste del martes<small>desde $24.000 · envío 72 h</small></span>
+  <a href="#lotes">Pedir ahora</a>
+</div>
+
+<script>
+const bar = document.getElementById("bar");
+addEventListener("scroll", () => {
+  bar.classList.toggle("on", scrollY > innerHeight * .8);
+});
+</script>
+</body>
+</html>

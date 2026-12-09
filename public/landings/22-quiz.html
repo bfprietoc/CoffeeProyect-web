@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22 — Quiz: encuentra tu café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#1a1611; --panel:#241f18; --ink:#f0e8da; --muted:#9a8f7d; --line:#3a3227; --accent:#e8a33d; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Bricolage Grotesque",sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 28px; width:100%; flex:1; display:flex; flex-direction:column; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+  .brand { font-weight:800; font-size:16px; }
+  .brand em { font-style:normal; color:var(--accent); }
+  nav span { font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.1em; }
+
+  .progress { height:4px; background:var(--line); border-radius:2px; margin-bottom:40px; overflow:hidden; }
+  .progress i { display:block; height:100%; width:0%; background:var(--accent); transition:width .35s ease; border-radius:2px; }
+
+  .q { flex:1; display:none; flex-direction:column; justify-content:center; padding-bottom:60px; }
+  .q.on { display:flex; }
+  .q .num { font-family:"Space Mono",monospace; font-size:12px; color:var(--accent); letter-spacing:.2em; }
+  .q h2 { font-weight:800; font-size:clamp(28px,4.5vw,44px); letter-spacing:-.02em; line-height:1.08; margin:14px 0 30px; }
+  .opts { display:grid; gap:12px; }
+  .opts button { text-align:left; background:var(--panel); border:1.5px solid var(--line); color:var(--ink);
+    font-family:inherit; font-size:15.5px; padding:18px 22px; border-radius:14px; cursor:pointer; transition:all .15s;
+    display:flex; align-items:center; gap:16px; }
+  .opts button .ic { font-size:22px; }
+  .opts button small { display:block; color:var(--muted); font-size:12.5px; margin-top:3px; }
+  .opts button:hover { border-color:var(--accent); transform:translateX(4px); }
+  .opts button.picked { border-color:var(--accent); background:rgba(232,163,61,.12); }
+
+  .result { flex:1; display:none; flex-direction:column; justify-content:center; text-align:center; padding-bottom:60px; }
+  .result.on { display:flex; }
+  .result .k { font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); }
+  .result h2 { font-weight:800; font-size:clamp(34px,6vw,58px); letter-spacing:-.03em; margin:16px 0 8px; }
+  .result .match { font-family:"Instrument Serif",serif; font-style:italic; color:var(--muted); font-size:18px; }
+  .result .card { background:var(--panel); border:1.5px solid var(--line); border-radius:20px; padding:30px; margin-top:30px; text-align:left; }
+  .result .card h3 { font-size:22px; font-weight:800; }
+  .result .card .sub { color:var(--muted); font-size:13.5px; margin:6px 0 16px; }
+  .result .card p { font-size:14.5px; line-height:1.7; color:#cfc5b2; }
+  .result .card .row { display:flex; justify-content:space-between; align-items:center; margin-top:20px; }
+  .result .card .p { font-family:"Space Mono",monospace; font-weight:700; font-size:22px; }
+  .result .card button { background:var(--accent); color:#1a1611; border:0; font-family:inherit; font-weight:800; font-size:14px; padding:13px 26px; border-radius:99px; cursor:pointer; }
+  .result .again { margin-top:22px; background:none; border:none; color:var(--muted); font-family:inherit; font-size:13.5px; cursor:pointer; text-decoration:underline; }
+
+  footer { padding:22px 0 30px; font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); text-align:center; letter-spacing:.1em; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">Coffee<em>Proyect</em></span>
+    <span>3 preguntas · 1 café</span>
+  </nav>
+
+  <div class="progress"><i id="bar"></i></div>
+
+  <div id="quiz"></div>
+
+  <div class="result" id="result">
+    <span class="k">Tu match es…</span>
+    <h2 id="r-name"></h2>
+    <p class="match" id="r-why"></p>
+    <div class="card">
+      <h3 id="r-title"></h3>
+      <p class="sub" id="r-sub"></p>
+      <p id="r-notes"></p>
+      <div class="row"><span class="p" id="r-price"></span><button>Agregar al pedido →</button></div>
+    </div>
+    <button class="again" onclick="location.reload()">↺ Repetir el quiz</button>
+  </div>
+
+  <footer>© 2026 CoffeeProyect · quiz de catación express</footer>
+</div>
+
+<script>
+const questions = [
+  { q:"¿A qué hora te da el café de verdad?",
+    opts:[
+      { ic:"🌅", t:"6 am, antes de hablar", s:"el despertar completo", w:{dulce:2, cuerpo:1} },
+      { ic:"🕙", t:"10 am, con el día arrancando", s:"la pausa obligatoria", w:{claro:2, floral:1} },
+      { ic:"🕒", t:"3 pm, el bajón de la tarde", s:"rescate con estilo", w:{frutal:2, intensidad:1} },
+      { ic:"🌙", t:"Cualquier hora, sin culpa", s:"café como estilo de vida", w:{cuerpo:2, dulce:1} },
+    ]},
+  { q:"¿Qué prefieres en la taza?",
+    opts:[
+      { ic:"🍯", t:"Dulce y reconfortante", s:"panela, miel, caramelo", w:{dulce:2} },
+      { ic:"🌸", t:"Floral y delicado", s:"jazmín, té, bergamota", w:{floral:2, claro:1} },
+      { ic:"🍓", t:"Frutal y vibrante", s:"fresa, mandarina, fruits rojos", w:{frutal:2} },
+      { ic:"🍫", t:"Intenso y oscuro", s:"cacao, especias, cuerpo", w:{cuerpo:2, intensidad:1} },
+    ]},
+  { q:"Tu relación con la cafeína:",
+    opts:[
+      { ic:"☕", t:"Vivo para él", s:"varias tazas al día", w:{cuerpo:2, dulce:1} },
+      { ic:"🎩", t:"Connaissance de un catador", s:"lo saboreo lento", w:{claro:2, floral:1} },
+      { ic:"🧪", t:"Me atraen los experimentos", s:"fermentaciones raras", w:{frutal:2, intensidad:1} },
+      { ic:"🏡", t:"Café = sobremesa", s:"café con gente", w:{dulce:2, claro:1} },
+    ]},
+];
+
+const lots = {
+  huila:   { name:"Huila Natural Caturra", price:"$30.000", sub:"Natural · tueste medio · 1.750 msnm · taza 86.5",
+             notes:"Panela de bloque, mandarina madura y un cuerpo sedoso. El más versátil del mapa: aguanta la mañana y sorprende al mediodía. Si dudas, es este." },
+  narino:  { name:"Nariño Geisha Lavado", price:"$32.000", sub:"Lavado · tueste claro · 1.950 msnm · taza 88.0",
+             notes:"Jazmín en flor, bergamota y miel de caña. La pieza de catálogo más alta: para cuando el café es el plan del día y no un trago." },
+  tolima:  { name:"Tolima Caturra Carbonic", price:"$24.000", sub:"Carbonic · tueste medio-claro · 1.680 msnm · taza 85.0",
+             notes:"Fresa madura, cacao y un final balsámico que no viste venir. Fermentación de 96 horas para paladares curiosos." },
+};
+
+const scores = {};
+let qi = 0;
+const quizEl = document.getElementById("quiz");
+
+function renderQ(){
+  const q = questions[qi];
+  document.getElementById("bar").style.width = (qi / questions.length * 100) + "%";
+  quizEl.innerHTML = `
+    <div class="q on">
+      <span class="num">PREGUNTA ${qi+1} / ${questions.length}</span>
+      <h2>${q.q}</h2>
+      <div class="opts">${q.opts.map((o,i) => `
+        <button data-i="${i}"><span class="ic">${o.ic}</span><span>${o.t}<small>${o.s}</small></span></button>`).join("")}
+      </div>
+    </div>`;
+  quizEl.querySelectorAll("button").forEach(b => b.onclick = () => {
+    b.classList.add("picked");
+    const w = q.opts[+b.dataset.i].w;
+    for (const k in w) scores[k] = (scores[k] || 0) + w[k];
+    setTimeout(() => { qi++; qi < questions.length ? renderQ() : showResult(); }, 260);
+  });
+}
+
+function showResult(){
+  document.getElementById("bar").style.width = "100%";
+  quizEl.style.display = "none";
+  let best;
+  if (scores.floral >= 2 && scores.claro >= 2) best = "narino";
+  else if (scores.frutal >= 2 && scores.intensidad >= 1) best = "tolima";
+  else if (scores.cuerpo >= 2 || scores.dulce >= 3) best = "huila";
+  else if (scores.dulce >= 2) best = "huila";
+  else best = ["huila","narino","tolima"][qi % 3];
+  // fallback por puntaje bruto
+  const l = lots[best];
+  const whys = {
+    huila:"Buscas dulzor y compañía — la panela hace el trabajo.",
+    narino:"Eres de tazas lentas — el floral te va a la medida.",
+    tolima:"Te aburre lo predecible — la fermentación carbonica tiene un final que no esperas.",
+  };
+  document.getElementById("result").classList.add("on");
+  document.getElementById("r-name").textContent = l.name;
+  document.getElementById("r-why").textContent = whys[best];
+  document.getElementById("r-title").textContent = l.name;
+  document.getElementById("r-sub").textContent = l.sub;
+  document.getElementById("r-notes").textContent = l.notes;
+  document.getElementById("r-price").textContent = l.price + " / 250 g";
+}
+
+renderQ();
+</script>
+</body>
+</html>

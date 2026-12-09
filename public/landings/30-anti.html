@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 — Anti-landing (la página honesta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fdfdfa; --ink:#20201d; --muted:#6f6f68; --line:#e4e4dc; --accent:#8a3b1d; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Newsreader",serif; font-size:17px; line-height:1.75; }
+  .wrap { max-width:660px; margin:0 auto; padding:0 26px 80px; }
+
+  header { padding:80px 0 0; }
+  header .over { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+  header h1 { font-weight:400; font-size:clamp(30px,4.6vw,44px); line-height:1.22; margin-top:18px; letter-spacing:-.01em; }
+  header h1 em { font-style:italic; color:var(--accent); }
+  header .byline { margin-top:22px; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted); letter-spacing:.06em; }
+
+  .body-copy { margin-top:44px; }
+  .body-copy p { margin-bottom:22px; }
+  .body-copy p strong { font-weight:600; }
+  .body-copy .aside { border-left:3px solid var(--accent); padding:4px 0 4px 20px; margin:30px 0; color:var(--muted); font-style:italic; }
+
+  .numbers { margin:44px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:26px 0;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .numbers b { display:block; font-size:30px; font-weight:600; letter-spacing:-.02em; }
+  .numbers span { font-family:"IBM Plex Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+
+  .lots { margin:40px 0; }
+  .lot { padding:22px 0; border-bottom:1px solid var(--line); }
+  .lot h3 { font-weight:600; font-size:20px; }
+  .lot h3 .p { float:right; font-weight:400; font-family:"IBM Plex Mono",monospace; font-size:15px; }
+  .lot p { color:var(--muted); font-size:15.5px; margin-top:6px; }
+  .lot a { color:var(--accent); font-family:"IBM Plex Mono",monospace; font-size:12px; text-decoration:none; letter-spacing:.06em; }
+  .lot a:hover { text-decoration:underline; }
+
+  .cta-final { margin-top:48px; padding:30px; border:1px solid var(--line); background:#faf9f4; }
+  .cta-final p { font-size:16px; }
+  .cta-final a { display:inline-block; margin-top:16px; background:var(--ink); color:var(--bg); text-decoration:none;
+    font-family:"IBM Plex Mono",monospace; font-size:13px; padding:13px 28px; letter-spacing:.06em; }
+  .cta-final a:hover { background:var(--accent); }
+  .cta-final .fine { margin-top:14px; font-size:13px; color:var(--muted); font-style:italic; }
+
+  footer { margin-top:60px; padding-top:24px; border-top:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="over">Una carta, sin humo</span>
+    <h1>No vamos a convencerte de nada.<br><em>Te vamos a informar todo.</em></h1>
+    <p class="byline">CoffeeProyect · edición 14 · leída en 2 minutos</p>
+  </header>
+
+  <div class="body-copy">
+    <p>Vas a encontrar tres cafés aquí. No son "experiencias transformadoras": son <strong>granos de tres fincas colombianas</strong> tostados el martes pasado, con fecha, altitud y notas de cata veraces. Si buscas magia, sigue de largo. Si buscas café bueno con trazabilidad real, quédate.</p>
+
+    <div class="aside">«El 90% del marketing de café es ruido. Nosotros preferimos una ficha técnica y una garantía de 14 días.»</div>
+
+    <p>¿Por qué sin pasarela de pagos? Porque una pasarela nos cobra ~3% por transacción y ese dinero sale del mismo sitio: o del productor o de la calidad. <strong>Recibimos por PSE directo</strong> y confirmamos cada pedido a mano. Es más trabajo para nosotros; es menos costo para ti.</p>
+
+    <p>¿Por qué solo tres lotes? Porque tostar poco es tostar bien. Cada lote tiene nombre, coordenada y puntuación de catación. Cuando se acaban, se acaban — no hay "reposición misteriosa".</p>
+
+    <div class="numbers">
+      <div><b>3</b><span>lotes, no 30</span></div>
+      <div><b>37%</b><span>al productor</span></div>
+      <div><b>14 días</b><span>garantía real</span></div>
+    </div>
+
+    <div class="lots">
+      <div class="lot">
+        <h3>Huila Natural Caturra <span class="p">$30.000</span></h3>
+        <p>Panela, mandarina, cuerpo sedoso. Finca El Mirador, Pitalito · 1.750 msnm · natural · taza 86.5. El más pedido: 1.102 pedidos.</p>
+        <a href="#">pedir este →</a>
+      </div>
+      <div class="lot">
+        <h3>Nariño Geisha Lavado <span class="p">$32.000</span></h3>
+        <p>Jazmín, bergamota, miel de caña. Finca La Esperanza, Buesaco · 1.950 msnm · lavado · taza 88.0. Quedan pocas: 9 bolsas.</p>
+        <a href="#">pedir este →</a>
+      </div>
+      <div class="lot">
+        <h3>Tolima Caturra Carbonic <span class="p">$24.000</span></h3>
+        <p>Fresa, cacao, final balsámico. Finca La Esperanza, Planadas · 1.680 msnm · carbonic · taza 85.0. 65 bolsas disponibles.</p>
+        <a href="#">pedir este →</a>
+      </div>
+    </div>
+
+    <div class="cta-final">
+      <p>Si llegaste hasta acá, ya sabes más de nuestro café que el 90% de las páginas. El siguiente paso es corto:</p>
+      <a href="#">Hacer un pedido →</a>
+      <p class="fine">Pago por PSE · envío en 72 h · si no te gusta, te devolvemos la plata. Sin preguntas.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>hola@coffeeproyect.co</span>
+    <span>Bogotá, Colombia</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>36 — Scroll del tueste × Granos (la curva te tuesta los granos)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4efe4; --ink:#221c12; --muted:#8a7f6a; --rust:#b0652a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Archivo",sans-serif; }
+  .mono { font-family:"Space Mono",monospace; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 32px; }
+
+  .intro { padding:80px 0 40px; text-align:center; }
+  .intro .k { font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--rust); }
+  .intro h1 { font-family:"Fraunces",serif; font-weight:600; font-size:clamp(36px,6vw,72px); line-height:1.04; margin-top:16px; }
+  .intro h1 em { font-style:italic; font-weight:300; color:var(--rust); }
+  .intro p { margin:18px auto 0; max-width:52ch; color:var(--muted); line-height:1.75; font-size:15.5px; }
+
+  #journey { position:relative; }
+  .sticky { position:sticky; top:0; height:100vh; display:flex; align-items:center; overflow:hidden; transition:background-color .2s linear; }
+  #beans { position:absolute; inset:0; width:100%; height:100%; }
+  .sticky .inner { position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:0 32px; width:100%; }
+  .phase { max-width:560px; }
+  .phase .when { font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--rust); }
+  .phase h2 { font-weight:900; font-size:clamp(34px,5vw,62px); letter-spacing:-.02em; line-height:1; margin:10px 0; }
+  .phase .temp { font-family:"Space Mono",monospace; font-size:clamp(44px,6vw,80px); font-weight:700; letter-spacing:-.04em; }
+  .phase .temp small { font-size:.32em; font-weight:400; }
+  .phase p { max-width:44ch; font-size:15px; line-height:1.7; color:var(--muted); margin-top:10px; }
+  .phase .bar { height:5px; background:rgba(34,28,18,.15); margin-top:24px; border-radius:3px; overflow:hidden; max-width:420px; }
+  .phase .bar i { display:block; height:100%; width:0; background:var(--rust); }
+  .steps { margin-top:-100vh; pointer-events:none; }
+  .steps .step { height:100vh; }
+
+  .outro { padding:80px 0 60px; border-top:2px solid var(--ink); }
+  .outro h2 { font-family:"Fraunces",serif; font-weight:600; font-size:32px; }
+  .outro .grid { margin-top:30px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px; }
+  .outro .card { border:2px solid var(--ink); background:#fff; padding:20px; box-shadow:6px 6px 0 rgba(34,28,18,.9); }
+  .outro .card h3 { font-weight:900; font-size:17px; }
+  .outro .card .meta { font-family:"Space Mono",monospace; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:6px; }
+  .outro .card .notes { font-style:italic; font-size:14px; margin-top:10px; color:#57503f; }
+  .outro .card .foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; border-top:1.5px dashed var(--ink); padding-top:10px; }
+  .outro .card .p { font-weight:900; font-size:19px; }
+  .outro .card .s { font-family:"Space Mono",monospace; font-size:10.5px; color:var(--muted); }
+  footer { border-top:2px solid var(--ink); padding:22px 0 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:"Space Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro">
+    <p class="k">Demo 36 · scrollytelling × campo de granos</p>
+    <h1>Baja y mira cómo <em>se tuestan</em> los granos.</h1>
+    <p>Los granos del fondo no son decoración: cambian de color según la fase del tueste. Sube la temperatura, sube el tostado. Al final, los lotes reales.</p>
+  </section>
+</div>
+
+<div id="journey">
+  <div class="sticky" id="sticky">
+    <canvas id="beans"></canvas>
+    <div class="inner">
+      <div class="phase">
+        <span class="when" id="p-when">Minuto 0 de 13</span>
+        <h2 id="p-name">Carga verde</h2>
+        <div class="temp"><span id="p-temp">25</span><small>°C</small></div>
+        <p id="p-desc">El grano verde entra al tambor. Huele a pasto seco; todavía no es café.</p>
+        <div class="bar"><i id="p-bar"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="outro">
+    <h2>Ya tostados. ¿Cuál te llevas?</h2>
+    <div class="grid" id="lots"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%">
+    <span>© 2026 CoffeeProyect</span>
+    <span>demo 36 · scroll × granos</span>
+    <span>Bogotá, Colombia</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const field = makeBeanField(document.getElementById("beans"), 200);
+const journey = document.getElementById("journey");
+const sticky = document.getElementById("sticky");
+const $ = id => document.getElementById(id);
+
+const phases = [
+  { at:0.00, name:"Carga verde", temp:25,  color:"#dcd6c2", roast:0.05, desc:"El grano verde entra al tambor. Huele a pasto seco; todavía no es café." },
+  { at:0.18, name:"Secado", temp:120, color:"#e8d9a8", roast:0.25, desc:"Se evapora la humedad. El aroma pasa a pan tostado y la temperatura sube sin prisa." },
+  { at:0.38, name:"Maillard", temp:158, color:"#d9a85e", roast:0.5,  desc:"Azúcares y aminoácidos se marrones. Aquí nace el olor a café de verdad." },
+  { at:0.58, name:"Primer crack", temp:189, color:"#b0652a", roast:0.72, desc:"El grano se expande y truena como palomita. El tueste ya empezó en serio." },
+  { at:0.80, name:"Desarrollo", temp:198, color:"#7a4520", roast:0.88, desc:"Los azúcares se caramelizan. 90 segundos de decisión: medio, o medio-oscuro." },
+  { at:1.00, name:"Descarga", temp:202, color:"#4a2c16", roast:1.0,  desc:"Sale del tambor y va al ensanche. 24 horas de reposo y a tu puerta en 72." },
+];
+
+function render(){
+  const r = journey.getBoundingClientRect();
+  const prog = Math.min(1, Math.max(0, -r.top / (journey.clientHeight - innerHeight)));
+  let ph = phases[0];
+  for (const p of phases) if (prog >= p.at) ph = p;
+  $("p-name").textContent = ph.name;
+  $("p-temp").textContent = ph.temp;
+  $("p-desc").textContent = ph.desc;
+  $("p-when").textContent = `Progreso del tueste · ${Math.round(prog*100)}%`;
+  $("p-bar").style.width = (prog*100).toFixed(1)+"%";
+  sticky.style.backgroundColor = ph.color;
+  field.setRoast(ph.roast);
+}
+let ticking=false;
+addEventListener("scroll",()=>{ if(!ticking){ requestAnimationFrame(()=>{render();ticking=false;}); ticking=true; } });
+render();
+
+const lotsEl = $("lots");
+CATALOG.forEach(c => {
+  const avail = inStock(c);
+  const el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = `
+    <h3>${c.name}</h3>
+    <p class="meta">${c.farm} · ${c.region} · ${processEs(c.process)} · ${roastEs(c.roast)} · ${c.grams} g</p>
+    <p class="notes">${c.notes.join(" · ")}</p>
+    <div class="foot"><span class="p">${fmtCOP(c.price_cents)}</span><span class="s">${avail ? c.stock+" uds" : "agotado — waitlist"}</span></div>`;
+  lotsEl.appendChild(el);
+});
+</script>
+</body>
+</html>

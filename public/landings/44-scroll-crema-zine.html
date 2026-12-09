@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>44 — Scroll × Crema × Zine (el tueste narrado, con stickers)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif; overflow-x:hidden; }
+
+  .intro { padding:70px 24px 40px; max-width:1140px; margin:0 auto; }
+  .intro h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.92; font-size:clamp(44px,8vw,110px); }
+  .intro h1 .hl { display:inline-block; background:var(--blue); color:#fff; padding:0 14px; transform:rotate(.8deg); }
+  .intro p { margin-top:20px; max-width:50ch; font-weight:500; font-size:16px; line-height:1.65; }
+  .hand { font-family:"Caveat",cursive; font-size:24px; font-weight:700; color:var(--orange); transform:rotate(-3deg); display:inline-block; margin-top:14px; }
+
+  #journey { position:relative; }
+  .sticky { position:sticky; top:0; height:100vh; overflow:hidden; display:flex; align-items:center;
+    border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); transition:background-color .2s linear; }
+  #gl { position:absolute; inset:0; width:100%; height:100%; opacity:.9; }
+  .sticky .inner { position:relative; z-index:2; max-width:1140px; margin:0 auto; padding:0 24px; width:100%; }
+  .card-phase { max-width:540px; background:rgba(245,240,224,.94); border:2.5px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:28px 30px; }
+  .card-phase .when { font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--pink); font-weight:700; }
+  .card-phase h2 { font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(30px,4.6vw,52px); line-height:.98; margin:12px 0; }
+  .card-phase .temp { font-family:"Anton",sans-serif; font-size:clamp(40px,5.5vw,68px); }
+  .card-phase .temp small { font-size:.4em; }
+  .card-phase p { font-size:14.5px; line-height:1.65; margin-top:10px; font-weight:500; color:#4a443a; }
+  .card-phase .bar { height:6px; background:rgba(29,26,20,.15); margin-top:20px; border-radius:3px; overflow:hidden; }
+  .card-phase .bar i { display:block; height:100%; width:0; background:var(--pink); }
+  .steps { margin-top:-100vh; pointer-events:none; }
+  .steps .step { height:100vh; }
+
+  .marquee { background:var(--ink); color:var(--paper); padding:11px 0; overflow:hidden; white-space:nowrap;
+    font-family:"Anton",sans-serif; font-size:15px; text-transform:uppercase; }
+  .marquee span { margin:0 24px; } .marquee .y { color:var(--yellow); } .marquee .p { color:var(--pink); }
+
+  .grid { max-width:1140px; margin:0 auto; padding:54px 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:26px; }
+  .post { background:#fff; border:2.5px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:20px; position:relative; }
+  .post:nth-child(odd){transform:rotate(-.9deg);} .post:nth-child(even){transform:rotate(.8deg);}
+  .post:hover { transform:rotate(0) translateY(-3px); transition:all .12s; }
+  .post h3 { font-family:"Anton",sans-serif; font-size:20px; text-transform:uppercase; line-height:1.06; margin-bottom:4px; }
+  .post .sub { font-size:11.5px; font-weight:700; text-transform:uppercase; color:#8a8272; }
+  .post .notes { font-style:italic; font-size:14px; margin-top:12px; border-top:2px dashed var(--ink); padding-top:10px; }
+  .post .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .post .chips span { font-family:"Space Mono",monospace; font-size:9.5px; border:1.5px solid var(--ink); padding:2px 8px; border-radius:99px; }
+  .post .foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+  .post .price { font-family:"Anton",sans-serif; font-size:23px; }
+  .post button { font-family:"Karla",sans-serif; font-weight:700; font-size:12px; text-transform:uppercase; cursor:pointer;
+    background:var(--pink); color:#fff; border:2.5px solid var(--ink); padding:8px 13px; box-shadow:3px 3px 0 var(--ink); }
+  .post button:hover { background:var(--orange); }
+  .post.out { opacity:.6; } .post.out button { background:#999; }
+
+  footer { border-top:3px solid var(--ink); padding:22px 0 40px; max-width:1140px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:12px; text-transform:uppercase; padding-left:24px; padding-right:24px; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>EL TUESTE,<br>NARRADO <span class="hl">CON CREMA VIVA</span></h1>
+  <p>La fase del tueste controla la paleta del shader: de verde crudo a tostado oscuro, todo detrás de la tarjeta. Baja y lee la historia — los stickers son de regalo.</p>
+  <span class="hand">← el fondo se tueste contigo, en vivo</span>
+</div>
+
+<div id="journey">
+  <div class="sticky" id="sticky">
+    <canvas id="gl"></canvas>
+    <div class="inner">
+      <div class="card-phase">
+        <span class="when" id="p-when">Minuto 0 / 13</span>
+        <h2 id="p-name">Carga verde</h2>
+        <div class="temp"><span id="p-temp">25</span><small>°C</small></div>
+        <p id="p-desc">El grano verde entra al tambor. Todavía no es café.</p>
+        <div class="bar"><i id="p-bar"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div>
+  </div>
+</div>
+
+<div class="marquee">
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="y">✦</span><span class="p">WUSH WUSH — $ 92.000</span><span>✦</span>
+  <span class="y">HUILA NATURAL — $ 55.000</span><span>✦</span><span class="p">NARIÑO HONEY GESHA — $ 110.000</span><span>✦</span>
+  <span>EL PARAÍSO 92 — $ 85.000</span><span class="p">✦</span><span class="y">WUSH WUSH — $ 92.000</span><span>✦</span>
+</div>
+
+<div class="grid" id="lotes"></div>
+
+<footer>
+  <span>© 2026 CoffeeProyect</span>
+  <span>demo 44 · scroll × crema × zine</span>
+  <span>Hecho a mano en Bogotá</span>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const shader = makeCremaShader(document.getElementById("gl"), { phase: 0.02 });
+const journey = document.getElementById("journey");
+const $ = id => document.getElementById(id);
+
+const phases = [
+  { at:0.00, name:"Carga verde", temp:25, phase:0.02, desc:"El grano verde entra al tambor. Huele a pasto seco; todavía no es café." },
+  { at:0.18, name:"Secado", temp:120, phase:0.28, desc:"Se evapora la humedad. El aroma pasa a pan tostado y la temperatura sube sin prisa." },
+  { at:0.38, name:"Maillard", temp:158, phase:0.5, desc:"Azúcares y aminoácidos se marrones. Aquí nace el olor a café de verdad." },
+  { at:0.58, name:"Primer crack", temp:189, phase:0.7, desc:"El grano truena como palomita. ¡Suena! El tueste ya empezó en serio." },
+  { at:0.80, name:"Desarrollo", temp:198, phase:0.86, desc:"Los azúcares se caramelizan. 90 segundos de decisión: medio, o medio-oscuro." },
+  { at:1.00, name:"Descarga", temp:202, phase:1.0, desc:"Sale del tambor al ensanche. 24 h de reposo y en 72 h está en tu mesa." },
+];
+
+function render(){
+  const r = journey.getBoundingClientRect();
+  const prog = Math.min(1, Math.max(0, -r.top / (journey.clientHeight - innerHeight)));
+  let ph = phases[0];
+  for (const p of phases) if (prog >= p.at) ph = p;
+  $("p-name").textContent = ph.name;
+  $("p-temp").textContent = ph.temp;
+  $("p-desc").textContent = ph.desc;
+  $("p-when").textContent = `Minuto ${(prog*13).toFixed(1)} / 13`;
+  $("p-bar").style.width = (prog*100).toFixed(1)+"%";
+  shader.setPhase(ph.phase);
+}
+let ticking=false;
+addEventListener("scroll",()=>{ if(!ticking){ requestAnimationFrame(()=>{render();ticking=false;}); ticking=true; } });
+render();
+
+const grid = $("lotes");
+CATALOG.forEach(c => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "post" + (avail ? "" : " out");
+  el.innerHTML = `
+    <h3>${c.name}</h3>
+    <span class="sub">${c.farm} · ${c.region}</span>
+    <p class="notes">« ${c.notes.join(" · ")} »</p>
+    <div class="chips"><span>${processEs(c.process)}</span><span>${roastEs(c.roast)}</span><span>${c.grams} g</span><span>${avail ? c.stock+" uds" : "0"}</span></div>
+    <div class="foot"><span class="price">${fmtCOP(c.price_cents)}</span><button>${avail ? "+ pedido" : "waitlist"}</button></div>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>
