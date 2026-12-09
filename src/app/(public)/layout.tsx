@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeaderActions } from "@/components/layout/header-actions";
+import { DoodleLink } from "@/components/ui/doodle-link";
 import { BeanField } from "@/components/ui/bean-field";
 
 /** Chrome de las rutas públicas: header con nav + footer + granos de fondo. */
@@ -26,13 +27,10 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
           >
             ☕ <span className="hidden sm:inline">CoffeeProyect</span>
           </Link>
-          <nav className="flex items-center gap-1">
-            <Link
-              href="/coffees"
-              className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-bold text-foreground uppercase transition-colors hover:bg-accent"
-            >
+          <nav className="flex items-center gap-2 sm:gap-3">
+            <DoodleLink href="/coffees" tone="yellow" tilt={-1}>
               Catálogo
-            </Link>
+            </DoodleLink>
             <HeaderActions />
           </nav>
         </div>
