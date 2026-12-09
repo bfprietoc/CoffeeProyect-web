@@ -49,6 +49,8 @@ const PATH_D = pathD(DATA);
  * (halo), como las fases de la demo 12. */
 const MAILLARD_D = pathD(DATA.slice(4, 10));
 const MAI_LABEL = pt(6.2, 172);
+/** Descarga: la salida del tambor (min ~11.5, ~201°), chip naranja. */
+const DROP_LABEL = pt(11.4, 200);
 
 /** Temperatura interpolada en el minuto dado (para el punto y el pie). */
 function tempAt(minute: number): number {
@@ -280,6 +282,28 @@ export function RoastCurve({
           fill="var(--foreground)"
         >
           MAILLARD
+        </text>
+
+        {/* etiqueta de la descarga (chip naranja, eq. .doodle) */}
+        <rect
+          x={DROP_LABEL[0] - 36}
+          y={DROP_LABEL[1] + 16}
+          width="72"
+          height="16"
+          fill="var(--zine-orange)"
+          stroke="var(--foreground)"
+          strokeWidth="1.5"
+        />
+        <text
+          x={DROP_LABEL[0]}
+          y={DROP_LABEL[1] + 27.5}
+          textAnchor="middle"
+          fontFamily="var(--font-space-mono), monospace"
+          fontSize="9"
+          fontWeight="700"
+          fill="#ffffff"
+        >
+          DESCARGA
         </text>
       </svg>
       <div className="mt-2.5 flex justify-between font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
