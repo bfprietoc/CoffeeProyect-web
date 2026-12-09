@@ -42,8 +42,7 @@ describe("QuickAddButton", () => {
     expect(screen.getByText("2")).toBeInTheDocument();
   });
 
-  it("no baja de 1", async () => {
-    const user = userEvent.setup();
+  it("no baja de 1", () => {
     renderWithClient(<QuickAddButton coffeeId="c1" coffeeName="Huila" />);
     const minus = screen.getByRole("button", { name: "Disminuir cantidad de Huila" });
     expect(minus).toBeDisabled();

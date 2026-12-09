@@ -4,6 +4,7 @@ import { CoffeeCard } from "@/components/catalog/coffee-card";
 import { buttonVariants } from "@/components/ui/button";
 import { Marquee } from "@/components/ui/marquee";
 import { HandNote } from "@/components/ui/hand-note";
+import { RoastCurve } from "@/components/mural/roast-curve";
 import { getFeaturedCoffees } from "@/lib/server/coffees";
 
 export default async function HomePage() {
@@ -11,35 +12,39 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
-      {/* Hero mural */}
-      <section className="py-16 md:py-24">
-        <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
-          Café de especialidad colombiano
-        </p>
-        <h1 className="mt-4 max-w-[16ch] font-display text-5xl leading-[0.95] tracking-tight uppercase md:text-7xl lg:text-[5.5rem]">
-          Del tambor
-          <br />
-          <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">
-            a tu taza
-          </span>
-          <br />
-          sin intermediarios
-        </h1>
-        <HandNote className="mt-6">← lotes reales, stock de verdad</HandNote>
-        <p className="mt-4 max-w-[46ch] border-[2.5px] border-foreground bg-card p-4 text-base font-medium shadow-hard-sm">
-          Orígenes colombianos con trazabilidad completa: finca, proceso y
-          notas de cata en cada bolsa. Tostamos bajo pedido para que lo
-          pruebes en su mejor momento.
-        </p>
-        <Link
-          href="/coffees"
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "mt-8 h-12 border-[2.5px] border-foreground bg-zine-green px-8 font-bold text-white uppercase shadow-hard-sm hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px]",
-          )}
-        >
-          Ver catálogo →
-        </Link>
+      {/* Hero mural: título + caja de la curva de tueste (demo 12) a la derecha */}
+      <section className="grid items-center gap-10 py-16 md:grid-cols-[1fr_minmax(300px,420px)] md:py-24">
+        <div>
+          <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
+            Café de especialidad colombiano
+          </p>
+          <h1 className="mt-4 max-w-[16ch] font-display text-5xl leading-[0.95] tracking-tight uppercase md:text-7xl lg:text-[5.5rem]">
+            Del tambor
+            <br />
+            <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">
+              a tu taza
+            </span>
+            <br />
+            sin intermediarios
+          </h1>
+          <HandNote className="mt-6">← lotes reales, stock de verdad</HandNote>
+          <p className="mt-4 max-w-[46ch] border-[2.5px] border-foreground bg-card p-4 text-base font-medium shadow-hard-sm">
+            Orígenes colombianos con trazabilidad completa: finca, proceso y
+            notas de cata en cada bolsa. Tostamos bajo pedido para que lo
+            pruebes en su mejor momento.
+          </p>
+          <Link
+            href="/coffees"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-8 h-12 border-[2.5px] border-foreground bg-zine-green px-8 font-bold text-white uppercase shadow-hard-sm hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px]",
+            )}
+          >
+            Ver catálogo →
+          </Link>
+        </div>
+
+        <RoastCurve className="motion-safe:md:rotate-1" />
       </section>
 
       {/* Marquesina de la casa */}
