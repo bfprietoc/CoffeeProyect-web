@@ -2,11 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "cn";
+import { subscribeBeanRoast } from "@/components/mural/roast-sync";
 
 interface BeanFieldProps {
   /** Cantidad de granos (default 260, como la demo 43). */
   count?: number;
-  /** 0 = verde crudo, 1 = tostado oscuro (default 1). */
+  /** 0 = verde crudo, 1 = tostado oscuro (default 1). El valor global del
+   * store (roast-sync) lo pisa frame a frame: la curva de tueste del home
+   * va "tostando" los granos en vivo. */
   roast?: number;
   /** Opacidad del canvas (default 0.34). */
   opacity?: number;
@@ -62,6 +65,13 @@ export function BeanField({
 
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
+    // Tueste vivo: el rAF lee el valor del store (ref local) sin re-render
+    // de React — la curva de tueste del home "tuesta" los granos en vivo.
+    let liveRoast = roast;
+    const unsubscribe = subscribeBeanRoast((v) => {
+      liveRoast = v;
+    });
+
     function resize() {
       W = canvas!.clientWidth;
       H = canvas!.clientHeight;
@@ -88,7 +98,7 @@ export function BeanField({
       ctx!.save();
       ctx!.translate(b.x, b.y);
       ctx!.rotate(b.rot);
-      const t = b.tone * (0.35 + roast * 0.65);
+      const t = b.tone * (0.35 + liveRoast * 0.65);
       ctx!.fillStyle = `rgba(${Math.round(70 + t * 90)},${Math.round(48 + t * 55)},${Math.round(26 + t * 22)},${0.5 + t * 0.4})`;
       ctx!.beginPath();
       ctx!.ellipse(0, 0, b.size, b.size * 0.68, 0, 0, Math.PI * 2);
@@ -192,6 +202,7 @@ export function BeanField({
       resume();
       return () => {
         stop();
+        unsubscribe();
         io.disconnect();
         window.removeEventListener("pointermove", onPointerMove);
         window.removeEventListener("pointerleave", onPointerLeave);
@@ -199,7 +210,7 @@ export function BeanField({
         document.removeEventListener("visibilitychange", onVisibility);
       };
     }
-    return undefined;
+    return () => unsubscribe();
   }, [count, roast]);
 
   return (

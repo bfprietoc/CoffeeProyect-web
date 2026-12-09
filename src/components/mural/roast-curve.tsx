@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "cn";
+import { setBeanRoast, DEFAULT_ROAST } from "./roast-sync";
 
 /**
  * Curva de tueste real (aprox. Huila Caturra, tueste medio): minutos → °C.
@@ -110,7 +111,10 @@ export function RoastCurve({
         if (window.scrollY < window.innerHeight * 0.05) doneRef.current = false;
         if (hoveringRef.current || doneRef.current) return;
         captureRef.current = null; // fuera de captura: manda el scroll
-        setProgress(scrollProgress());
+        const next = scrollProgress();
+        setProgress(next);
+        // Los granos del fondo se tuestean al mismo ritmo que la curva.
+        setBeanRoast(next);
       });
     };
 
@@ -128,6 +132,7 @@ export function RoastCurve({
       const next = clamp01(current + delta / WHEEL_RANGE);
       captureRef.current = next;
       setProgress(next);
+      setBeanRoast(next); // los granos se tuestean con la rueda
       if (next >= DONE_AT) doneRef.current = true; // tueste completo: liberar
     };
     box?.addEventListener("wheel", onWheel, { passive: false });
@@ -140,6 +145,8 @@ export function RoastCurve({
       box?.removeEventListener("wheel", onWheel);
       cancelAnimationFrame(rafRef.current);
       cancelAnimationFrame(initial);
+      // Al salir del home, los granos vuelven al tueste medio de la demo 32.
+      setBeanRoast(DEFAULT_ROAST);
     };
   }, []);
 
