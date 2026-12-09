@@ -1,28 +1,33 @@
 import Link from "next/link";
 import { HeaderActions } from "@/components/layout/header-actions";
+import { BeanField } from "@/components/ui/bean-field";
 
-/** Chrome de las rutas públicas: header con nav + footer. */
+/** Chrome de las rutas públicas: header con nav + footer + granos de fondo. */
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:border-[2.5px] focus:border-foreground focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:uppercase focus:shadow-hard-sm focus:ring-2 focus:ring-ring"
       >
         Saltar al contenido
       </a>
-      <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4">
+
+      {/* Fondo generativo de granos (demo 43): decorativo, no interactivo */}
+      <BeanField count={260} roast={1} opacity={0.22} />
+
+      <header className="sticky top-0 z-10 border-b-[2.5px] border-foreground bg-background/95 backdrop-blur">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4">
           <Link
             href="/"
-            className="whitespace-nowrap text-lg font-semibold tracking-tight"
+            className="whitespace-nowrap border-[2.5px] border-foreground bg-primary px-3 py-1.5 font-display text-sm tracking-wide text-primary-foreground uppercase shadow-hard-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
           >
             ☕ <span className="hidden sm:inline">CoffeeProyect</span>
           </Link>
           <nav className="flex items-center gap-1">
             <Link
               href="/coffees"
-              className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-bold text-foreground uppercase transition-colors hover:bg-accent"
             >
               Catálogo
             </Link>
@@ -31,13 +36,19 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
 
-      <main id="contenido" className="flex-1">
+      <main id="contenido" className="relative z-[1] flex-1">
         {children}
       </main>
 
-      <footer className="border-t py-6">
-        <div className="mx-auto w-full max-w-6xl px-4 text-sm text-muted-foreground">
-          © 2026 CoffeeProyect — Cafés de especialidad, directo de la finca.
+      <footer className="relative z-[1] border-t-[2.5px] border-foreground bg-background py-8">
+        <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 text-xs font-bold uppercase sm:grid-cols-3">
+          <span>© 2026 CoffeeProyect</span>
+          <span className="text-muted-foreground">
+            Cafés de especialidad, directo de la finca
+          </span>
+          <span className="font-mono font-normal normal-case sm:text-right">
+            Bogotá — Colombia
+          </span>
         </div>
       </footer>
     </>

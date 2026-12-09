@@ -71,7 +71,7 @@ describe("CoffeeCard", () => {
     renderWithQueryClient(
       <CoffeeCard coffee={{ ...coffee, tasting_notes: ["a", "b", "c", "d"] }} />,
     );
-    expect(screen.getByText("a · b · c")).toBeInTheDocument();
+    expect(screen.getByText(/«\s*a · b · c\s*»/)).toBeInTheDocument();
   });
 
   it("muestra el botón Agregar cuando hay stock", () => {

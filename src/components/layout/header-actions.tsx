@@ -18,27 +18,27 @@ export function HeaderActions() {
         <div className="flex items-center gap-2">
           <Link
             href="/account"
-            className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-bold text-foreground uppercase transition-colors hover:bg-accent"
           >
             Mi cuenta
           </Link>
           <Link
             href="/orders"
-            className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-bold text-foreground uppercase transition-colors hover:bg-accent"
           >
             Mis pedidos
           </Link>
           <span className="hidden text-sm text-muted-foreground sm:inline">
             Hola, {me.data?.name ?? "…"}
           </span>
-          <Button variant="ghost" size="sm" onClick={logout}>
+          <Button variant="outline" size="sm" onClick={logout}>
             Salir
           </Button>
         </div>
       ) : (
         <Link
           href="/login"
-          className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-bold text-foreground uppercase transition-colors hover:bg-accent"
         >
           Ingresar
         </Link>

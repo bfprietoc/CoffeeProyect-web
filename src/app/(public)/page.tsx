@@ -1,47 +1,84 @@
 import Link from "next/link";
 import { CoffeeCard } from "@/components/catalog/coffee-card";
 import { Button } from "@/components/ui/button";
+import { Marquee } from "@/components/ui/marquee";
+import { HandNote } from "@/components/ui/hand-note";
 import { getFeaturedCoffees } from "@/lib/server/coffees";
 
 export default async function HomePage() {
   const featured = await getFeaturedCoffees(6);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12">
-      <section className="max-w-2xl">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          Cafés de especialidad, directo de la finca
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          Orígenes colombianos, procesos cuidados y notas de cata en cada
-          bolsa. Tostamos bajo pedido para que lo pruebes en su mejor momento.
+    <div className="mx-auto w-full max-w-6xl px-4">
+      {/* Hero mural */}
+      <section className="py-16 md:py-24">
+        <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
+          Café de especialidad colombiano
         </p>
-        <Button size="lg" className="mt-6" render={<Link href="/coffees" />}>
-          Ver catálogo
+        <h1 className="mt-4 max-w-[16ch] font-display text-5xl leading-[0.95] tracking-tight uppercase md:text-7xl lg:text-[5.5rem]">
+          Del tambor
+          <br />
+          <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">
+            a tu taza
+          </span>
+          <br />
+          sin intermediarios
+        </h1>
+        <HandNote className="mt-6">← lotes reales, stock de verdad</HandNote>
+        <p className="mt-4 max-w-[46ch] border-[2.5px] border-foreground bg-card p-4 text-base font-medium shadow-hard-sm">
+          Orígenes colombianos con trazabilidad completa: finca, proceso y
+          notas de cata en cada bolsa. Tostamos bajo pedido para que lo
+          pruebes en su mejor momento.
+        </p>
+        <Button
+          size="lg"
+          className="mt-8 h-12 border-[2.5px] border-foreground bg-zine-green px-8 font-bold text-white uppercase shadow-hard-sm hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px]"
+          render={<Link href="/coffees" />}
+        >
+          Ver catálogo →
         </Button>
       </section>
 
-      <section className="mt-16">
+      {/* Marquesina de la casa */}
+      <Marquee className="-mx-4">
+        {["Café de especialidad", "★", "Tostado bajo pedido", "★", "Pago PSE", "★", "Envíos a toda Colombia", "★"].map(
+          (t, i) => (
+            <span
+              key={i}
+              className={
+                i % 2 === 1 ? "mx-6 text-zine-yellow" : "mx-6"
+              }
+            >
+              {t}
+            </span>
+          ),
+        )}
+      </Marquee>
+
+      {/* Lotes destacados */}
+      <section className="py-14">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Nuestros cafés
-          </h2>
+          <h2 className="font-display text-3xl uppercase">Nuestros cafés</h2>
           <Link
             href="/coffees"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             Ver todos →
           </Link>
         </div>
 
         {featured.length === 0 ? (
-          <p className="mt-6 rounded-lg border bg-card p-6 text-center text-muted-foreground">
+          <p className="mt-6 border-[2.5px] border-foreground bg-card p-6 text-center text-muted-foreground shadow-hard-sm">
             Estamos preparando el próximo lote. Vuelve pronto.
           </p>
         ) : (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((coffee) => (
-              <CoffeeCard key={coffee.id} coffee={coffee} />
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((coffee, i) => (
+              <CoffeeCard
+                key={coffee.id}
+                coffee={coffee}
+                tilt={i % 3 === 0 ? -1 : i % 3 === 1 ? 1 : 0}
+              />
             ))}
           </div>
         )}
