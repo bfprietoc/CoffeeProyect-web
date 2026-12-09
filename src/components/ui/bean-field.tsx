@@ -1,0 +1,209 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { cn } from "cn";
+
+interface BeanFieldProps {
+  /** Cantidad de granos (default 260, como la demo 43). */
+  count?: number;
+  /** 0 = verde crudo, 1 = tostado oscuro (default 1). */
+  roast?: number;
+  /** Opacidad del canvas (default 0.34). */
+  opacity?: number;
+  className?: string;
+}
+
+interface Bean {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  rot: number;
+  vr: number;
+  size: number;
+  tone: number;
+}
+
+/**
+ * Campo de granos generativo (demo 43 — porter de `makeBeanField` en
+ * public/landings/data.js). Canvas fijo, decorativo y no interactivo:
+ * pointer-events none, aria-hidden, z-index -1.
+ *
+ * Performance: el rAF se pausa cuando el tab no es visible
+ * (document.visibilityState) y cuando el canvas sale del viewport
+ * (IntersectionObserver). Con prefers-reduced-motion solo se dibuja
+ * un frame estático (sin deriva ni repulsión del cursor).
+ */
+export function BeanField({
+  count = 260,
+  roast = 1,
+  opacity = 0.34,
+  className,
+}: BeanFieldProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let W = 0;
+    let H = 0;
+    let beans: Bean[] = [];
+    const mouse = { x: -9999, y: -9999 };
+    let rafId = 0;
+    let running = true;
+    let inViewport = true;
+
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+    function resize() {
+      W = canvas!.clientWidth;
+      H = canvas!.clientHeight;
+      canvas!.width = W * dpr;
+      canvas!.height = H * dpr;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function place() {
+      beans = Array.from({ length: count }, () => ({
+        x: rand(0, W),
+        y: rand(0, H),
+        vx: rand(-0.12, 0.12),
+        vy: rand(-0.1, 0.1),
+        rot: rand(0, Math.PI * 2),
+        vr: rand(-0.004, 0.004),
+        size: rand(5, 11),
+        tone: Math.random(),
+      }));
+    }
+
+    function drawBean(b: Bean) {
+      ctx!.save();
+      ctx!.translate(b.x, b.y);
+      ctx!.rotate(b.rot);
+      const t = b.tone * (0.35 + roast * 0.65);
+      ctx!.fillStyle = `rgba(${Math.round(70 + t * 90)},${Math.round(48 + t * 55)},${Math.round(26 + t * 22)},${0.5 + t * 0.4})`;
+      ctx!.beginPath();
+      ctx!.ellipse(0, 0, b.size, b.size * 0.68, 0, 0, Math.PI * 2);
+      ctx!.fill();
+      ctx!.strokeStyle = "rgba(14,11,8,.8)";
+      ctx!.lineWidth = 1.1;
+      ctx!.beginPath();
+      ctx!.moveTo(-b.size * 0.72, 0);
+      ctx!.quadraticCurveTo(0, b.size * 0.28, b.size * 0.72, 0);
+      ctx!.stroke();
+      ctx!.restore();
+    }
+
+    function frame() {
+      ctx!.clearRect(0, 0, W, H);
+      for (const b of beans) {
+        if (!reducedMotion) {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.rot += b.vr;
+          const dx = b.x - mouse.x;
+          const dy = b.y - mouse.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 130 * 130) {
+            const d = Math.sqrt(d2) || 1;
+            const f = ((130 - d) / 130) * 1.6;
+            b.x += (dx / d) * f;
+            b.y += (dy / d) * f;
+            b.vr += (dx > 0 ? 1 : -1) * 0.002;
+          }
+          if (b.x < -20) b.x = W + 20;
+          if (b.x > W + 20) b.x = -20;
+          if (b.y < -20) b.y = H + 20;
+          if (b.y > H + 20) b.y = -20;
+        }
+        drawBean(b);
+      }
+      if (running && inViewport && !document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function resume() {
+      if (!rafId && running && inViewport && !document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    const onPointerMove = (e: PointerEvent) => {
+      const r = canvas!.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    };
+    const onPointerLeave = () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    };
+    const onResize = () => {
+      resize();
+      place();
+    };
+    const onVisibility = () => {
+      running = !document.hidden;
+      if (running) resume();
+      else stop();
+    };
+
+    resize();
+    place();
+
+    if (reducedMotion) {
+      // Frame estático único: sin deriva, sin repulsión, sin rAF.
+      frame();
+    } else {
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerleave", onPointerLeave);
+      window.addEventListener("resize", onResize);
+      document.addEventListener("visibilitychange", onVisibility);
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          inViewport = entry.isIntersecting;
+          if (inViewport) resume();
+          else stop();
+        },
+        { threshold: 0 },
+      );
+      io.observe(canvas);
+      resume();
+      return () => {
+        stop();
+        io.disconnect();
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerleave", onPointerLeave);
+        window.removeEventListener("resize", onResize);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
+    }
+    return undefined;
+  }, [count, roast]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none fixed inset-0 -z-10 h-full w-full",
+        className,
+      )}
+      style={{ opacity }}
+    />
+  );
+}
