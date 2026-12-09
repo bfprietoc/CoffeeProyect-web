@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>38 — Zine × Scroll (collage que se tueste al scrollear)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; --green:#3f8f5f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif; overflow-x:hidden; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  .hero { padding:70px 0 30px; position:relative; }
+  .hero h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.92; font-size:clamp(48px,9vw,124px); }
+  .hero h1 .l2 { display:inline-block; color:var(--pink); -webkit-text-stroke:2.5px var(--ink); text-shadow:5px 5px 0 var(--ink); transform:rotate(-1.5deg); }
+  .hero h1 .l3 { display:inline-block; background:var(--blue); color:#fff; padding:0 14px; transform:rotate(.8deg); }
+  .hand { font-family:"Caveat",cursive; font-size:25px; font-weight:700; color:var(--orange); transform:rotate(-3deg); display:inline-block; margin-top:22px; }
+
+  #journey { position:relative; margin-top:20px; }
+  .sticky { position:sticky; top:0; height:100vh; display:flex; align-items:center; overflow:hidden; transition:background-color .2s linear;
+    border-top:2.5px solid var(--ink); border-bottom:2.5px solid var(--ink); }
+  .sticky .inner { max-width:1120px; margin:0 auto; padding:0 24px; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .phase .when { font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--pink); font-weight:700; }
+  .phase h2 { font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(34px,5vw,60px); line-height:.95; margin:12px 0; }
+  .phase .temp { font-family:"Anton",sans-serif; font-size:clamp(44px,6vw,84px); letter-spacing:-.01em; }
+  .phase .temp small { font-size:.35em; }
+  .phase p { max-width:42ch; font-size:15px; line-height:1.65; margin-top:12px; font-weight:500; }
+  .dial { position:relative; aspect-ratio:1; max-width:380px; margin:0 auto; width:100%; }
+  .dial .ring { position:absolute; inset:0; border-radius:50%; border:3px dashed var(--ink); }
+  .dial .bean-big { position:absolute; left:50%; top:50%; width:46%; height:32%; border-radius:50%;
+    transform:translate(-50%,-50%); transition:background-color .3s;
+    display:flex; align-items:center; justify-content:center; }
+  .dial .bean-big::after { content:""; position:absolute; left:8%; right:8%; top:50%; border-top:3px solid rgba(20,15,8,.75);
+    border-radius:50%; transform:translateY(-50%) rotate(-4deg); }
+  .dial .lbl { position:absolute; bottom:-8px; left:50%; transform:translateX(-50%); font-family:"Space Mono",monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:.16em; background:var(--paper); border:2px solid var(--ink); padding:6px 14px; white-space:nowrap; }
+  .steps { margin-top:-100vh; pointer-events:none; }
+  .steps .step { height:100vh; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:26px; padding:56px 0; }
+  .post { background:#fff; border:2.5px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:20px; position:relative; }
+  .post:nth-child(odd){transform:rotate(-1deg);} .post:nth-child(even){transform:rotate(.9deg);}
+  .post:hover { transform:rotate(0) translateY(-3px); transition:all .12s; }
+  .post h3 { font-family:"Anton",sans-serif; font-size:21px; text-transform:uppercase; margin:8px 0 3px; line-height:1.05; }
+  .post .sub { font-size:11.5px; font-weight:700; text-transform:uppercase; color:#8a8272; }
+  .post .desc { font-size:13.5px; line-height:1.6; margin-top:10px; color:#4a443a; }
+  .post .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .post .chips span { font-family:"Space Mono",monospace; font-size:9.5px; border:1.5px solid var(--ink); padding:2px 8px; border-radius:99px; }
+  .post .foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; border-top:2px dashed var(--ink); padding-top:12px; }
+  .post .price { font-family:"Anton",sans-serif; font-size:24px; }
+  .post button { font-family:"Karla",sans-serif; font-weight:700; font-size:12.5px; text-transform:uppercase; cursor:pointer;
+    background:var(--green); color:#fff; border:2.5px solid var(--ink); padding:8px 13px; box-shadow:3px 3px 0 var(--ink); }
+  .post button:hover { background:var(--orange); }
+  .post.out { opacity:.6; } .post.out button { background:#999; }
+
+  footer { border-top:2.5px solid var(--ink); padding:22px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:12px; text-transform:uppercase; }
+  @media (max-width:860px){ .sticky .inner{grid-template-columns:1fr;} .dial{max-width:220px;} .post{transform:none !important;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>EL TUESTE<br><span class="l2">PASO A PASO,</span><br><span class="l3">CON GRANO GIGANTE</span></h1>
+    <span class="hand">← baja y mira cómo cambia de color</span>
+  </section>
+</div>
+
+<div id="journey">
+  <div class="sticky" id="sticky">
+    <div class="inner">
+      <div class="phase">
+        <span class="when" id="p-when">Minuto 0 / 13</span>
+        <h2 id="p-name">Carga verde</h2>
+        <div class="temp"><span id="p-temp">25</span><small>°C</small></div>
+        <p id="p-desc">El grano verde entra al tambor. Todavía no es café.</p>
+      </div>
+      <div class="dial">
+        <div class="ring"></div>
+        <div class="bean-big" id="beanBig"></div>
+        <span class="lbl" id="p-lbl">verde crudo</span>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="grid" id="lotes"></section>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%">
+    <span>© 2026 CoffeeProyect</span>
+    <span>demo 38 · zine × scroll</span>
+    <span>Hecho a mano en Bogotá</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const journey = document.getElementById("journey");
+const sticky = document.getElementById("sticky");
+const beanBig = document.getElementById("beanBig");
+const $ = id => document.getElementById(id);
+
+const phases = [
+  { at:0.00, name:"Carga verde", temp:25, color:"#dcd6c2", bean:"#8a9457", lbl:"verde crudo", desc:"El grano verde entra al tambor. Huele a pasto seco; todavía no es café." },
+  { at:0.18, name:"Secado", temp:120, color:"#e8d9a8", bean:"#c9b06a", lbl:"pan tostado", desc:"Se evapora la humedad. El aroma pasa a pan tostado y la temperatura sube sin prisa." },
+  { at:0.38, name:"Maillard", temp:158, color:"#d9a85e", bean:"#a5763a", lbl:"café naciendo", desc:"Azúcares y aminoácidos se marrones. Aquí nace el olor a café de verdad." },
+  { at:0.58, name:"Primer crack", temp:189, color:"#b0652a", bean:"#7c4a22", lbl:"¡crack!", desc:"El grano truena como palomita. El tueste ya empezó en serio." },
+  { at:0.80, name:"Desarrollo", temp:198, color:"#7a4520", bean:"#54301458", lbl:"caramelizando", desc:"Los azúcares se caramelizan. 90 segundos de decisión." },
+  { at:1.00, name:"Descarga", temp:202, color:"#4a2c16", bean:"#33200f", lbl:"tostado medio", desc:"Sale del tambor al ensanche. 24 h de reposo y en 72 h está en tu mesa." },
+];
+
+function render(){
+  const r = journey.getBoundingClientRect();
+  const prog = Math.min(1, Math.max(0, -r.top / (journey.clientHeight - innerHeight)));
+  let ph = phases[0];
+  for (const p of phases) if (prog >= p.at) ph = p;
+  $("p-name").textContent = ph.name;
+  $("p-temp").textContent = ph.temp;
+  $("p-desc").textContent = ph.desc;
+  $("p-when").textContent = `Minuto ${(prog*13).toFixed(1)} / 13`;
+  $("p-lbl").textContent = ph.lbl;
+  sticky.style.backgroundColor = ph.color;
+  beanBig.style.backgroundColor = ph.bean.replace("58","") === ph.bean ? ph.bean : ph.bean;
+  beanBig.style.backgroundColor = ph.bean;
+}
+let ticking=false;
+addEventListener("scroll",()=>{ if(!ticking){ requestAnimationFrame(()=>{render();ticking=false;}); ticking=true; } });
+render();
+
+const grid = $("lotes");
+CATALOG.forEach(c => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "post" + (avail ? "" : " out");
+  el.innerHTML = `
+    <h3>${c.name}</h3>
+    <span class="sub">${c.farm} · ${c.region}</span>
+    <p class="desc">${c.description}</p>
+    <div class="chips"><span>${processEs(c.process)}</span><span>${roastEs(c.roast)}</span><span>${c.grams} g</span><span>${avail ? c.stock+" uds" : "0"}</span></div>
+    <div class="foot"><span class="price">${fmtCOP(c.price_cents)}</span><button>${avail ? "+ pedido" : "waitlist"}</button></div>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>43 — Zine × Lab × Granos (mural de la tostaduría)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; --green:#3f8f5f; --red:#c0392b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif; overflow-x:hidden; position:relative; }
+  #beans { position:fixed; inset:0; width:100%; height:100%; opacity:.34; pointer-events:none; z-index:0; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
+
+  .head { padding:64px 0 20px; position:relative; }
+  .head h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.92; font-size:clamp(44px,8vw,104px); }
+  .head h1 .l2 { display:inline-block; color:var(--pink); -webkit-text-stroke:2.5px var(--ink); text-shadow:5px 5px 0 var(--ink); transform:rotate(-1.2deg); }
+  .head p { margin-top:20px; max-width:52ch; font-weight:500; font-size:16px; line-height:1.65; }
+  .hand { font-family:"Caveat",cursive; font-size:24px; font-weight:700; color:var(--orange); transform:rotate(-3deg); display:inline-block; margin-top:14px; }
+  .doodle { position:absolute; border:2.5px solid var(--ink); padding:9px 15px; font-weight:700; font-size:12px;
+    text-transform:uppercase; box-shadow:4px 4px 0 var(--ink); background:var(--yellow); transform:rotate(5deg); top:70px; right:0; }
+
+  .board { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:26px; padding:44px 0 60px; }
+  .card { background:#fff; border:2.5px solid var(--ink); box-shadow:6px 6px 0 var(--ink); position:relative; }
+  .card:nth-child(3n+1){transform:rotate(-1deg);} .card:nth-child(3n+2){transform:rotate(.8deg);} .card:nth-child(3n){transform:rotate(-.5deg);}
+  .card:hover { transform:rotate(0) translateY(-3px); transition:all .12s; }
+  .card .strip { background:var(--ink); color:var(--paper); font-family:"IBM Plex Mono",monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:.14em; padding:8px 16px; display:flex; justify-content:space-between; }
+  .card .strip .lote { color:var(--yellow); font-weight:700; }
+  .card .body { padding:18px 20px 20px; }
+  .card h3 { font-family:"Anton",sans-serif; font-size:20px; text-transform:uppercase; line-height:1.06; }
+  .card .farm { font-size:11.5px; font-weight:700; text-transform:uppercase; color:#8a8272; margin-top:5px; letter-spacing:.03em; }
+  .card .desc { font-size:13px; line-height:1.6; margin-top:12px; color:#4a443a; }
+  .card table { width:100%; margin-top:14px; border-collapse:collapse; font-family:"IBM Plex Mono",monospace; font-size:11px; }
+  .card td { padding:6px 0; border-bottom:1px dashed rgba(29,26,20,.3); }
+  .card td:first-child { color:#8a8272; text-transform:uppercase; font-size:9.5px; letter-spacing:.1em; }
+  .card td:last-child { text-align:right; font-weight:700; }
+  .card .notes { margin-top:12px; font-style:italic; font-size:13.5px; border-top:2px dashed var(--ink); padding-top:10px; }
+  .card .foot { margin-top:14px; display:flex; justify-content:space-between; align-items:center; }
+  .card .p { font-family:"Anton",sans-serif; font-size:24px; }
+  .card button { font-family:"Karla",sans-serif; font-weight:700; font-size:12px; text-transform:uppercase; cursor:pointer;
+    background:var(--green); color:#fff; border:2.5px solid var(--ink); padding:8px 14px; box-shadow:3px 3px 0 var(--ink); }
+  .card button:hover { background:var(--orange); }
+  .card.out { opacity:.6; } .card.out button { background:#999; }
+  .card .sticker { position:absolute; top:-15px; right:-12px; width:56px; height:56px; border-radius:50%;
+    background:var(--red); color:#fff; border:2.5px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    font-family:"Anton",sans-serif; font-size:11px; text-transform:uppercase; transform:rotate(10deg); text-align:center; line-height:1.05; }
+
+  footer { border-top:3px solid var(--ink); padding:22px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:12px; text-transform:uppercase; position:relative; z-index:2; }
+  @media (max-width:700px){ .card{transform:none !important;} .doodle{display:none;} }
+</style>
+</head>
+<body>
+<canvas id="beans"></canvas>
+<div class="wrap">
+  <section class="head">
+    <span class="doodle">granos de fondo ↓</span>
+    <h1>EL MURAL<br><span class="l2">DE LA TOSTADURÍA</span></h1>
+    <p>Cinco fichas pegadas a la pared: las del catálogo real — finca, productor, proceso, tueste y stock. El fondo son granos que huyen de tu cursor.</p>
+    <span class="hand">← pegalas con cinta, como en la finca</span>
+  </section>
+
+  <section class="board" id="board"></section>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%">
+    <span>© 2026 CoffeeProyect</span>
+    <span>demo 43 · mural zine-lab</span>
+    <span>Hecho a mano en Bogotá</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const field = makeBeanField(document.getElementById("beans"), 260);
+field.setRoast(1.0); // granos tostados oscuros al máximo
+
+const stickers = { 1:"¡wush wush!", 3:"gesha 88+", 4:"agotado" };
+const board = document.getElementById("board");
+CATALOG.forEach((c, i) => {
+  const avail = inStock(c);
+  const el = document.createElement("article");
+  el.className = "card" + (avail ? "" : " out");
+  el.innerHTML = `
+    <div class="strip"><span class="lote">LOTE L-${String(i+1).padStart(2,"0")}</span><span>${c.region.toUpperCase()}</span></div>
+    ${stickers[i] && !avail ? `<span class="sticker">${stickers[i]}</span>` : ""}
+    ${stickers[i] && avail ? `<span class="sticker" style="background:var(--pink)">${stickers[i]}</span>` : ""}
+    <div class="body">
+      <h3>${c.name}</h3>
+      <p class="farm">${c.farm} · ${c.producer}</p>
+      <p class="desc">${c.description}</p>
+      <table>
+        <tr><td>Proceso</td><td>${processEs(c.process)}</td></tr>
+        <tr><td>Tueste</td><td>${roastEs(c.roast)}</td></tr>
+        <tr><td>Formato</td><td>${c.grams} g</td></tr>
+        <tr><td>Stock</td><td>${avail ? c.stock + " bolsas" : "0 — waitlist"}</td></tr>
+      </table>
+      <p class="notes">« ${c.notes.join(" · ")} »</p>
+      <div class="foot"><span class="p">${fmtCOP(c.price_cents)}</span><button>${avail ? "+ pedido" : "avísame"}</button></div>
+    </div>`;
+  board.appendChild(el);
+});
+</script>
+</body>
+</html>

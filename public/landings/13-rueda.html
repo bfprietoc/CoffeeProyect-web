@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 — Rueda de sabores interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f3ea; --ink:#201b13; --muted:#877d69; --line:#201b13; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Archivo",sans-serif; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 32px; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1.5px solid var(--line); }
+  .brand { font-weight:900; font-size:16px; text-transform:uppercase; letter-spacing:.02em; }
+  nav span.hint { font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+
+  .head { padding:56px 0 20px; }
+  .head h1 { font-weight:900; font-size:clamp(34px,5.5vw,64px); letter-spacing:-.03em; line-height:1; max-width:18ch; }
+  .head p { margin-top:16px; color:var(--muted); max-width:52ch; line-height:1.7; font-size:15.5px; }
+
+  .stage { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding:30px 0 70px; }
+  .wheel-box { position:relative; }
+  svg.wheel { width:100%; height:auto; display:block; }
+  .wheel .seg { cursor:pointer; transition:opacity .2s; }
+  .wheel .seg:hover, .wheel .seg.on { opacity:1 !important; }
+  .wheel .seg { opacity:.82; }
+  .wheel text { font-family:"Space Mono",monospace; font-size:10px; fill:var(--ink); pointer-events:none; }
+  .wheel .center-lbl { font-family:"Archivo",sans-serif; font-weight:900; }
+
+  .info h2 { font-weight:900; font-size:clamp(28px,3.6vw,42px); letter-spacing:-.02em; line-height:1.05; }
+  .info .family { font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#b0652a; margin:12px 0 18px; }
+  .info p.desc { font-size:15.5px; line-height:1.75; color:#57503f; }
+  .info .matches { margin-top:26px; border-top:1.5px solid var(--line); }
+  .info .m { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(32,27,19,.18); cursor:pointer; transition:padding-left .15s; }
+  .info .m:hover { padding-left:8px; }
+  .info .m.on { background:rgba(176,101,42,.08); }
+  .info .m b { font-size:15px; font-weight:700; }
+  .info .m span { font-family:"Space Mono",monospace; font-size:11.5px; color:var(--muted); }
+  .info .default { color:var(--muted); font-size:14px; margin-top:20px; font-style:italic; }
+
+  footer { border-top:1.5px solid var(--line); padding:26px 0 44px; display:flex; justify-content:space-between;
+    font-family:"Space Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); flex-wrap:wrap; gap:8px; }
+  @media (max-width:900px){ .stage{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect · Carta de sabores</span>
+    <span class="hint">hover / click en la rueda ↓</span>
+  </nav>
+
+  <section class="head">
+    <h1>Elige por sabor, no por nombre.</h1>
+    <p>La rueda agrupa los sabores de nuestros lotes como en la catación SCA. Pasa el cursor por una familia y te decimos qué bolsa tiene ese perfil — y al revés.</p>
+  </section>
+
+  <section class="stage">
+    <div class="wheel-box">
+      <svg class="wheel" viewBox="0 0 500 500" id="wheelSvg"></svg>
+    </div>
+    <div class="info" id="info">
+      <h2>Ocho familias, tres lotes.</h2>
+      <p class="family">Carta de sabores — ed. 14</p>
+      <p class="desc">Cada café se cata con el protocolo SCA y se asigna a una o más familias. La rueda es un mapa: las líneas gruesas son las familias más presentes en la edición actual.</p>
+      <p class="default">Selecciona una familia para ver su lote…</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>Catación SCA · protocolo 2026</span>
+    <span>Bogotá, Colombia</span>
+  </footer>
+</div>
+
+<script>
+const coffees = [
+  { name:"Huila Natural Caturra", price:"$30.000", fams:["frutal","dulce"] },
+  { name:"Nariño Geisha Lavado",  price:"$32.000", fams:["floral","frutal"] },
+  { name:"Tolima Caturra Carbonic", price:"$24.000", fams:["frutal","especiado"] },
+];
+
+const families = [
+  { id:"frutal",    label:"Frutal",    color:"#d84b1e", notes:"mandarina · fresa · bergamota", desc:"Acidez viva y jugosa. El Huila y el Tolima lucen aquí; el Geisha aporta la bergamota cítrica.", weight:3 },
+  { id:"floral",    label:"Floral",    color:"#c76d8f", notes:"jazmín · azahar", desc:"Delicateza de tueste claro. Es la firma del Geisha de Nariño: jazmín en flor y té negro.", weight:1 },
+  { id:"dulce",     label:"Dulce",     color:"#d9a13d", notes:"panela · miel de caña", desc:"Dulzores de azúcar de caña y miel. Columna vertebral del Huila Natural.", weight:2 },
+  { id:"frutos-secos", label:"Frutos secos", color:"#8a6a3d", notes:"almendra · nuez", desc:"Perfil tranquilo y familiar. Ningún lote de esta edición es protagonista, pero todos lo acompañan.", weight:0 },
+  { id:"cacao",     label:"Cacao",     color:"#5c3a24", notes:"cacao amargo · chocolate", desc:"Fondo terroso que da estructura. El Tolima Carbonic lo hace evidente en el final.", weight:1 },
+  { id:"especiado", label:"Especiado", color:"#7a4a8f", notes:"canela · clavo · balsámico", desc:"El lado salvaje de la fermentación carbonica: balsámico inesperado, especias cálidas.", weight:1 },
+  { id:"citrico",   label:"Cítrico",   color:"#b8b23a", notes:"lima · toronja", desc:"Chispa de acidez cítrica. Presente en las dos puntas de la rueda: Geisha y Carbonic.", weight:1 },
+  { id:"floral-te", label:"Té negro",  color:"#3f7a5f", notes:"té · malta", desc:"Cuerpo elegante tipo infusión. El final limpio del Geisha lavado.", weight:0 },
+];
+
+const svg = document.getElementById("wheelSvg");
+const NS = "http://www.w3.org/2000/svg";
+const cx=250, cy=250, R=210, r0=95;
+const n = families.length;
+
+function arcPath(a0, a1){
+  const p = (r,a)=>[cx + r*Math.cos(a), cy + r*Math.sin(a)];
+  const [x0,y0]=p(R,a0), [x1,y1]=p(R,a1), [x2,y2]=p(r0,a1), [x3,y3]=p(r0,a0);
+  const lg = (a1-a0) > Math.PI ? 1 : 0;
+  return `M${x0} ${y0} A${R} ${R} 0 ${lg} 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 ${lg} 0 ${x3} ${y3} Z`;
+}
+
+const segEls = [];
+families.forEach((f, i) => {
+  const a0 = (i/n)*Math.PI*2 - Math.PI/2 + .012;
+  const a1 = ((i+1)/n)*Math.PI*2 - Math.PI/2 - .012;
+  const path = document.createElementNS(NS, "path");
+  path.setAttribute("d", arcPath(a0, a1));
+  path.setAttribute("fill", f.color);
+  path.setAttribute("class", "seg");
+  // grosor de anillo según presencia
+  path.style.opacity = f.weight === 0 ? .3 : .82;
+  if (f.weight >= 2) path.setAttribute("stroke", "#201b13"), path.setAttribute("stroke-width", "2.5");
+  svg.appendChild(path);
+  segEls.push(path);
+
+  // label radial
+  const am = (a0+a1)/2;
+  const t = document.createElementNS(NS, "text");
+  const lr = (R + r0)/2;
+  t.setAttribute("x", cx + lr*Math.cos(am));
+  t.setAttribute("y", cy + lr*Math.sin(am));
+  t.setAttribute("text-anchor", "middle");
+  t.setAttribute("dominant-baseline", "middle");
+  t.setAttribute("transform", `rotate(${am*180/Math.PI + 90} ${cx + lr*Math.cos(am)} ${cy + lr*Math.sin(am)})`);
+  t.textContent = f.label;
+  svg.appendChild(t);
+});
+const c1 = document.createElementNS(NS, "text");
+c1.setAttribute("x", cx); c1.setAttribute("y", cy - 6); c1.setAttribute("text-anchor","middle");
+c1.setAttribute("class","center-lbl"); c1.setAttribute("font-size","17");
+c1.textContent = "SABOR";
+svg.appendChild(c1);
+const c2 = document.createElementNS(NS, "text");
+c2.setAttribute("x", cx); c2.setAttribute("y", cy + 14); c2.setAttribute("text-anchor","middle");
+c2.setAttribute("class","center-lbl"); c2.setAttribute("font-size","17");
+c2.textContent = "CP·14";
+svg.appendChild(c2);
+
+const info = document.getElementById("info");
+function select(i){
+  const f = families[i];
+  segEls.forEach((s,j)=> s.classList.toggle("on", j===i));
+  const matches = coffees.filter(c => c.fams.includes(f.id));
+  info.innerHTML = `
+    <h2>${f.label}</h2>
+    <p class="family" style="color:${f.color}">${f.notes}</p>
+    <p class="desc">${f.desc}</p>
+    <div class="matches">
+      ${matches.length ? matches.map(c => `
+        <div class="m"><b>${c.name}</b><span>${c.price} · 250 g</span></div>`).join("")
+      : `<p class="default">Sin lotes protagonista en esta edición — aparece como acompañante.</p>`}
+    </div>`;
+  info.querySelectorAll(".m").forEach(el => el.addEventListener("click", () => {}));
+}
+function reset(){
+  segEls.forEach(s => s.classList.remove("on"));
+}
+segEls.forEach((s, i) => {
+  s.addEventListener("mouseenter", () => select(i));
+  s.addEventListener("click", () => select(i));
+});
+svg.addEventListener("mouseleave", reset);
+</script>
+</body>
+</html>

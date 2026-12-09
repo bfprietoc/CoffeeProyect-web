@@ -11,8 +11,8 @@ import type { ValidationResult } from "@/lib/types";
  */
 export function ValidationSummary({ result }: { result: ValidationResult }) {
   return (
-    <section className="rounded-xl border p-4">
-      <h2 className="text-lg font-semibold">Disponibilidad y total</h2>
+    <section className="border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+      <h2 className="font-display text-2xl uppercase">Disponibilidad y total</h2>
 
       <ul className="mt-3 divide-y">
         {result.items.map((item) => (
@@ -24,19 +24,19 @@ export function ValidationSummary({ result }: { result: ValidationResult }) {
               </p>
             </div>
             {item.available ? (
-              <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="text-sm font-bold text-zine-green">
                 Disponible ✓
               </span>
             ) : (
-              <span className="text-sm font-medium text-destructive">Sin stock suficiente</span>
+              <span className="text-sm font-bold text-destructive">Sin stock suficiente</span>
             )}
           </li>
         ))}
       </ul>
 
       {!result.can_checkout && (
-        <div className="mt-3 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm">
-          <p className="font-medium text-destructive">
+        <div className="mt-3 border-[2.5px] border-destructive bg-destructive/5 p-3 text-sm">
+          <p className="font-bold text-destructive">
             No puedes completar la compra ahora mismo.
           </p>
           <p className="mt-1 text-muted-foreground">
@@ -45,11 +45,11 @@ export function ValidationSummary({ result }: { result: ValidationResult }) {
         </div>
       )}
 
-      <div className="mt-4 flex items-center justify-between border-t pt-3">
+      <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-foreground/30 pt-3">
         <p className="text-sm text-muted-foreground">
           {result.can_checkout ? "Total" : "Total de ítems disponibles"}
         </p>
-        <p className="text-xl font-bold tabular-nums">
+        <p className="font-display text-2xl tabular-nums">
           {formatPrice(result.total_cents, result.currency)}
         </p>
       </div>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 — Líquido WebGL (crea viva)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0d0906; color:#f2e9da; font-family:"Space Grotesk",sans-serif; }
+  .hero { position:relative; height:100vh; overflow:hidden; }
+  #gl { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hero .copy { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:0 6vw; pointer-events:none; }
+  .hero .kicker { font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:#e8a33d; margin-bottom:24px; }
+  .hero h1 { font-family:"Fraunces",serif; font-weight:300; font-size:clamp(46px,8vw,110px); line-height:1; text-shadow:0 2px 40px rgba(0,0,0,.5); }
+  .hero h1 em { font-style:italic; font-weight:600; color:#f0c070; }
+  .hero p { margin-top:26px; max-width:44ch; font-size:16px; line-height:1.8; color:rgba(242,233,218,.75); }
+  .hero .hint { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:rgba(242,233,218,.5); }
+  section.lots { max-width:1100px; margin:0 auto; padding:80px 32px; }
+  section.lots h2 { font-family:"Fraunces",serif; font-weight:300; font-size:34px; margin-bottom:36px; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:26px 0; border-bottom:1px solid rgba(242,233,218,.15); flex-wrap:wrap; }
+  .row h3 { font-family:"Fraunces",serif; font-weight:600; font-size:24px; }
+  .row .notes { color:rgba(242,233,218,.6); font-size:14px; }
+  .row .price { font-size:20px; font-weight:500; color:#f0c070; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <canvas id="gl"></canvas>
+  <div class="copy">
+    <p class="kicker">CoffeeProyect — experimento WebGL</p>
+    <h1>El café se mueve.<br><em>Tú lo mueves.</em></h1>
+    <p>Un shader de ruido fractal simula la crema de un espresso en vivo. Mueve el cursor: el líquido fluye hacia ti.</p>
+    <p class="hint" style="position:static; transform:none; margin-top:40px;">↯ mueve el cursor sobre el fondo</p>
+  </div>
+</div>
+
+<section class="lots">
+  <h2>Lotes de la edición 14</h2>
+  <div class="row"><h3>Huila Natural Caturra</h3><span class="notes">Panela · mandarina · cuerpo sedoso</span><span class="price">$30.000</span></div>
+  <div class="row"><h3>Nariño Geisha Lavado</h3><span class="notes">Jazmín · bergamota · miel de caña</span><span class="price">$32.000</span></div>
+  <div class="row"><h3>Tolima Caturra Carbonic</h3><span class="notes">Fresa · cacao · balsámico</span><span class="price">$24.000</span></div>
+</section>
+
+<script>
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl");
+if (!gl) { document.body.innerHTML = "<p style='padding:40px'>WebGL no disponible</p>"; throw new Error("no webgl"); }
+
+const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+const fs = `
+precision highp float;
+uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453123); }
+float noise(vec2 p){
+  vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x), f.y);
+}
+float fbm(vec2 p){ float v=0.; float a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=.5; } return v; }
+void main(){
+  vec2 uv = gl_FragCoord.xy / u_res.xy;
+  vec2 p = uv; p.x *= u_res.x/u_res.y;
+  vec2 m = u_mouse; m.x *= u_res.x/u_res.y;
+  float d = distance(p, m);
+  vec2 q = vec2(fbm(p*2.2 + u_time*.09), fbm(p*2.2 + 4.3 - u_time*.06));
+  float warp = smoothstep(1.1, 0.0, d);
+  vec2 r = p + q*.95 + warp*vec2(.4,-.3)*sin(u_time*.5 + d*3.);
+  float f = fbm(r*1.7 + u_time*.05);
+  vec3 dark  = vec3(.075,.045,.028);
+  vec3 mid   = vec3(.34,.18,.085);
+  vec3 crema = vec3(.85,.56,.25);
+  vec3 col = mix(dark, mid, smoothstep(.2,.62,f));
+  col = mix(col, crema, smoothstep(.58,.95,f)*.9);
+  col += crema * warp * .28;
+  col *= 1. - .35*length(uv-.5); // viñeta
+  gl_FragColor = vec4(col,1.);
+}`;
+
+function sh(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog); gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, "p");
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+const uRes = gl.getUniformLocation(prog, "u_res");
+const uTime = gl.getUniformLocation(prog, "u_time");
+const uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+let mouse = [0.5, 0.5], target = [0.5, 0.5];
+addEventListener("pointermove", e => { target = [e.clientX/innerWidth, 1 - e.clientY/innerHeight]; });
+
+function resize(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+addEventListener("resize", resize); resize();
+
+const t0 = performance.now();
+(function frame(now){
+  mouse[0] += (target[0]-mouse[0])*.06;
+  mouse[1] += (target[1]-mouse[1])*.06;
+  gl.uniform2f(uRes, canvas.width, canvas.height);
+  gl.uniform1f(uTime, (now - t0)/1000);
+  gl.uniform2f(uMouse, mouse[0], mouse[1]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  requestAnimationFrame(frame);
+})(t0);
+</script>
+</body>
+</html>

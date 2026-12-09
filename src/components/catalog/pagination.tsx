@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 interface PaginationProps {
   page: number;
@@ -9,8 +10,15 @@ interface PaginationProps {
   filters: Record<string, string>;
 }
 
+const linkClasses =
+  "border-2 border-foreground font-bold uppercase shadow-hard-sm transition-all hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]";
+
 /** Paginación del catálogo: el backend no devuelve total, así que `hasNext`
- * se infiere en la página (length === limit). */
+ * se infiere en la página (length === limit).
+ *
+ * Navegación con <Link> real + buttonVariants (no `Button render={<Link/>}`):
+ * así el elemento conserva la semántica de link (role=link, navegación con
+ * teclado) sin el warning de Base UI sobre `nativeButton`. */
 export function Pagination({ page, hasPrev, hasNext, filters }: PaginationProps) {
   function hrefFor(target: number): string {
     const search = new URLSearchParams(filters);
@@ -20,23 +28,31 @@ export function Pagination({ page, hasPrev, hasNext, filters }: PaginationProps)
 
   return (
     <nav aria-label="Paginación" className="flex items-center justify-between gap-4">
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={!hasPrev}
-        render={hasPrev ? <Link href={hrefFor(page - 1)} /> : undefined}
-      >
-        ← Anterior
-      </Button>
-      <span className="text-sm text-muted-foreground">Página {page}</span>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={!hasNext}
-        render={hasNext ? <Link href={hrefFor(page + 1)} /> : undefined}
-      >
-        Siguiente →
-      </Button>
+      {hasPrev ? (
+        <Link
+          href={hrefFor(page - 1)}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), linkClasses)}
+        >
+          ← Anterior
+        </Link>
+      ) : (
+        <Button variant="outline" size="sm" className={linkClasses} disabled>
+          ← Anterior
+        </Button>
+      )}
+      <span className="font-mono text-xs tracking-wider uppercase">Página {page}</span>
+      {hasNext ? (
+        <Link
+          href={hrefFor(page + 1)}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), linkClasses)}
+        >
+          Siguiente →
+        </Link>
+      ) : (
+        <Button variant="outline" size="sm" className={linkClasses} disabled>
+          Siguiente →
+        </Button>
+      )}
     </nav>
   );
 }

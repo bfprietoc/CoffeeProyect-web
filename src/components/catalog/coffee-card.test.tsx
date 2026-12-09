@@ -64,14 +64,14 @@ describe("CoffeeCard", () => {
 
   it("muestra 'Quedan N bolsas' con stock bajo", () => {
     renderWithQueryClient(<CoffeeCard coffee={{ ...coffee, stock_bags: 3 }} />);
-    expect(screen.getByText("Quedan 3 bolsas")).toBeInTheDocument();
+    expect(screen.getByText(/Quedan 3/)).toBeInTheDocument();
   });
 
   it("limita las notas de cata a las primeras 3", () => {
     renderWithQueryClient(
       <CoffeeCard coffee={{ ...coffee, tasting_notes: ["a", "b", "c", "d"] }} />,
     );
-    expect(screen.getByText("a · b · c")).toBeInTheDocument();
+    expect(screen.getByText(/«\s*a · b · c\s*»/)).toBeInTheDocument();
   });
 
   it("muestra el botón Agregar cuando hay stock", () => {

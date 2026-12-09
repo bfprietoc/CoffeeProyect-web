@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Showroom — lote 2/3: batch-2 (16-30 · conversión)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #16130f;
+    --surface: #201b15;
+    --line: #3a3128;
+    --ink: #f0e9dd;
+    --muted: #a99c88;
+    --accent: #d98e32;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Space Grotesk", sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    padding: 32px 40px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px;
+  }
+  header h1 { font-family: "Fraunces", serif; font-weight: 300; font-size: 28px; }
+  header p { color: var(--muted); font-size: 14px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px; padding: 32px 40px 60px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .thumb { position: relative; height: 180px; overflow: hidden; background: #fff; cursor: pointer; }
+  .thumb iframe {
+    width: 1440px; height: 900px; border: 0;
+    transform: scale(.25); transform-origin: 0 0; pointer-events: none;
+  }
+  .thumb .num {
+    position: absolute; top: 8px; left: 8px; z-index: 2;
+    background: var(--bg); color: var(--accent);
+    font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .meta { padding: 14px 16px 16px; }
+  .meta h3 { font-size: 16px; font-weight: 500; }
+  .meta p { font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-family: "IBM Plex Mono", monospace; font-size: 10.5px;
+    border: 1px solid var(--line); border-radius: 99px;
+    padding: 2px 9px; color: var(--muted);
+  }
+  .open {
+    display: inline-block; margin-top: 12px;
+    color: var(--accent); font-size: 13px; text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .open:hover { border-bottom-color: var(--accent); }
+
+  
+  .pager { display:flex; align-items:center; justify-content:center; gap:10px; padding:6px 0 30px; }
+  .pager button { background:var(--surface); border:1px solid var(--line); color:var(--muted);
+    font-family:"IBM Plex Mono",monospace; font-size:12px; padding:7px 16px; border-radius:6px; cursor:pointer; }
+  .pager button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+  .pager button:disabled { opacity:.35; cursor:default; }
+  .pager .info { font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); }
+  .card.hidden { display:none; }
+
+  /* Vista detallada */
+  #viewer { position: fixed; inset: 0; background: #0d0b08; z-index: 50; display: none; flex-direction: column; }
+  #viewer.on { display: flex; }
+  .vbar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--bg);
+  }
+  .vbar h2 { font-size: 15px; font-weight: 500; margin-right: auto; }
+  .vbar button {
+    background: transparent; border: 1px solid var(--line); color: var(--muted);
+    font-family: "IBM Plex Mono", monospace; font-size: 12px;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  }
+  .vbar button.active { border-color: var(--accent); color: var(--accent); }
+  .vframe { flex: 1; display: flex; justify-content: center; overflow: auto; padding: 0; background: #0d0b08; }
+  .vframe iframe { border: 0; background: #fff; transition: width .2s; }
+  .w-desktop iframe { width: 1440px; height: 100%; }
+  .w-tablet  iframe { width: 820px;  height: 100%; }
+  .w-mobile  iframe { width: 390px;  height: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CoffeeProyect · Showroom de estilos</h1>
+  <p><b>Lote 2 de 3</b> — batch-2 (16-30 · conversión) · clic para inspeccionar · otros lotes: <a style="color:#d98e32" href="http://localhost:4173/">01-15</a> · <a style="color:#d98e32" href="http://localhost:4174/">16-30</a> · <a style="color:#d98e32" href="http://localhost:4175/">31-45</a></p>
+</header>
+
+<div class="pager" id="pager"></div>
+<div class="grid" id="grid"></div>
+<div class="pager" id="pager2"></div>
+
+<div id="viewer">
+  <div class="vbar">
+    <h2 id="vtitle"></h2>
+    <button data-w="desktop" class="active">Desktop 1440</button>
+    <button data-w="tablet">Tablet 820</button>
+    <button data-w="mobile">Mobile 390</button>
+    <button id="vnew">↗ Abrir pestaña</button>
+    <button id="vclose">✕ Cerrar</button>
+  </div>
+  <div class="vframe w-desktop" id="vframe"><iframe id="vifr"></iframe></div>
+</div>
+
+<script>
+const demos = [
+{ file: "16-social.html",      name: "16 · Prueba social en vivo ✦", desc: "Feed de compras en tiempo real, avatares, conteos de reseñas y línea de confianza — el stack DTC que más convierte.", tags: ["conversión", "social proof", "live"], theme: "#faf8f3" },
+{ file: "17-funnel.html",      name: "17 · Funnel DTC completo ✦", desc: "La landing de venta clásica 2026: announce bar, benefits strip, testimonios, garantía, FAQ y sticky CTA al scrollear.", tags: ["conversión", "funnel", "sticky CTA"], theme: "#fdfbf6" },
+{ file: "18-countdown.html",   name: "18 · Countdown de drop ✦", desc: "Drop model: countdown real hasta el cierre, barra de stock viva, lotes agotándose — escasez honesta.", tags: ["escasez", "countdown", "drops"], theme: "#0f1210" },
+{ file: "19-suscripcion.html", name: "19 · Suscripción ✦", desc: "Calculadora interactiva de ahorro por frecuencia + 3 planes con precios dinámicos. Modelo recurring revenue.", tags: ["suscripción", "pricing", "interactivo"], theme: "#f7f4ec" },
+{ file: "20-mapa.html",        name: "20 · Mapa de origen ✦", desc: "Mapa SVG de Colombia con pines animados por finca: clic y aparece la ficha completa con coordenadas reales.", tags: ["mapa", "svg", "trazabilidad"], theme: "#eef1ea" },
+{ file: "21-comparador.html",  name: "21 · Comparador a ciegas ✦", desc: "Slider arrastrable estilo antes/después: café de estante vs café de finca, punto por punto.", tags: ["comparación", "drag", "honesto"], theme: "#f5f2ea" },
+{ file: "22-quiz.html",        name: "22 · Quiz match ✦", desc: "3 preguntas de paladar → recomendación de lote con lógica de scoring real. Barra de progreso animada.", tags: ["quiz", "personalización", "gamificación"], theme: "#1a1611" },
+{ file: "23-terminal.html",    name: "23 · Terminal ✦", desc: "La tienda como shell: comandos reales (cat menu.txt, order huila 2, brew v60, cart) con carrito funcional.", tags: ["CLI", "juguetón", "comandos"], theme: "#0c0f0a" },
+{ file: "24-storyline.html",   name: "24 · Storyline ✦", desc: "Timeline vertical con sellos: día 0 en la parcela → secado → tueste → tu mesa. La bolsa como biografía.", tags: ["storytelling", "timeline", "proceso"], theme: "#fbf9f4" },
+{ file: "25-precios.html",     name: "25 · Precio transparente ✦", desc: "Desglose animado del precio: cuánto va al productor, al tueste, al envío. Tabla comparativa con la cadena tradicional.", tags: ["transparencia", "barras", "pricing"], theme: "#f4f3ef" },
+{ file: "26-unboxing.html",    name: "26 · Unboxing scroll ✦", desc: "La caja 3D se abre con el scroll (rotateX), la bolsa sube y revelan qué hay adentro. Scroll-driven real.", tags: ["scroll", "3D", "experiencia"], theme: "#0f0e0c" },
+{ file: "27-regalo.html",      name: "27 · Gift finder ✦", desc: "Elige para quién es el regalo (mamá, el exigente, el jefe, tú) y arma el combo con total y empaque incluido.", tags: ["regalos", "wizard", "combos"], theme: "#f8f3ea" },
+{ file: "28-menu.html",        name: "28 · Menú de restaurante ✦", desc: "El café como carta de fine dining: puntos de relleno, serif elegante, dourures. El lote como plato de temporada.", tags: ["menú", "fine dining", "serif"], theme: "#141210" },
+{ file: "29-dual.html",        name: "29 · Dual morning/night ✦", desc: "Dos paneles de marca opuestos: la versión 7am y la 11pm del mismo grano. Identidad segmentada por momento.", tags: ["dual", "segmentación", "branding"], theme: "#0d0f12" },
+{ file: "30-anti.html",        name: "30 · Anti-landing ✦", desc: "La página honesta: copy largo, cero decoración, datos duros y un CTA. Lo anti-slop llevado al extremo editorial.", tags: ["anti-slop", "copy", "minimal"], theme: "#fdfdfa" },,
+];
+
+const grid = document.getElementById("grid");
+const PER_PAGE = 5;
+let page = 0;
+const cards = [];
+demos.forEach((d, i) => {
+  const card = document.createElement("div");
+  card.className = "card hidden";
+  card.innerHTML = `
+    <div class="thumb" style="background:${d.theme}" data-i="${i}">
+      <span class="num">${String(i + 1).padStart(2, "0")}</span>
+      <iframe data-src="${d.file}" loading="lazy" tabindex="-1"></iframe>
+    </div>
+    <div class="meta">
+      <h3>${d.name}</h3>
+      <p>${d.desc}</p>
+      <div class="tags">${d.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      <a class="open" href="${d.file}" target="_blank">Abrir a pantalla completa ↗</a>
+    </div>`;
+  card.querySelector(".thumb").addEventListener("click", () => openViewer(i));
+  grid.appendChild(card);
+  cards.push(card);
+});
+const pages = Math.ceil(demos.length / PER_PAGE);
+function renderPager() {
+  const html = `
+    <button id="prev" ${page === 0 ? "disabled" : ""}>&#8592; anterior</button>
+    <span class="info">pagina ${page + 1} / ${pages}</span>
+    <button id="next" ${page === pages - 1 ? "disabled" : ""}>siguiente &#8594;</button>`;
+  document.getElementById("pager").innerHTML = html;
+  document.getElementById("pager2").innerHTML = html;
+  document.getElementById("prev").onclick = () => go(page - 1);
+  document.getElementById("next").onclick = () => go(page + 1);
+}
+function go(p) {
+  page = Math.max(0, Math.min(pages - 1, p));
+  cards.forEach((c, i) => {
+    const show = i >= page * PER_PAGE && i < (page + 1) * PER_PAGE;
+    c.classList.toggle("hidden", !show);
+    const ifr = c.querySelector("iframe");
+    if (!show) { if (ifr.getAttribute("src")) ifr.removeAttribute("src"); }
+    else if (!ifr.getAttribute("src")) ifr.src = ifr.dataset.src;
+  });
+  renderPager();
+  window.scrollTo({ top: 0 });
+}
+go(0);
+
+const viewer = document.getElementById("viewer");
+const vifr = document.getElementById("vifr");
+const vframe = document.getElementById("vframe");
+let current = 0;
+
+function openViewer(i) {
+  current = i;
+  document.getElementById("vtitle").textContent = demos[i].name + " — " + demos[i].desc;
+  vifr.src = demos[i].file;
+  viewer.classList.add("on");
+}
+document.getElementById("vclose").onclick = () => { viewer.classList.remove("on"); vifr.src = "about:blank"; };
+document.getElementById("vnew").onclick = () => window.open(demos[current].file, "_blank");
+document.querySelectorAll(".vbar button[data-w]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".vbar button[data-w]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    vframe.className = "vframe w-" + b.dataset.w;
+  };
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("vclose").click(); });
+</script>
+</body>
+</html>

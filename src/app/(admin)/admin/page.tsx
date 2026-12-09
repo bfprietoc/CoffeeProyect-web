@@ -17,8 +17,8 @@ const TABS: { id: Tab; label: string }[] = [
 function AdminSkeleton() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10" aria-busy>
-      <div className="h-9 w-40 animate-pulse rounded-lg bg-muted" />
-      <div className="mt-6 h-48 animate-pulse rounded-xl bg-muted" />
+      <div className="h-9 w-40 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
+      <div className="mt-6 h-48 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
     </div>
   );
 }
@@ -41,7 +41,7 @@ export default function AdminPage() {
   if (!isAdmin) {
     return (
       <div className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="w-full max-w-sm rounded-xl border bg-card p-6">
+        <div className="w-full max-w-sm border-[2.5px] border-foreground bg-card p-6 shadow-hard">
           <AdminLoginForm />
         </div>
       </div>
@@ -50,17 +50,17 @@ export default function AdminPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10">
-      <div className="flex items-center gap-1 border-b" role="tablist" aria-label="Secciones del panel">
+      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Secciones del panel">
         {TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+            className={`border-2 border-foreground px-4 py-2 font-mono text-xs font-bold uppercase transition-all ${
               tab === t.id
-                ? "border-foreground text-foreground"
-                : "border-transparent text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-hard-sm"
+                : "bg-background text-muted-foreground shadow-hard-sm hover:bg-accent hover:text-foreground motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px] motion-safe:hover:shadow-none"
             }`}
           >
             {t.label}

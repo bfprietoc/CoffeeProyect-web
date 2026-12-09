@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 — Mapa de origen interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#eef1ea; --ink:#1c231c; --muted:#6f7a6c; --line:#cfd6c8; --pin:#c2571f; --sea:#dfe7dd; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Outfit",sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:22px 0; }
+  .brand { font-weight:800; font-size:16px; }
+  nav a { color:var(--muted); text-decoration:none; font-size:13.5px; margin-left:20px; }
+
+  .head { padding:36px 0 10px; }
+  .head h1 { font-weight:800; font-size:clamp(32px,5vw,54px); letter-spacing:-.03em; line-height:1.02; max-width:18ch; }
+  .head p { margin-top:12px; color:var(--muted); max-width:52ch; line-height:1.7; font-size:15px; }
+
+  .stage { display:grid; grid-template-columns:1.15fr .85fr; gap:36px; padding:26px 0 70px; align-items:start; }
+  .map-box { position:relative; }
+  .map-box svg { width:100%; height:auto; display:block; }
+  .map-box .co { fill:#f6f8f2; stroke:var(--ink); stroke-width:2; }
+  .pin { cursor:pointer; }
+  .pin circle.dot { fill:var(--pin); transition:r .15s; }
+  .pin:hover circle.dot, .pin.on circle.dot { r:11; }
+  .pin circle.ring { fill:none; stroke:var(--pin); stroke-width:1.5; opacity:.5; animation:ping 2.2s ease-out infinite; transform-origin:center; }
+  @keyframes ping { 0%{ r:8; opacity:.6; } 100%{ r:26; opacity:0; } }
+  .pin text { font-family:"JetBrains Mono",monospace; font-size:10px; fill:var(--ink); font-weight:700; }
+  .pin .alt { font-weight:400; fill:var(--muted); }
+
+  .panel { background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:28px; position:sticky; top:20px; min-height:340px; }
+  .panel .region { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--pin); }
+  .panel h2 { font-weight:800; font-size:26px; letter-spacing:-.02em; margin:10px 0 4px; }
+  .panel .farm { color:var(--muted); font-size:13.5px; margin-bottom:18px; }
+  .panel .facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .panel .f { background:var(--bg); border-radius:10px; padding:12px 14px; }
+  .panel .f .k { font-size:10px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+  .panel .f .v { font-weight:700; font-size:15px; margin-top:4px; }
+  .panel .notes { margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); font-size:14.5px; line-height:1.7; }
+  .panel .notes b { color:var(--pin); }
+  .panel .buy { margin-top:20px; display:flex; justify-content:space-between; align-items:center; }
+  .panel .buy .p { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:22px; }
+  .panel .buy button { background:var(--ink); color:#fff; border:0; font-family:inherit; font-weight:600; font-size:13px; padding:11px 20px; border-radius:99px; cursor:pointer; }
+  .panel .buy button:hover { background:var(--pin); }
+  .panel .placeholder { color:var(--muted); font-size:14px; line-height:1.7; padding:40px 0; text-align:center; }
+
+  footer { border-top:1px solid var(--line); padding:24px 0 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--muted); }
+  @media (max-width:880px){ .stage{grid-template-columns:1fr;} .panel{position:static;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">CoffeeProyect · Origen</span>
+    <span><a href="#">Catálogo</a><a href="#">Suscripción</a><a href="#">Cuenta</a></span>
+  </nav>
+
+  <section class="head">
+    <h1>Toca una finca. Conoce su café.</h1>
+    <p>Cada punto del mapa es una finca real con la que trabajamos directo. Haz clic y te mostramos la altitude, el proceso y qué sabe esa parcela — antes de que decidas qué bolsa llevar.</p>
+  </section>
+
+  <section class="stage">
+    <div class="map-box">
+      <svg viewBox="0 0 480 560" id="map">
+        <!-- Silueta estilizada de Colombia -->
+        <path class="co" d="M150 40 L210 25 L270 45 L320 30 L360 70 L345 120 L380 160 L370 220 L400 260 L385 320 L340 350 L355 410 L320 460 L330 510 L280 540 L230 520 L190 540 L150 505 L165 450 L120 420 L110 360 L75 330 L95 270 L70 220 L100 180 L85 130 L120 90 Z"/>
+        <!-- Montañas sugeridas -->
+        <path d="M120 300 q15 -18 30 0 M170 330 q15 -18 30 0 M220 300 q15 -18 30 0" stroke="#b9c2b2" stroke-width="2" fill="none"/>
+        <g class="pin" data-id="huila" style="cursor:pointer">
+          <circle class="ring" cx="185" cy="345" r="8"/>
+          <circle class="dot" cx="185" cy="345" r="7"/>
+          <text x="198" y="342">HUILA<tspan class="alt" x="198" dy="13">1.750 msnm</tspan></text>
+        </g>
+        <g class="pin" data-id="narino" style="cursor:pointer">
+          <circle class="ring" cx="120" cy="430" r="8"/>
+          <circle class="dot" cx="120" cy="430" r="7"/>
+          <text x="133" y="427">NARIÑO<tspan class="alt" x="133" dy="13">1.950 msnm</tspan></text>
+        </g>
+        <g class="pin" data-id="tolima" style="cursor:pointer">
+          <circle class="ring" cx="205" cy="395" r="8"/>
+          <circle class="dot" cx="205" cy="395" r="7"/>
+          <text x="218" y="392">TOLIMA<tspan class="alt" x="218" dy="13">1.680 msnm</tspan></text>
+        </g>
+        <g class="pin" data-id="antioquia" style="cursor:pointer">
+          <circle class="ring" cx="150" cy="215" r="8"/>
+          <circle class="dot" cx="150" cy="215" r="7"/>
+          <text x="163" y="212">ANTIOQUIA<tspan class="alt" x="163" dy="13">próxima cosecha</tspan></text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="panel" id="panel">
+      <p class="placeholder">↖ Selecciona una finca del mapa para ver su ficha completa: altitude, proceso, puntuación de cata y notas.</p>
+    </aside>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>compra directa a finca — sin intermediarios</span>
+    <span>Bogotá, Colombia</span>
+  </footer>
+</div>
+
+<script>
+const fincas = {
+  huila: { region:"Huila · sur", farm:"Finca El Mirador, Pitalito", coords:"1°38′N 76°02′O",
+    facts:[["Altitud","1.750 msnm"],["Proceso","Natural"],["Variedad","Caturra"],["Catación","86.5 pts"]],
+    notes:"<b>Panela, mandarina y cuerpo sedoso.</b> El Mirador seca sus naturales en marquesinas a pleno sol durante 18 días: el dulzor de panela viene de ahí.",
+    price:"$30.000" },
+  narino: { region:"Nariño · noroeste", farm:"Finca La Esperanza, Buesaco", coords:"1°04′N 77°10′O",
+    facts:[["Altitud","1.950 msnm"],["Proceso","Lavado"],["Variedad","Geisha"],["Catación","88.0 pts"]],
+    notes:"<b>Jazmín, bergamota y miel de caña.</b> La finca más alta del mapa: el frío de la madrugada define la acidez floral del Geisha.",
+    price:"$32.000" },
+  tolima: { region:"Tolima · centro", farm:"Finca La Esperanza, Planadas", coords:"2°08′N 75°30′O",
+    facts:[["Altitud","1.680 msnm"],["Proceso","Carbonic"],["Variedad","Caturra"],["Catación","85.0 pts"]],
+    notes:"<b>Fresa, cacao y un balsámico que llega sin avisar.</b> Fermentación carbonica de 96 horas en atmósfera controlada de CO₂.",
+    price:"$24.000" },
+  antioquia: { region:"Antioquia · occidente", farm:"Proyecto en curso", coords:"—",
+    facts:[["Altitud","1.600-1.800 m"],["Proceso","Por definir"],["Variedad","Caturra · Castillo"],["Catación","—"]],
+    notes:"<b>Próxima cosecha.</b> Estamos cerrando acuerdo con dos fincas de la región. Déjanos tu correo y te avisamos cuando el lote aterrice.",
+    price:"—" },
+};
+
+const panel = document.getElementById("panel");
+document.querySelectorAll(".pin").forEach(p => {
+  p.addEventListener("click", () => {
+    document.querySelectorAll(".pin").forEach(x => x.classList.remove("on"));
+    p.classList.add("on");
+    const f = fincas[p.dataset.id];
+    panel.innerHTML = `
+      <span class="region">${f.region} · ${f.coords}</span>
+      <h2>${f.farm.split(",")[0]}</h2>
+      <p class="farm">${f.farm}</p>
+      <div class="facts">${f.facts.map(x => `<div class="f"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join("")}</div>
+      <p class="notes">${f.notes}</p>
+      ${f.price !== "—" ? `<div class="buy"><span class="p">${f.price} <small style="font-size:11px;color:var(--muted)">/250 g</small></span><button>Agregar al pedido</button></div>`
+        : `<div class="buy"><span style="font-size:13px;color:var(--muted)">Avisarme cuando llegue</span><button>Avisarme</button></div>`}`;
+  });
+});
+</script>
+</body>
+</html>

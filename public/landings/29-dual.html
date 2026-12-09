@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>29 — Modo oscuro/claro dual (dos marcas, un café)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Inter",sans-serif; background:#0d0f12; color:#e8ecef; }
+
+  .panel { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:70px 6vw; position:relative; }
+  .panel .num { position:absolute; top:32px; right:6vw; font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.2em; opacity:.5; }
+
+  /* Panel oscuro: la marca nocturna */
+  .dark-p { background:radial-gradient(ellipse 80% 60% at 70% 20%, #1a2230, #0d0f12 70%); }
+  .dark-p h1 { font-family:"Syne",sans-serif; font-weight:800; font-size:clamp(44px,8vw,104px); letter-spacing:-.03em; line-height:.98; }
+  .dark-p h1 .thin { font-weight:400; color:#7f8b99; display:block; }
+  .dark-p p { margin-top:24px; max-width:46ch; color:#9aa7b4; line-height:1.8; font-size:15.5px; }
+  .dark-p .lot-row { margin-top:44px; display:flex; gap:16px; flex-wrap:wrap; }
+  .dark-p .chip { border:1px solid #2a3442; border-radius:12px; padding:14px 20px; background:rgba(255,255,255,.02); }
+  .dark-p .chip b { display:block; font-size:14px; } .dark-p .chip span { font-family:"Space Mono",monospace; font-size:10.5px; color:#7f8b99; }
+  .dark-p .cta { display:inline-block; margin-top:36px; background:#e8ecef; color:#0d0f12; font-weight:600; font-size:14px;
+    padding:15px 32px; border-radius:10px; text-decoration:none; width:max-content; }
+  .dark-p .cta:hover { background:#fff; }
+
+  /* Panel claro: la marca diurna */
+  .light-p { background:radial-gradient(ellipse 80% 60% at 30% 80%, #fdf8ee, #f3ede0 70%); color:#241f16; }
+  .light-p h1 { font-family:"Syne",sans-serif; font-weight:800; font-size:clamp(44px,8vw,104px); letter-spacing:-.03em; line-height:.98; }
+  .light-p h1 .thin { font-weight:400; color:#a08e6e; display:block; }
+  .light-p p { margin-top:24px; max-width:46ch; color:#6d6350; line-height:1.8; font-size:15.5px; }
+  .light-p .lot-row { margin-top:44px; display:flex; gap:16px; flex-wrap:wrap; }
+  .light-p .chip { border:1px solid #ddd2ba; border-radius:12px; padding:14px 20px; background:rgba(255,255,255,.5); }
+  .light-p .chip b { display:block; font-size:14px; } .light-p .chip span { font-family:"Space Mono",monospace; font-size:10.5px; color:#a08e6e; }
+  .light-p .cta { display:inline-block; margin-top:36px; background:#241f16; color:#f3ede0; font-weight:600; font-size:14px;
+    padding:15px 32px; border-radius:10px; text-decoration:none; width:max-content; }
+
+  .seam { background:linear-gradient(180deg, #0d0f12, #f3ede0); height:120px; display:flex; align-items:center; justify-content:center;
+    font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#6d6350; }
+
+  .both { background:#f3ede0; color:#241f16; text-align:center; padding:80px 6vw; }
+  .both h2 { font-family:"Syne",sans-serif; font-weight:800; font-size:clamp(28px,4.5vw,46px); letter-spacing:-.02em; }
+  .both p { margin-top:16px; color:#6d6350; max-width:56ch; margin-left:auto; margin-right:auto; line-height:1.8; font-size:15px; }
+  .both .btns { margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .both a { font-weight:600; font-size:14px; padding:14px 30px; border-radius:10px; text-decoration:none; }
+  .both a.a { background:#241f16; color:#f3ede0; }
+  .both a.b { border:1.5px solid #241f16; color:#241f16; }
+</style>
+</head>
+<body>
+
+  <section class="panel dark-p">
+    <span class="num">01 / la versión nocturna</span>
+    <h1>El café de<br>las 11 pm.<span class="thin">Mentalidad de workshop.</span></h1>
+    <p>Hay café que acompaña y café que despierta ideas. Este es el segundo: Geisha de Nariño, tueste claro, taza 88. Para los que trabajan de noche o descansan tarde.</p>
+    <div class="lot-row">
+      <div class="chip"><b>Nariño Geisha</b><span>$32.000 · 88 pts</span></div>
+      <div class="chip"><b>Tolima Carbonic</b><span>$24.000 · raro</span></div>
+    </div>
+    <a class="cta" href="#ambos">Ver la versión completa →</a>
+  </section>
+
+  <div class="seam">mismo café · otra energía</div>
+
+  <section class="panel light-p">
+    <span class="num">02 / la versión diurna</span>
+    <h1>El café de<br>las 7 am.<span class="thin">Claridad de amanecer.</span></h1>
+    <p>Y el mismo grano, en su versión de amanecer: Huila Natural, dulce como panela, para las mañanas que necesitan empezar suave. La finca no cambia; cambia el momento.</p>
+    <div class="lot-row">
+      <div class="chip"><b>Huila Caturra</b><span>$30.000 · el favorito</span></div>
+      <div class="chip"><b>Suscripción</b><span>desde $54.000/mes</span></div>
+    </div>
+    <a class="cta" href="#ambos">Ver la versión completa →</a>
+  </section>
+
+  <section class="both" id="ambos">
+    <h2>Una sola tostaduría. Dos horarios. El mismo grano.</h2>
+    <p>No vendemos dos cafés: vendemos el momento correcto para cada uno. Elige tu franja y te recomendamos el lote — o toma los dos, que para eso tostamos bajo pedido.</p>
+    <div class="btns">
+      <a class="a" href="#">Soy de las mañanas</a>
+      <a class="b" href="#">Soy de las noches</a>
+    </div>
+  </section>
+
+</body>
+</html>

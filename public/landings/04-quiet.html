@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 — Quiet luxury</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f7f5f0; --ink:#2c2a25; --hair:#d8d3c6; --soft:#8d877a; --accent:#7a6a4f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:"Jost",sans-serif; font-weight:300; -webkit-font-smoothing:antialiased; }
+  .serif { font-family:"Cormorant Garamond",serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 40px; }
+
+  nav { display:flex; justify-content:center; gap:56px; padding:40px 0; font-size:12px; letter-spacing:.28em; text-transform:uppercase; }
+  nav a { color:var(--soft); text-decoration:none; transition:color .3s; }
+  nav a:hover { color:var(--ink); }
+  nav .brand { color:var(--ink); font-weight:400; }
+
+  .hero { text-align:center; padding:110px 0 100px; }
+  .hero .eyebrow { font-size:11px; letter-spacing:.4em; text-transform:uppercase; color:var(--soft); margin-bottom:36px; }
+  .hero h1 { font-family:"Cormorant Garamond",serif; font-weight:300; font-size:clamp(46px,7vw,88px); line-height:1.08; letter-spacing:.005em; }
+  .hero h1 em { font-style:italic; color:var(--accent); }
+  .hero p { max-width:44ch; margin:36px auto 0; font-size:15.5px; line-height:1.9; color:var(--soft); letter-spacing:.02em; }
+  .hero .line { width:1px; height:72px; background:var(--hair); margin:52px auto 0; }
+  .hero .cta { display:inline-block; margin-top:36px; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--ink); text-decoration:none; border-bottom:1px solid var(--ink); padding-bottom:6px; transition:color .3s,border-color .3s; }
+  .hero .cta:hover { color:var(--accent); border-color:var(--accent); }
+
+  .collection { padding:40px 0 100px; }
+  .piece { display:grid; grid-template-columns:1fr 1.15fr; gap:80px; align-items:center; padding:70px 0; border-top:1px solid var(--hair); }
+  .piece:nth-child(even) .art { order:2; }
+  .art { aspect-ratio:4/5; background:linear-gradient(160deg,#e9e4d8 0%,#d9d2c0 55%,#cfc6ae 100%); position:relative; overflow:hidden; }
+  .art::after { content:""; position:absolute; inset:0;
+    background:radial-gradient(ellipse 65% 45% at 50% 62%, rgba(122,106,79,.35), transparent 70%); }
+  .art .bag { position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); width:44%; height:52%;
+    background:#f4f1e8; border:1px solid #c9c2b0; box-shadow:0 30px 50px -20px rgba(60,50,30,.35); }
+  .art .bag::after { content:"CP"; position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    font-family:"Cormorant Garamond",serif; font-size:20px; letter-spacing:.2em; color:#8d877a; }
+  .piece .txt .no { font-size:11px; letter-spacing:.34em; color:var(--soft); text-transform:uppercase; }
+  .piece h3 { font-family:"Cormorant Garamond",serif; font-weight:400; font-size:clamp(32px,3.6vw,44px); margin:18px 0 6px; line-height:1.1; }
+  .piece .origin { font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--soft); margin-bottom:26px; }
+  .piece .desc { font-size:15px; line-height:1.9; color:#5c574c; max-width:46ch; }
+  .piece .facts { display:flex; gap:44px; margin-top:34px; padding-top:26px; border-top:1px solid var(--hair); }
+  .piece .facts span { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); }
+  .piece .facts b { display:block; font-family:"Cormorant Garamond",serif; font-size:22px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--ink); margin-top:6px; }
+
+  .closing { text-align:center; padding:90px 0 110px; border-top:1px solid var(--hair); }
+  .closing h2 { font-family:"Cormorant Garamond",serif; font-weight:300; font-style:italic; font-size:clamp(28px,4vw,44px); }
+  .closing p { margin-top:22px; font-size:13.5px; color:var(--soft); letter-spacing:.06em; }
+
+  footer { display:flex; justify-content:space-between; padding:36px 0 48px; border-top:1px solid var(--hair);
+    font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--soft); flex-wrap:wrap; gap:10px; }
+  @media (max-width:820px){
+    .piece{grid-template-columns:1fr;gap:36px;} .piece:nth-child(even) .art{order:0;}
+    nav{gap:22px;flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="#" class="brand">CoffeeProyect</a>
+    <a href="#">Catálogo</a>
+    <a href="#">Finca</a>
+    <a href="#">Cuenta</a>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">Café de especialidad colombiano</p>
+    <h1>La calma de un café<br><em>bien</em> tostado</h1>
+    <p>Lotes pequeños de fincas verificados, tostados bajo pedido y enviados en 72 horas. Nada de prisas: el buen café espera su momento, como tú.</p>
+    <div class="line"></div>
+    <a class="cta" href="#">Descubrir la colección</a>
+  </section>
+
+  <section class="collection">
+    <article class="piece">
+      <div class="art"><div class="bag"></div></div>
+      <div class="txt">
+        <span class="no">№ 01 — Huila</span>
+        <h3>Natural Caturra</h3>
+        <p class="origin">1.750 msnm · Tueste medio</p>
+        <p class="desc">Panela, mandarina y un cuerpo sedoso que permanece. Nuestro café de diario favorito: honesto, cálido, sin pretensiones.</p>
+        <div class="facts"><span>Precio<b>$30.000</b></span><span>Presentación<b>250 g</b></span><span>Proceso<b>Natural</b></span></div>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="art"><div class="bag"></div></div>
+      <div class="txt">
+        <span class="no">№ 02 — Nariño</span>
+        <h3>Geisha Lavado</h3>
+        <p class="origin">1.950 msnm · Tueste claro</p>
+        <p class="desc">Jazmín, bergamota y miel de caña. La pieza que guardamos para los días que merecen una pausa de verdad.</p>
+        <div class="facts"><span>Precio<b>$32.000</b></span><span>Presentación<b>250 g</b></span><span>Proceso<b>Lavado</b></span></div>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="art"><div class="bag"></div></div>
+      <div class="txt">
+        <span class="no">№ 03 — Tolima</span>
+        <h3>Caturra Carbonic</h3>
+        <p class="origin">1.680 msnm · Tueste medio-claro</p>
+        <p class="desc">Fresa madura, cacao y un final balsámico inesperado. Fermentación carbonica para los que buscan algo distinto.</p>
+        <div class="facts"><span>Precio<b>$24.000</b></span><span>Presentación<b>250 g</b></span><span>Proceso<b>Carbonic</b></span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="closing">
+    <h2>«El café no se tiene prisa. Ni tú.»</h2>
+    <p>Pedido por WhatsApp o correo · Pago PSE · Envíos a toda Colombia</p>
+  </section>
+
+  <footer>
+    <span>© 2026 CoffeeProyect</span>
+    <span>Bogotá — Colombia</span>
+  </footer>
+</div>
+</body>
+</html>

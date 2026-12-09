@@ -19,15 +19,15 @@ test.describe("Carrito invitado", () => {
     await expect(page.getByText(/Bolsa de 250 g ·/)).toBeVisible();
 
     // Total con cantidad 1 = precio unitario.
-    await expect(page.locator("p.text-xl.font-bold")).toHaveText(COFFEE.priceRe);
+    await expect(page.getByTestId("cart-total")).toHaveText(COFFEE.priceRe);
 
     // "+" sube a 2 → el total se duplica ($ 170.000).
     await page.getByRole("button", { name: /Aumentar cantidad/ }).click();
-    await expect(page.locator("p.text-xl.font-bold")).toHaveText(/\$\s170\.000/);
+    await expect(page.getByTestId("cart-total")).toHaveText(/\$\s170\.000/);
 
     // "−" vuelve a 1.
     await page.getByRole("button", { name: /Disminuir cantidad/ }).click();
-    await expect(page.locator("p.text-xl.font-bold")).toHaveText(COFFEE.priceRe);
+    await expect(page.getByTestId("cart-total")).toHaveText(COFFEE.priceRe);
   });
 
   test("quitar el ítem deja el carrito vacío", async ({ page }) => {

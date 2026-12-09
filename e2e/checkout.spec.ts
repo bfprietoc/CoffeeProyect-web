@@ -14,8 +14,8 @@ test.describe("Checkout", () => {
     await expect(page.getByText("Confirmado")).toBeVisible();
     await expect(page.getByText(COFFEE.name)).toBeVisible();
     await expect(page.getByText(/Cra 1 #2-3, Medellín, Antioquia/i)).toBeVisible();
-    // El precio también aparece en la línea del ítem; el total es el <p> grande.
-    await expect(page.locator("p.text-xl.font-bold")).toHaveText(COFFEE.priceRe);
+    // El precio también aparece en la línea del ítem; el total lleva testid.
+    await expect(page.getByTestId("order-total")).toHaveText(COFFEE.priceRe);
 
     // Historial lista la orden.
     await page.goto("/orders");

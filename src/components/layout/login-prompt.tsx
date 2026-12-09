@@ -14,7 +14,7 @@ const PURPOSES: Record<string, string> = {
 export function LoginPrompt({ next }: { next: string }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
-      <div className="mt-6 rounded-lg border p-10 text-center">
+      <div className="mt-6 border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard">
         <p className="font-medium">Inicia sesión para continuar.</p>
         <p className="mt-1 text-sm text-muted-foreground">
           Necesitas una cuenta para {PURPOSES[next] ?? "continuar"}.

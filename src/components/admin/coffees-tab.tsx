@@ -51,15 +51,15 @@ export function CoffeesTab() {
   if (coffees.isPending) {
     return (
       <div className="space-y-3" aria-busy>
-        <div className="h-10 w-32 animate-pulse rounded-lg bg-muted" />
-        <div className="h-48 animate-pulse rounded-xl bg-muted" />
+        <div className="h-10 w-32 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
+        <div className="h-48 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
       </div>
     );
   }
 
   if (coffees.isError) {
     return (
-      <div className="rounded-lg border p-6 text-center">
+      <div className="border-[2.5px] border-foreground bg-card p-6 text-center shadow-hard-sm">
         <p className="text-muted-foreground">No se pudieron cargar los cafés.</p>
         <Button variant="outline" className="mt-3" onClick={() => coffees.refetch()}>
           Reintentar
@@ -71,7 +71,7 @@ export function CoffeesTab() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
+        <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
           {coffees.data.length}{" "}
           {coffees.data.length === 1 ? "café" : "cafés"} (incluye agotados)
         </p>
@@ -79,14 +79,14 @@ export function CoffeesTab() {
       </div>
 
       {coffees.data.length === 0 ? (
-        <div className="rounded-lg border p-10 text-center">
+        <div className="border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard-sm">
           <p className="font-medium">Aún no hay cafés en el catálogo.</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Crea el primero con «Nuevo café».
           </p>
         </div>
       ) : (
-        <ul className="divide-y overflow-x-auto rounded-xl border">
+        <ul className="divide-y-2 divide-foreground/20 overflow-x-auto border-[2.5px] border-foreground bg-card shadow-hard-sm">
           {coffees.data.map((coffee) => (
             <CoffeeRow
               key={coffee.id}
@@ -139,18 +139,18 @@ function CoffeeRow({
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
       <div className="min-w-40 flex-1">
-        <p className="font-medium">{coffee.name}</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="font-display text-base uppercase">{coffee.name}</p>
+        <p className="font-mono text-xs text-muted-foreground">
           {coffee.farm.name || "Finca s/n"}
           {coffee.farm.region ? ` · ${coffee.farm.region}` : ""}
         </p>
       </div>
 
-      <span className="text-sm text-muted-foreground">
+      <span className="font-mono text-xs text-muted-foreground">
         {processLabel(coffee.process)} · {roastLabel(coffee.roast_level)}
       </span>
 
-      <span className="text-sm font-medium tabular-nums">
+      <span className="font-bold tabular-nums">
         {formatPrice(coffee.price_cents, coffee.currency)}
       </span>
 
