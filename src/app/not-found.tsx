@@ -1,15 +1,26 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { HandNote } from "@/components/ui/hand-note";
 
 export default function GlobalNotFound() {
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-20">
-      <div className="rounded-lg border bg-card p-10 text-center">
-        <p className="text-lg font-semibold">Página no encontrada</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <div className="relative border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard md:-rotate-1">
+        <div
+          aria-hidden
+          className="absolute -top-6 -right-6 flex size-20 rotate-12 items-center justify-center rounded-full border-[2.5px] border-foreground bg-zine-red font-display text-xs text-white uppercase"
+        >
+          404
+        </div>
+        <p className="font-display text-3xl uppercase">Página no encontrada</p>
+        <HandNote className="mt-2">se perdió entre los granos…</HandNote>
+        <p className="mt-2 text-sm text-muted-foreground">
           La ruta que buscas no existe.
         </p>
-        <Button className="mt-4" render={<Link href="/" />}>
+        <Button
+          className="mt-5 border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none"
+          render={<Link href="/" />}
+        >
           Ir a la portada
         </Button>
       </div>
