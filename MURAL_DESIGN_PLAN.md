@@ -126,10 +126,39 @@ pantallas de menor tráfico (auth, account), al final las de mayor tráfico y te
 
 ---
 
-## Ejecución (2026-12-09, rama `feat/mural-fase-0`)
+## Ejecución (2026-12-09 → 2026-12-10, rama `feat/mural-fase-0`)
 
-Todas las fases ejecutadas y commiteadas. Desviaciones menores respecto
-al texto original del plan (todas presentacionales):
+Todas las fases ejecutadas y commiteadas. **La identidad final pivoteó de
+la demo 43 a la demo 32** (`32-zine-granos.html`) por pedido del dueño:
+paleta en hex exactos (`#f5f0e0` paper, `#1d1a14` ink, `#f0567a` pink,
+`#3457d5` blue, `#f5c531` yellow, `#f0762b` orange, `#3f8f5f` green,
+`#bb2222` red stickers, cinta `#f0c631`), granos de la demo 32
+(240, opacidad 0.85).
+
+Trabajo adicional sobre el plan original (todo aprobado por el dueño):
+
+- **Header doodle**: `DoodleLink` con los 3 tonos de la demo 32 (`.d1`
+  green, `.d2` yellow, `.cta` ink+sombra rosa); carrito como chip ink.
+- **Cantidades desde las cards**: `QuickAddButton` con stepper −/n/+
+  (tope = stock del lote) en home y catálogo.
+- **Agotados en home**: `getFeaturedCoffees` sin filtro `available`.
+- **Cinta en las fichas**: `Tape` (cinta exacta de la demo) en el borde
+  superior de cada card de café y la tarjeta del detalle.
+- **Curva de tueste (demo 12) en el hero**: `RoastCurve` — se dibuja con
+  el scroll, más grande, sticky al hover, captura de rueda con la página
+  quieta hasta completar el tueste, replay al subir al tope, fase
+  Maillard en halo yellow + chip MAILLARD, chip DROP con línea guía que
+  aparece al completar la curva.
+- **Granos que se tuestean**: store externo `roast-sync` — la curva
+  empuja el tueste global y los granos del fondo van de verde crudo
+  (claritos) a café profundo (más oscuro que el tope de la demo) a
+  medida que sube la curva; fuera del home vuelven a crudo.
+- **A11y**: CTAs-navegación como `<Link>` real + `buttonVariants`
+  (sin `Button render=`, evita el warning `nativeButton` de Base UI);
+  `matchMedia` stub en el setup de tests.
+
+Desviaciones menores respecto al texto original del plan
+(todas presentacionales):
 
 - **Fase 1**: el marquee va entre hero y lotes en la home (Fase 2), no en
   el header — evita chrome pesado en todas las rutas.
@@ -149,12 +178,12 @@ al texto original del plan (todas presentacionales):
 - La numeración de los commits agrupa: fase 1+2 juntas, y las fases
   6+7+8 del plan en un solo commit "fase 6".
 
-Verificación final: `tsc --noEmit` limpio · 169/169 tests · lint 0
-errores · `npm run build` OK con PPR intacto.
+Verificación final: `tsc --noEmit` limpio · 193/193 tests · lint 0
+errores/warnings · `npm run build` OK con PPR intacto.
 
 ## Reglas del juego (heredadas del repo)
 
-1. **Nunca commitear**: `public/tetris.html`, `src/components/ui/copy-link.tsx`, `public/landings/` (showroom), WIP de `coffees/[id]/page.tsx`
+1. ~~**Nunca commitear**: `public/tetris.html`, `src/components/ui/copy-link.tsx`, `public/landings/` (showroom), WIP de `coffees/[id]/page.tsx`~~ — RESUELTO: tetris y copy-link eliminados a pedido del dueño; el showroom `public/landings/` SÍ se versionó (`285b0eb`) como referencia de diseño; `coffees/[id]` quedó limpio.
 2. **Flujo por fase**: rama `feat/mural-fase-N` off develop → PR → CI (quality + e2e) → merge squash a develop
 3. **Tests antes que merge**: cada fase deja `npm test` verde; si cambia markup, actualizar los tests de ese componente en el mismo PR
 4. **Accesibilidad no negociable**: `aria-hidden` en decorativos (tape, granos, marquee duplicado), focus visible (ring ink 2px), contraste AA, navegación por teclado intacta
