@@ -286,9 +286,9 @@ export function RoastCurve({
 
         {/* etiqueta de la descarga (chip naranja, eq. .doodle) */}
         <rect
-          x={DROP_LABEL[0] - 36}
+          x={DROP_LABEL[0] - 24}
           y={DROP_LABEL[1] + 16}
-          width="72"
+          width="48"
           height="16"
           fill="var(--zine-orange)"
           stroke="var(--foreground)"
@@ -303,7 +303,7 @@ export function RoastCurve({
           fontWeight="700"
           fill="#ffffff"
         >
-          DESCARGA
+          DROP
         </text>
       </svg>
       <div className="mt-2.5 flex justify-between font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
