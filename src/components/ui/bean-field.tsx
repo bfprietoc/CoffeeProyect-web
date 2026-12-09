@@ -77,7 +77,7 @@ export function BeanField({
         vx: rand(-0.12, 0.12),
         vy: rand(-0.1, 0.1),
         rot: rand(0, Math.PI * 2),
-        vr: rand(-0.004, 0.004),
+        vr: rand(-0.0018, 0.0018),
         size: rand(5, 11),
         tone: Math.random(),
       }));
@@ -116,7 +116,13 @@ export function BeanField({
             const f = ((130 - d) / 130) * 1.6;
             b.x += (dx / d) * f;
             b.y += (dy / d) * f;
-            b.vr += (dx > 0 ? 1 : -1) * 0.002;
+            // La repulsión suma giro, pero con tope: sin clamp el vr se
+            // acumulaba frame a frame y los granos terminaban dando vueltas
+            // a velocidad absurda al pasar el cursor muchas veces.
+            b.vr = Math.max(
+              -0.004,
+              Math.min(0.004, b.vr + (dx > 0 ? 1 : -1) * 0.0012),
+            );
           }
           if (b.x < -20) b.x = W + 20;
           if (b.x > W + 20) b.x = -20;
