@@ -74,11 +74,9 @@ pantallas de menor tráfico (auth, account), al final las de mayor tráfico y te
 - [ ] `pagination.tsx`: botones cuadrados con borde ink + sombra dura, página activa fondo ink
 - [ ] `quick-add-button.tsx`: botón verde sombra dura; estado "agregado" con feedback textual (no solo color)
 - [ ] Loading (`loading.tsx`) y error (`error.tsx`): mantener estructura, restyling de skeletons a paper/ink
-- [ ] ⚠️ `coffees/[id]/page.tsx` tiene WIP del dueño (Badge/CopyLink, 2 errores tsc pre-existentes) — **NO tocar en esta fase**; coordinar con el dueño antes de Fase 4
+- ~~⚠️ WIP en `coffees/[id]/page.tsx`~~ — RESUELTO: el archivo está limpio y `tsc --noEmit` pasa con 0 errores (2026-12-09). Fase 4 desbloqueada.
 
-## Fase 4 — Ficha de café `/coffees/[id]` (BLOQUEADA por WIP)
-
-- [ ] Depende de que el dueño commitee o descarte su WIP en esa página
+## Fase 4 — Ficha de café `/coffees/[id]` (desbloqueada)
 - [ ] Ficha grande estilo lab: strip ink, título Anton gigante, tabla completa (productor, finca, coords, proceso, tueste, altitud), notas de cata como lista con viñetas ✦, precio Anton grande + add-to-cart
 - [ ] `not-found.tsx` y `error.tsx` del segmento: sticker "agotado/extraviado"
 
