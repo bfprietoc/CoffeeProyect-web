@@ -16,16 +16,16 @@ export default async function HomePage() {
       <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
         <div className="md:self-center">
           <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
-            Café de especialidad colombiano
+            ☕ Café colombiano · tostado bajo pedido
           </p>
           <h1 className="mt-4 max-w-[16ch] font-display text-5xl leading-[0.95] tracking-tight uppercase md:text-7xl lg:text-[5.5rem]">
-            Del tambor
-            <br />
             <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">
-              a tu taza
+              Beardtissan
             </span>
             <br />
-            sin intermediarios
+            tostadores
+            <br />
+            de café
           </h1>
           <HandNote className="mt-6">← lotes reales, stock de verdad</HandNote>
           <p className="mt-4 max-w-[46ch] border-[2.5px] border-foreground bg-card p-4 text-base font-medium shadow-hard-sm">
@@ -53,7 +53,7 @@ export default async function HomePage() {
 
       {/* Marquesina de la casa */}
       <Marquee className="-mx-4">
-        {["Café de especialidad", "★", "Tostado bajo pedido", "★", "Pago PSE", "★", "Envíos a toda Colombia", "★"].map(
+        {["Beardtissan", "★", "Tostadores de café de especialidad", "★", "Tostado bajo pedido", "★", "Pago PSE", "★", "Envíos a toda Colombia", "★"].map(
           (t, i) => (
             <span
               key={i}
