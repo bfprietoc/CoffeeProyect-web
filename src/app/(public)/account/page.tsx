@@ -12,10 +12,10 @@ import { Button } from "@/components/ui/button";
 function AccountSkeleton() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10" aria-busy>
-      <h1 className="text-2xl font-bold tracking-tight">Mi cuenta</h1>
+      <h1 className="font-display text-4xl uppercase">Mi cuenta</h1>
       <div className="mt-6 space-y-3">
-        <div className="h-24 animate-pulse rounded-lg bg-muted" />
-        <div className="h-24 animate-pulse rounded-lg bg-muted" />
+        <div className="h-24 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
+        <div className="h-24 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
       </div>
     </div>
   );
@@ -37,8 +37,8 @@ export default function AccountPage() {
   if (me.isError) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-10">
-        <h1 className="text-2xl font-bold tracking-tight">Mi cuenta</h1>
-        <div className="mt-6 rounded-lg border p-6 text-center">
+        <h1 className="font-display text-4xl uppercase">Mi cuenta</h1>
+        <div className="mt-6 border-[2.5px] border-foreground bg-card p-6 text-center shadow-hard">
           <p className="text-muted-foreground">No se pudo cargar tu cuenta.</p>
           <Button variant="outline" className="mt-3" onClick={() => me.refetch()}>
             Reintentar
@@ -50,20 +50,20 @@ export default function AccountPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
-      <h1 className="text-2xl font-bold tracking-tight">Mi cuenta</h1>
+      <h1 className="font-display text-4xl uppercase">Mi cuenta</h1>
 
       <div className="mt-6 space-y-8">
         <section aria-labelledby="perfil-heading">
-          <h2 id="perfil-heading" className="text-lg font-semibold">
+          <h2 id="perfil-heading" className="font-display text-2xl uppercase">
             Perfil
           </h2>
-          <div className="mt-3 rounded-xl border p-4">
+          <div className="mt-3 border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
             <ProfileForm user={me.data} />
           </div>
         </section>
 
         <section aria-labelledby="direcciones-heading">
-          <h2 id="direcciones-heading" className="text-lg font-semibold">
+          <h2 id="direcciones-heading" className="font-display text-2xl uppercase">
             Direcciones
           </h2>
           <div className="mt-3">
@@ -73,12 +73,12 @@ export default function AccountPage() {
 
         <section aria-labelledby="pedidos-heading">
           <div className="flex items-center justify-between">
-            <h2 id="pedidos-heading" className="text-lg font-semibold">
+            <h2 id="pedidos-heading" className="font-display text-2xl uppercase">
               Pedidos
             </h2>
             <Link
               href="/orders"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground"
             >
               Ver mis pedidos →
             </Link>

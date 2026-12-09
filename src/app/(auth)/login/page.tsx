@@ -106,7 +106,7 @@ function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">Iniciar sesión</h1>
+      <h1 className="font-display text-2xl uppercase">Iniciar sesión</h1>
       <p className="text-sm text-muted-foreground">
         Tu carrito de invitado se fusiona al entrar.
       </p>
@@ -159,7 +159,11 @@ function LoginForm() {
         </p>
       )}
 
-      <Button type="submit" disabled={status === "submitting"}>
+      <Button
+        type="submit"
+        disabled={status === "submitting"}
+        className="border-[2.5px] border-foreground bg-zine-green font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
+      >
         {status === "submitting" ? "Ingresando…" : "Ingresar"}
       </Button>
 
@@ -167,7 +171,7 @@ function LoginForm() {
         ¿No tienes cuenta?{" "}
         <Link
           href="/register"
-          className="font-medium text-foreground transition-colors hover:text-primary"
+          className="font-bold text-zine-orange underline-offset-4 transition-colors hover:underline"
         >
           Regístrate
         </Link>

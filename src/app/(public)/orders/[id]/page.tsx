@@ -40,8 +40,8 @@ function OrderDetailFromParams({ params }: { params: Promise<{ id: string }> }) 
 function OrderDetailSkeleton() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10" aria-busy>
-      <div className="h-8 w-40 animate-pulse rounded-lg bg-muted" />
-      <div className="mt-6 h-40 animate-pulse rounded-xl bg-muted" />
+      <div className="h-8 w-40 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
+      <div className="mt-6 h-40 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
     </div>
   );
 }
@@ -70,7 +70,7 @@ function OrderDetail({ id }: { id: string }) {
     const notFound = order.error instanceof ApiError && order.error.status === 404;
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-10">
-        <div className="mt-6 rounded-lg border p-10 text-center">
+        <div className="mt-6 border-[2.5px] border-foreground bg-card p-10 text-center shadow-hard">
           <p className="font-medium">
             {notFound ? "Pedido no encontrado." : "No se pudo cargar el pedido."}
           </p>
@@ -101,15 +101,15 @@ function OrderDetail({ id }: { id: string }) {
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
       <Link
         href="/orders"
-        className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        className="font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground"
       >
         ← Mis pedidos
       </Link>
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Pedido {o.id.slice(0, 8)}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h1 className="font-display text-3xl uppercase md:text-4xl">Pedido {o.id.slice(0, 8)}</h1>
+          <p className="mt-1 font-mono text-xs text-muted-foreground">
             {dateFmt.format(new Date(o.created_at))}
           </p>
         </div>
@@ -119,8 +119,8 @@ function OrderDetail({ id }: { id: string }) {
         </div>
       </div>
 
-      <section className="mt-6 rounded-xl border p-4">
-        <h2 className="text-lg font-semibold">Ítems</h2>
+      <section className="mt-6 border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+        <h2 className="font-display text-2xl uppercase">Ítems</h2>
         <ul className="mt-3 divide-y">
           {o.items.map((item) => (
             <li key={item.id} className="flex flex-wrap items-center gap-3 py-2.5">
@@ -136,25 +136,25 @@ function OrderDetail({ id }: { id: string }) {
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex items-center justify-between border-t pt-3">
-          <p className="text-sm text-muted-foreground">Total</p>
-          <p className="text-xl font-bold tabular-nums">
+        <div className="mt-3 flex items-center justify-between border-t-2 border-dashed border-foreground/30 pt-3">
+          <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Total</p>
+          <p className="font-display text-2xl tabular-nums">
             {formatPrice(o.total_cents, o.currency)}
           </p>
         </div>
       </section>
 
-      <section className="mt-4 rounded-xl border p-4">
-        <h2 className="text-lg font-semibold">Dirección de envío</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+      <section className="mt-4 border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+        <h2 className="font-display text-2xl uppercase">Dirección de envío</h2>
+        <p className="mt-2 font-mono text-xs text-muted-foreground">
           {o.shipping_street}, {o.shipping_city}, {o.shipping_department} · {o.shipping_country}
         </p>
       </section>
 
       {o.tracking_number && (
-        <section className="mt-4 rounded-xl border p-4">
-          <h2 className="text-lg font-semibold">Envío</h2>
-          <p className="mt-2 text-sm tabular-nums">Guía: {o.tracking_number}</p>
+        <section className="mt-4 border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+          <h2 className="font-display text-2xl uppercase">Envío</h2>
+          <p className="mt-2 font-mono text-sm tabular-nums">Guía: {o.tracking_number}</p>
         </section>
       )}
 
