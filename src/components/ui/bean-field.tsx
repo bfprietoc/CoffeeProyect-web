@@ -78,7 +78,8 @@ export function BeanField({
         vy: rand(-0.1, 0.1),
         rot: rand(0, Math.PI * 2),
         vr: rand(-0.0018, 0.0018),
-        size: rand(5, 11),
+        // ~50% más grandes que la demo (rand(5,11)) — pedido del dueño.
+        size: rand(7.5, 16.5),
         tone: Math.random(),
       }));
     }
