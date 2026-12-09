@@ -25,7 +25,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
             href="/"
             className="whitespace-nowrap border-[2.5px] border-foreground bg-primary px-3 py-1.5 font-display text-sm tracking-wide text-primary-foreground uppercase shadow-hard-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
           >
-            ☕ <span className="hidden sm:inline">CoffeeProyect</span>
+            ☕ <span className="hidden sm:inline">Beardtissan</span>
           </Link>
           <nav className="flex items-center gap-2 sm:gap-3">
             <DoodleLink href="/coffees" tone="yellow" tilt={-1}>
@@ -42,7 +42,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
 
       <footer className="relative z-[1] border-t-[2.5px] border-foreground bg-background py-8">
         <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 text-xs font-bold uppercase sm:grid-cols-3">
-          <span>© 2026 CoffeeProyect</span>
+          <span>© 2026 Beardtissan</span>
           <span className="text-muted-foreground">
             Cafés de especialidad, directo de la finca
           </span>

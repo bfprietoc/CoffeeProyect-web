@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           href="/"
           className="mx-auto mb-6 block w-fit border-[2.5px] border-foreground bg-primary px-3 py-1.5 font-display text-sm tracking-wide text-primary-foreground uppercase shadow-hard-sm"
         >
-          ☕ CoffeeProyect
+          ☕ Beardtissan
         </Link>
         <div className="border-[2.5px] border-foreground bg-card p-6 shadow-hard">{children}</div>
       </div>
