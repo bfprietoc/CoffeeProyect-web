@@ -27,15 +27,17 @@ async function CoffeeDetail({
     <div className="mx-auto w-full max-w-4xl px-4 py-10">
       <Link
         href="/coffees"
-        className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        className="font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground"
       >
         ← Volver al catálogo
       </Link>
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{coffee.name}</h1>
-          <p className="mt-1 text-muted-foreground">
+          <h1 className="font-display text-4xl leading-tight uppercase md:text-5xl">
+            {coffee.name}
+          </h1>
+          <p className="mt-2 font-mono text-xs tracking-wider text-muted-foreground uppercase">
             {coffee.farm.name} · {coffee.farm.region}, {coffee.farm.country}
           </p>
         </div>
@@ -45,10 +47,14 @@ async function CoffeeDetail({
       <div className="mt-8 grid gap-8 md:grid-cols-[1fr_320px]">
         <div className="space-y-8">
           <section>
-            <h2 className="text-lg font-semibold">Notas de cata</h2>
+            <h2 className="font-display text-2xl uppercase">Notas de cata</h2>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {coffee.tasting_notes.map((note) => (
-                <Badge key={note} variant="secondary">
+                <Badge
+                  key={note}
+                  variant="secondary"
+                  className="border-2 border-foreground font-mono text-[10px] uppercase"
+                >
                   {note}
                 </Badge>
               ))}
@@ -56,37 +62,47 @@ async function CoffeeDetail({
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold">Descripción</h2>
-            <p className="mt-2 leading-relaxed">{coffee.description}</p>
+            <h2 className="font-display text-2xl uppercase">Descripción</h2>
+            <p className="mt-3 border-[2.5px] border-foreground bg-card p-5 leading-relaxed shadow-hard-sm">
+              {coffee.description}
+            </p>
           </section>
         </div>
 
-        <aside className="h-fit rounded-xl border bg-card p-5">
+        <aside className="h-fit border-[2.5px] border-foreground bg-card p-5 shadow-hard">
           <dl className="space-y-3 text-sm">
             <div>
-              <dt className="text-muted-foreground">Productor</dt>
-              <dd className="mt-0.5 font-medium">{coffee.producer.name}</dd>
+              <dt className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                Productor
+              </dt>
+              <dd className="mt-0.5 font-bold">{coffee.producer.name}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">Proceso</dt>
-              <dd className="mt-0.5 font-medium">
+              <dt className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                Proceso
+              </dt>
+              <dd className="mt-0.5 font-bold">
                 {processLabel(coffee.process)}
               </dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">Tostado</dt>
-              <dd className="mt-0.5 font-medium">
+              <dt className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                Tostado
+              </dt>
+              <dd className="mt-0.5 font-bold">
                 {roastLabel(coffee.roast_level)}
               </dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">Bolsa</dt>
-              <dd className="mt-0.5 font-medium">{coffee.bag_size_grams} g</dd>
+              <dt className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                Bolsa
+              </dt>
+              <dd className="mt-0.5 font-bold">{coffee.bag_size_grams} g</dd>
             </div>
           </dl>
 
-          <div className="mt-4 border-t pt-4">
-            <p className="text-2xl font-bold">
+          <div className="mt-4 border-t-2 border-dashed border-foreground/30 pt-4">
+            <p className="font-display text-3xl tabular-nums">
               {formatPrice(coffee.price_cents, coffee.currency)}
             </p>
             {coffee.available ? (
@@ -142,13 +158,13 @@ function DetailSkeleton() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-10" aria-hidden>
       <div className="h-4 w-32 animate-pulse rounded bg-muted" />
-      <div className="mt-4 h-9 w-2/3 animate-pulse rounded-lg bg-muted" />
+      <div className="mt-4 h-9 w-2/3 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
       <div className="mt-8 grid gap-8 md:grid-cols-[1fr_320px]">
         <div className="space-y-6">
-          <div className="h-24 animate-pulse rounded-lg bg-muted" />
-          <div className="h-32 animate-pulse rounded-lg bg-muted" />
+          <div className="h-24 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
+          <div className="h-32 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
         </div>
-        <div className="h-64 animate-pulse rounded-xl bg-muted" />
+        <div className="h-64 animate-pulse border-[2.5px] border-foreground/30 bg-muted" />
       </div>
     </div>
   );
