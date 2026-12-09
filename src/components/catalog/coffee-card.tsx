@@ -66,7 +66,7 @@ export function CoffeeCard({
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t-2 border-dashed border-foreground/30 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-foreground/30 px-5 py-3">
         <span className="text-sm">
           <span className="font-display text-xl tabular-nums">
             {formatPrice(coffee.price_cents, coffee.currency)}
@@ -75,7 +75,12 @@ export function CoffeeCard({
             / {coffee.bag_size_grams} g
           </span>
         </span>
-        <QuickAddButton coffeeId={coffee.id} disabled={!coffee.available} />
+        <QuickAddButton
+          coffeeId={coffee.id}
+          coffeeName={coffee.name}
+          disabled={!coffee.available}
+          maxStock={coffee.stock_bags}
+        />
       </div>
     </article>
   );
