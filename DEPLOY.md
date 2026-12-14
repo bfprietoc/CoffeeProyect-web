@@ -12,10 +12,9 @@
 >   `ORDER_HOLD_MINUTES` (default 120 min) y restaura stock
 > - Wompi (`WOMPI_*`) sigue en el `.env` del backend pero **apagado** para
 >   este flujo (`NEXT_PUBLIC_PAYMENTS_ENABLED=false`); reactivar si cambia
-> - Túnel rápido (`cloudflared`) sigue activo — solo para pruebas Wompi;
->   al cerrarlas: `systemctl --user stop coffee-tunnel`.
-> - Pendiente: dominio propio + Cloudflare Tunnel nombrado (sección
->   [Acceso público](#acceso-púbicopendiente-cloudflare-tunnel)).
+> - Túnel rápido deshabilitado; el acceso público es el tunnel nombrado:
+>   `https://beardtisan.com` (sección
+>   [Acceso público](#acceso-público-cloudflare-tunnel-ejecutado-2026-12-14)).
 >
 > El setup one-time ya se hizo (sección [Setup one-time](#setup-one-time-hecho-el-2026-11-20));
 > queda documentado para poder reconstruir la máquina desde cero.
@@ -55,9 +54,8 @@ Visitante (tailnet) ──► https://wake-agent.taile51409.ts.net
                   + postgres:5432 · redis:6379  (solo red interna de Docker)
 ```
 
-Cuando haya dominio, la puerta de entrada cambia pero nada más:
-`https://tudominio.com` → Cloudflare Tunnel (conexión saliente, sin puertos
-abiertos) → el mismo `localhost:80`.
+La puerta de entrada pública ya existe: `https://beardtisan.com` → Cloudflare
+Tunnel (conexión saliente, sin puertos abiertos) → el mismo `localhost:80`.
 
 **RAM:** en reposo el stack usa ~1.5 GB; los builds (Go + Next.js) pican más
 alto — el `zram0` de 1.8 GB es la red de seguridad, y el `docker system
@@ -147,7 +145,7 @@ nunca se versiona). Basado en `.env.production.example`:
 | `JWT_SECRET` | 32 bytes aleatorios (hex) | **Requerido**; firma/verifica los tokens |
 | `ADMIN_API_KEY` | 32 bytes aleatorios (hex) | **Requerido**; sin ella el backend deshabilita `/admin` |
 | `POSTGRES_PASSWORD` | 16 bytes aleatorios (hex) | Solo red interna de Docker |
-| `NEXT_PUBLIC_SITE_URL` | `https://wake-agent.taile51409.ts.net` | Se **hornea en el build** de la imagen web: al comprar el dominio, cambiarla y redeployar |
+| `NEXT_PUBLIC_SITE_URL` | `https://beardtisan.com` | Se **hornea en el build** de la imagen web — actualizado y redeployado con v1.4.0 |
 
 ### 4.1 Secretos opcionales (features)
 
@@ -223,69 +221,77 @@ Con esto el sitio quedó **en producción privada** (2026-11-20).
 
 ---
 
-## Acceso público (pendiente): Cloudflare Tunnel
+## Acceso público: Cloudflare Tunnel (ejecutado 2026-12-14)
 
-> **Requiere antes:** nombre de marca decidido + dominio comprado
-> (~$11/año un `.com` en Cloudflare Registrar, a costo) con el DNS en
-> Cloudflare (el plan gratis alcanza).
+Estado: **`https://beardtisan.com`** (+ `www`) resuelve desde internet vía tunnel nombrado de Cloudflare, con
+certificado gestionado por Cloudflare. El acceso privado por Tailscale
+(`http://100.88.121.28`) sigue paralelo.
 
 El tunnel abre una **conexión saliente** desde wake-agent hacia Cloudflare:
-no se abre ningún puerto, funciona incluso tras CGNAT, y el HTTPS lo gestiona
-Cloudflare automáticamente. Apunta al mismo `localhost:80` (Caddy) que el
-tailscale serve.
+no se abre ningún puerto, funciona tras CGNAT. Apunta al mismo `localhost:80`
+(Caddy) que el acceso Tailscale.
+
+### Estado actual (para operar)
+
+- Binario: `~/.local/bin/cloudflared` (instalación userland — **no hay sudo**
+  passwordless en wake-agent; no usar `pacman` ni `/etc/cloudflared`)
+- Tunnel: `beardtisan` (id `c9340009-88b1-44a2-aa27-e1cfed3b0c90`); credenciales
+  en `~/.cloudflared/<TUNNEL_ID>.json`; cert de cuenta en `~/.cloudflared/cert.pem`
+- Config: `~/.cloudflared/config.yml` — ingress `beardtisan.com` y
+  `www.beardtisan.com` → `http://localhost:80`, catch-all 404
+- Servicio: unidad de usuario `coffee-tunnel.service` →
+  `cloudflared tunnel run beardtisan` (Restart=on-failure). Operación:
+  `systemctl --user status|restart coffee-tunnel`; logs:
+  `journalctl --user -u coffee-tunnel -f`
+- Verificación: `curl -I https://beardtisan.com` → 200 + cert válido; y
+  `https://beardtisan.com/api/health` → `{"status":"ok"}`
+
+### Cómo se llegó (referencia / reconstrucción)
 
 ```bash
-sudo pacman -S cloudflared     # paquete de extra (no el script oficial)
-```
-
-### Prueba rápida (sin cuenta, URL temporal)
-
-```bash
-cloudflared tunnel --url http://localhost
-```
-
-En la salida aparece una URL `https://....trycloudflare.com` — ábrela en el
-navegador: si ves el sitio, todo el stack está bien. `Ctrl+C` para parar.
-
-### Tunnel permanente (con el dominio)
-
-```bash
+# login (URL → navegador del dueño → pegar el código en la terminal):
 cloudflared tunnel login
-# → Imprime una URL. Al no tener navegador en la PC, ábrela en tu laptop:
-#   selecciona el dominio y pega el código de vuelta en la terminal.
-
-cloudflared tunnel create coffee
-# → Crea ~/.cloudflared/<TUNNEL_ID>.json  (anótate el TUNNEL_ID)
-
-cloudflared tunnel route dns coffee tudominio.com
-# → Crea el registro DNS automáticamente (CNAME al tunnel)
+cloudflared tunnel create beardtisan      # → ~/.cloudflared/<TUNNEL_ID>.json
+cloudflared tunnel route dns beardtisan beardtisan.com
+cloudflared tunnel route dns beardtisan www.beardtisan.com
 ```
 
-Configuración del servicio:
+`~/.cloudflared/config.yml`:
 
-```bash
-sudo tee /etc/cloudflared/config.yml <<EOF
+```yaml
 tunnel: <TUNNEL_ID>
 credentials-file: /home/bfprietoc/.cloudflared/<TUNNEL_ID>.json
-
 ingress:
-  - hostname: tudominio.com
-    service: http://localhost
+  - hostname: beardtisan.com
+    service: http://localhost:80
+  - hostname: www.beardtisan.com
+    service: http://localhost:80
   - service: http_status:404
-EOF
-
-sudo cloudflared service install
-sudo systemctl enable --now cloudflared
 ```
 
-**Verificación final:** `https://tudominio.com` en el navegador — y prueba
-una vez con datos móviles (fuera de tu red) para confirmar que es público.
-`cloudflared` corre como servicio systemd: sobrevive a reinicios solo.
+Unidad de usuario (`~/.config/systemd/user/coffee-tunnel.service`):
 
-**Al comprar el dominio**, además: cambiar `NEXT_PUBLIC_SITE_URL` en el
-`.env` de wake-agent y redeployar (se hornea en el build).
+```ini
+[Service]
+ExecStart=%h/.local/bin/cloudflared tunnel run beardtisan
+Restart=on-failure
+RestartSec=5
+```
 
-El `tailscale serve` puede seguir activo como acceso privado en paralelo.
+### Pitfalls encontrados (no repetir)
+
+- **`route dns` no puede editar registros existentes** (error 1003): si hay
+  CNAME obsoletos del mismo nombre, hay que borrarlos primero en
+  dash.cloudflare.com → DNS → Records. Borrar el tunnel NO borra sus CNAME.
+- **Propagación del registro .com**: un dominio recién registrado tarda ~2-3 h
+  en dejar de devolver NXDOMAIN en los gTLD; mientras tanto el tunnel puede
+  estar conectado y el dominio aún no resolver.
+- **Ortografía del hostname**: un typo al rutear DNS deja CNAME basura
+  (`<typo>.<dominio>`); limpiarlos del dashboard.
+- En wake-agent el quick tunnel viejo vivía bajo el nombre de unidad
+  `coffee-tunnel.service`; al convertir a permanente, `enable --now` NO
+  reinicia una unidad ya activa → hacer `systemctl --user restart` explícito.
+- `NEXT_PUBLIC_SITE_URL` se hornea en build: cambiarla exige redeploy de web.
 
 ---
 
@@ -494,7 +500,7 @@ gunzip -c backups/<file>.sql.gz | \
 | `git clone`/`pull` en wake-agent: *"Permission denied (publickey)"* | Revisar `~/.ssh/config` (dos `IdentityFile` bajo `Host github.com`) y que las deploy keys no estén revocadas (Settings → Deploy keys en cada repo) |
 | La PC se reinició y el sitio no responde | Todo debería volver solo (`restart: unless-stopped`). Verificar `docker compose -f docker-compose.prod.yml ps`, `systemctl status tailscaled` (y `cloudflared` cuando exista); si un contenedor no subió, `docker compose -f docker-compose.prod.yml up -d` |
 | `deploy.sh` falla en `git pull --ff-only` | No debe haber cambios locales en la PC. Si los hay: `git checkout -- .` (en el repo que falla) y repetir |
-| El tunnel no levanta (cuando exista) | `sudo systemctl status cloudflared` y `sudo journalctl -u cloudflared -n 50` |
+| El tunnel no levanta | `systemctl --user status coffee-tunnel` y `journalctl --user -u coffee-tunnel -n 50` |
 | El sitio va lento en picos de tráfico | Normal en esta máquina (2 cores); `docker stats` muestra quién consume. El stack en reposo usa ~1.5 GB |
 
 ---
