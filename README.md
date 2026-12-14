@@ -4,24 +4,26 @@ Frontend de [CoffeeProyect](https://github.com/bfprietoc/CoffeeProyect) — tien
 
 ## Estado
 
-**Rediseño visual mural ✅** (rama `feat/mural-fase-0`) — identidad
-zine×lab basada en la demo 32 del showroom (`public/landings/`): paleta
-paper/ink + acentos zine en hex exactos, fuentes Anton/Karla/Caveat/
-Space Mono vía `next/font`, primitives (`Sticker`, `Tape`, `DoodleLink`,
-`Marquee`, `BeanField`, `RoastCurve`), curva de tueste scrollytelling en
-el hero con captura de rueda, y granos de fondo que se tuestean con la
-curva. Detalle y fases: [MURAL_DESIGN_PLAN.md](./MURAL_DESIGN_PLAN.md).
-Release pendiente: **v1.3.0** (breaking visual).
+**En producción (2026-12-14):** web `v1.4.0` + backend `v1.3.0` en `main`,
+desplegados en wake-agent. Público en **`https://beardtisan.com`** (Cloudflare
+Tunnel nombrado, unidad `coffee-tunnel`) + acceso privado por Tailscale
+(`http://100.88.121.28`). Marca: **Beardtisan**.
 
-**Release `v1.2.5` en `main`** (2026-12-03) — `develop` = `main` en ambos repos.
-**Login con Google ✅** (verificado en vivo + cableado en producción wake-agent).
-**Flujo de pago manual ✅** — los pagos se confirman a mano vía Rappi Link PSE:
-botones «Marcar pagada» / «Cancelar pedido» en el panel admin, sweeper
-auto-cancel de órdenes sin pagar > TTL (120 min, `ORDER_HOLD_MINUTES`) y stock
-restaurado. Wompi queda integrado y apagado (flag `NEXT_PUBLIC_PAYMENTS_ENABLED=false`).
+**Rediseño visual mural ✅** — identidad zine×lab basada en la demo 32 del
+showroom (`public/landings/`): paleta paper/ink + acentos zine en hex
+exactos, fuentes Anton/Karla/Caveat/Space Mono vía `next/font`, primitives
+(`Sticker`, `Tape`, `DoodleLink`, `Marquee`, `BeanField`, `RoastCurve`),
+curva de tueste scrollytelling en el hero. Detalle:
+[MURAL_DESIGN_PLAN.md](./MURAL_DESIGN_PLAN.md).
 
-**Estado de pagos:** botón de pago oculto en producción — flujo manual vía Rappi.
-Para reactivar Wompi ver [SETUP_GUIDE.md](./SETUP_GUIDE.md) (checklist B7 + estado).
+**Pagos:** Wompi integrado pero **apagado** (`NEXT_PUBLIC_PAYMENTS_ENABLED=false`);
+checkout con selector de canal (Wompi / WhatsApp) gated por env; el canal
+manual espera el número de WhatsApp. Botones admin «Marcar pagada» /
+«Cancelar pedido» activos; sweeper con TTL por canal (wompi 120 min /
+manual 24 h). Plan: [PRODUCTION_PLAN.md](./PRODUCTION_PLAN.md) (Fase 5).
+
+**Backups:** `pg_dump` diario (timer 04:00, retención 7 días) en wake-agent,
+restore probado; copia off-machine pendiente de decisión.
 
 **Pendiente del dueño:** activar el pago con credenciales de producción —
 está en [SETUP_GUIDE.md](./SETUP_GUIDE.md). Para probar en sandbox ver
@@ -41,7 +43,7 @@ Plan completo de features y fases: [FRONTEND_PLAN.md](./FRONTEND_PLAN.md).
 - Next.js (App Router) + TypeScript
 - Tailwind CSS
 - TanStack Query (server state) / Zustand (client state)
-- Vitest + Testing Library (193 tests), Playwright E2E (19 tests)
+- Vitest + Testing Library (200 tests), Playwright E2E (19 tests)
 
 ## Desarrollo
 
@@ -67,5 +69,5 @@ front.
 ## Despliegue
 
 Docker + Caddy (reverse proxy) + Tailscale serve — ver
-[DEPLOY.md](./DEPLOY.md). Release actual desplegado: `v1.1.0` (wake-agent,
-`https://wake-agent.taile51409.ts.net`).
+[DEPLOY.md](./DEPLOY.md). Release actual desplegado: `v1.4.0` (wake-agent,
+`https://beardtisan.com` + Tailscale).

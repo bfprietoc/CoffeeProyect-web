@@ -1,13 +1,14 @@
 ---
 name: expose-public
-description: Exponer CoffeeProyect-web a internet público (Cloudflare Tunnel o ngrok) cuando el dueño decida el proveedor. Usar cuando el usuario pida "exponer la app", "acceso público", "dominio", "subir la página a internet". La decisión de proveedor está PENDIENTE — esta skill documenta ambos caminos y la comparación.
+description: Exponer CoffeeProyect-web a internet público. Ejecutado el 2026-12-14: Cloudflare Tunnel nombrado + dominio beardtisan.com (Camino B). Usar cuando el usuario pida "exponer la app", "acceso público", "dominio", "operar el tunnel". La skill conserva la comparación histórica y la referencia de reconstrucción.
 ---
 
-# Exponer la app a internet — decisión pendiente
+# Exponer la app a internet — ejecutado (Cloudflare Tunnel + dominio)
 
-Estado: la app solo es accesible por Tailscale (`http://100.88.121.28`).
-Para internet público hay dos candidatos. **No desplegar nada de esto sin
-decisión explícita del dueño** (precio, dominio, cuenta).
+Estado (2026-12-14): la app es pública en `https://beardtisan.com` vía tunnel
+nombrado de Cloudflare (unidad de usuario `coffee-tunnel` en wake-agent),
+y privada por Tailscale (`http://100.88.121.28`). La decisión fue del dueño:
+dominio `.com` en Cloudflare Registrar (~$11/año) + tunnel nombrado (Camino B).
 
 ## Comparativa rápida
 
@@ -46,46 +47,34 @@ cloudflared tunnel --url http://localhost
 Sirve para validar que el stack responde desde internet. La URL rota en cada
 arranque; no sirve como acceso permanente.
 
-## Camino B — Cloudflare Tunnel permanente (recomendado)
+## Camino B — Cloudflare Tunnel permanente (EJECUTADO 2026-12-14)
 
-Detalle completo en `DEPLOY.md` sección "Acceso público (pendiente):
-Cloudflare Tunnel". Resumen:
+Detalle operativo completo en `DEPLOY.md`, sección "Acceso público:
+Cloudflare Tunnel (ejecutado 2026-12-14)". Lo ejecutado:
 
-```bash
-# instalar (pacman, no el script oficial):
-sudo pacman -S cloudflared
-
-cloudflared tunnel login            # URL → abrir en laptop, pegar código
-cloudflared tunnel create coffee    # → ~/.cloudflared/<TUNNEL_ID>.json
-cloudflared tunnel route dns coffee tudominio.com
-```
-
-Config `/etc/cloudflared/config.yml` (o `~/.cloudflared/`):
-
-```yaml
-tunnel: <TUNNEL_ID>
-credentials-file: /home/bfprietoc/.cloudflared/<TUNNEL_ID>.json
-ingress:
-  - hostname: tudominio.com
-    service: http://localhost:80     # mismo Caddy que el acceso Tailscale
-  - service: http_status:404
-```
-
-Servicio systemd de usuario (siguiendo el patrón de `coffee-api.service`):
-
-```ini
-[Service]
-ExecStart=/usr/bin/cloudflared tunnel run coffee
-Restart=always
-```
+- Binario userland `~/.local/bin/cloudflared` (no hay sudo en wake-agent)
+- `cloudflared tunnel login` → cert en `~/.cloudflared/cert.pem`
+- Tunnel `beardtisan` (id `c9340009-88b1-44a2-aa27-e1cfed3b0c90`)
+- `cloudflared tunnel route dns beardtisan beardtisan.com` + `www` —
+  requirió borrar 4 CNAME obsoletos del dashboard primero (`route dns` no
+  edita registros existentes, error 1003)
+- `~/.cloudflared/config.yml`: ingress `beardtisan.com`
+  `beardtisan.com` + `www.beardtisan.com` → `http://localhost:80`, catch-all 404
+- Unidad de usuario `~/.config/systemd/user/coffee-tunnel.service` →
+  `cloudflared tunnel run beardtisan`, `Restart=on-failure`
+- Pitfalls: propagación del registro .com ~2-3 h tras el registro; borrar el
+  tunnel NO borra sus CNAME; `enable --now` no reinicia una unidad ya activa
+  (usar `systemctl --user restart`); el quick tunnel viejo compartía el nombre
+  de unidad `coffee-tunnel`.
 
 ## Después de exponer
 
-- Actualizar `NEXT_PUBLIC_SITE_URL` en `~/coffee/CoffeeProyect-web/.env`
-  al dominio público y redeplegar (skill `deploy`) — afecta metadata/OG y
+- [x] `NEXT_PUBLIC_SITE_URL=https://beardtisan.com` actualizado en el `.env`
+  de wake-agent y redeployado (build `v1.4.0`) — afecta metadata/OG y
   enlaces absolutos.
 - **No descomentar `PUBLIC_BASE_URL`** sin decisión explícita
   (decisión vigente: frontend sigue en HTTP simple por ahora).
-- Verificar: `curl -I https://tudominio.com` → 200, certificado válido,
-  y que `/api/health` responde vía el mismo dominio.
-- Documentar el dominio elegido en `README.md` y `DEPLOY.md`.
+- [x] Verificado (2026-12-14 22:35 UTC): `https://beardtisan.com`
+  `https://beardtisan.com` → 200 con cert válido y `/api/health` responde
+  vía el mismo dominio.
+- [x] Dominio documentado en `README.md`, `DEPLOY.md` y esta skill.
