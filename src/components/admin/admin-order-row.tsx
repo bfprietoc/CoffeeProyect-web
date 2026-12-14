@@ -138,9 +138,16 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
             {itemCount} {itemCount === 1 ? "bolsa" : "bolsas"}
           </p>
         </div>
-        <p className="font-bold tabular-nums">
-          {formatPrice(order.total_cents, order.currency)}
-        </p>
+        <div>
+          <p className="font-bold tabular-nums">
+            {formatPrice(order.total_cents, order.currency)}
+          </p>
+          {order.gateway_fee_cents ? (
+            <p className="text-xs text-muted-foreground">
+              incl. recargo pasarela {formatPrice(order.gateway_fee_cents, order.currency)}
+            </p>
+          ) : null}
+        </div>
         <PaymentBadge status={order.payment_status} />
         {order.payment_channel && (
           <span
