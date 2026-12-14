@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001",
   ),
   title: {
-    default: "Beardtissan — Tostadores de café de especialidad",
-    template: "%s — Beardtissan",
+    default: "Beardtisan — Tostadores de café de especialidad",
+    template: "%s — Beardtisan",
   },
   description:
-    "Beardtissan, tostadores de café de especialidad: orígenes colombianos con trazabilidad, procesos y notas de cata. Compra directo a finca.",
+    "Beardtisan, tostadores de café de especialidad: orígenes colombianos con trazabilidad, procesos y notas de cata. Compra directo a finca.",
   openGraph: {
-    siteName: "Beardtissan",
+    siteName: "Beardtisan",
     locale: "es_CO",
     type: "website",
   },
