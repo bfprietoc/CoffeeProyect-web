@@ -11,6 +11,7 @@ import { useIsAuthenticated, useOrder } from "@/lib/query/orders";
 import { OrderStatusBadge } from "@/components/orders/order-status-badge";
 import { PaymentBadge } from "@/components/orders/payment-badge";
 import { PaymentSection } from "@/components/orders/payment-section";
+import { ManualPaymentSection } from "@/components/orders/manual-payment-section";
 import { CancelOrderButton } from "@/components/orders/cancel-order-button";
 import { LoginPrompt } from "@/components/layout/login-prompt";
 import { Button } from "@/components/ui/button";
@@ -162,7 +163,14 @@ function OrderDetail({ id }: { id: string }) {
         <CancelOrderButton orderId={o.id} status={o.status} />
       </div>
 
-      <PaymentSection order={o} />
+      {/* Canal wompi → sección de pago Wompi; canal manual (o legacy sin
+          canal) → tarjeta de contacto por WhatsApp. Cada una se autodestruye
+          si no aplica (pagado, cancelado, sin configurar). */}
+      {o.payment_channel === "wompi" ? (
+        <PaymentSection order={o} />
+      ) : (
+        <ManualPaymentSection order={o} />
+      )}
     </div>
   );
 }

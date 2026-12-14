@@ -142,6 +142,19 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
           {formatPrice(order.total_cents, order.currency)}
         </p>
         <PaymentBadge status={order.payment_status} />
+        {order.payment_channel && (
+          <span
+            data-testid="payment-channel-badge"
+            title={
+              order.payment_channel === "wompi"
+                ? "Pago en línea vía Wompi"
+                : "Pago coordinado por WhatsApp (admin marca pagada)"
+            }
+            className="border border-foreground/40 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-muted-foreground uppercase"
+          >
+            {order.payment_channel === "wompi" ? "Wompi" : "WhatsApp"}
+          </span>
+        )}
         <OrderStatusBadge status={order.status} />
         {order.tracking_number && (
           <span className="hidden font-mono text-xs text-muted-foreground md:inline">

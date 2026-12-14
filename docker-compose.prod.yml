@@ -29,6 +29,10 @@ services:
         # Pagos Wompi: botón de pago visible en el front (se hornea en el
         # build). Sin valor → 503 PAYMENTS_DISABLED en el backend.
         NEXT_PUBLIC_PAYMENTS_ENABLED: ${NEXT_PUBLIC_PAYMENTS_ENABLED:-}
+        # Canal manual de pago: número WhatsApp (solo dígitos, formato
+        # internacional: 573001234567). Sin valor → el checkout solo ofrece
+        # Wompi (o nada, si los pagos están apagados).
+        NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
     image: coffeeproyect-web
     restart: unless-stopped
     environment:
