@@ -76,6 +76,22 @@ en `http://100.88.121.28` (o el hostname `wake-agent`).
 5. **Reportar al dueño**: versión, servicios, rutas verificadas, y recordatorio
    de que él debe validar visualmente + el flujo de pago manual en `/admin`.
 
+## Backups de la DB
+
+Desde el 2026-12-14 hay un **backup diario automático** en wake-agent
+(`coffee-backup.timer`, 04:00, `scripts/backup-db.sh` → `backups/`,
+retención 7 días) + el backup pre-deploy que hace `deploy.sh`. Antes de
+cualquier operación riesgosta (rollback, migración, restore) verificar
+que el backup del día existe:
+
+```bash
+ssh bfprietoc@wake-agent 'ls -lt ~/coffee/CoffeeProyect-web/backups/ | head -3'
+```
+
+El procedimiento completo de restore (desechable y sobre producción) está
+en `DEPLOY.md` sección "Backups de la DB". Restore sobre producción =
+pérdida de datos recientes → **siempre confirmar con el dueño antes**.
+
 ## Rollback
 
 ```bash
