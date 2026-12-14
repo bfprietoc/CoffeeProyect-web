@@ -24,10 +24,10 @@ Estado de decisiones (resueltas el 2026-12-10 salvo indicación):
 
 ## Fase 0 — Decisiones del dueño (bloqueante de todo)
 
-- [ ] Confirmar compra de dominio `beardtisan.com` (o alternativo) en Cloudflare Registrar
-- [ ] Crear/confirmar cuenta de Cloudflare (la del tunnel) con el DNS del dominio
+- [x] Confirmar compra de dominio `beardtisan.com` (o alternativo) en Cloudflare Registrar — (comprado 14-dic 19:21 UTC; RDAP confirma delegación y propagación ~22:30 UTC)
+- [x] Crear/confirmar cuenta de Cloudflare (la del tunnel) con el DNS del dominio — (cuenta del tunnel; zona beardtisan.com con NS rohin/wally)
 - [ ] Confirmar número de WhatsApp para el canal manual (formato internacional +57…)
-- [ ] Confirmar TTL 24 h para órdenes del canal WhatsApp (fase 5)
+- [x] Confirmar TTL 24 h para órdenes del canal WhatsApp (fase 5) — (implementado y desplegado: ORDER_HOLD_MINUTES_MANUAL=1440 en backend v1.3.0)
 - [ ] Confirmar destino de la copia off-machine (R2 / B2 / laptop)
 - [ ] Confirmar si las Wompi keys de producción son de ambiente real o sandbox
 
@@ -80,13 +80,13 @@ Requiere Fase 1 (origen fijo) y la parte del dueño en Google Auth Platform.
 - [ ] Dueño: Google Auth Platform → **Audience** → publicar app (*In production*)
 - [ ] Dueño: Google Auth Platform → **Clients** → client web → Authorized JavaScript origins:
       `https://beardtisan.com`, `http://100.88.121.28`, `http://localhost:3000`
-- [ ] Verificar que `GOOGLE_CLIENT_ID` (backend) y `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (front) en el
+- [x] Verificar que `GOOGLE_CLIENT_ID` (backend) y `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (front) en el — (verificado 14-dic: mismo client ID en las dos vars de prod y en el bundle)
       `.env` del server son el **mismo** client ID (solo nombres/longitudes, nunca valores)
 - [ ] Prueba end-to-end en producción: login con Google → cuenta nueva se crea → sesión
       persistente → pedido funciona con esa cuenta
 - [ ] Prueba cuenta existente (usuario ya registrado con email/password entra por Google y
       se mergea — cubierto por `e2e/auth-merge.spec.ts`, validar en vivo)
-- [ ] Confirmar scopes pedidos: solo `openid email profile` (no sensibles → sin verificación
+- [x] Confirmar scopes pedidos: solo `openid email profile` (no sensibles → sin verificación — (código pide solo openid email profile — no sensibles)
       de Google ni costo)
 
 ## Fase 4 — Seed de dev local con datos realistas ✅ (2026-12-14, backend PR #15 → `89f4154`)
@@ -171,7 +171,7 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
 - [ ] Rotar `ADMIN_API_KEY` de producción (pendiente de seguridad desde antes — se pegó
       en plaintext una vez): generar nuevo con `openssl rand -hex 32`, actualizar `.env`
       del server, redeploy de api
-- [ ] Parar tunnel de pruebas local (`systemctl --user stop coffee-tunnel` en omarchy-x1)
+- [x] Parar tunnel de pruebas local (`systemctl --user stop coffee-tunnel` en omarchy-x1) — (inactive; disable ejecutado 14-dic)
       si ya no se usa
 
 ---
