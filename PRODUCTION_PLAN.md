@@ -35,21 +35,24 @@ Estado de decisiones (resueltas el 2026-12-10 salvo indicación):
 
 En wake-agent (reemplaza al quick tunnel temporal):
 
-- [ ] Comprar el dominio en Cloudflare Registrar (DNS queda en Cloudflare, plan Free basta)
-- [ ] `cloudflared tunnel login` (URL → abrir en laptop → pegar código)
-- [ ] `cloudflared tunnel create beardtisan` → anotar TUNNEL_ID
-- [ ] `cloudflared tunnel route dns beardtisan beardtisan.com` (+ `www` si se quiere)
-- [ ] Escribir `~/.cloudflared/config.yml` (ingress → `http://localhost:80`, mismo Caddy)
-- [ ] Convertir quick tunnel a permanente: reemplazar `coffee-quicktunnel.service` por
+- [x] Comprar el dominio en Cloudflare Registrar (DNS queda en Cloudflare, plan Free basta)
+- [x] `cloudflared tunnel login` (URL → abrir en laptop → pegar código)
+- [x] `cloudflared tunnel create beardtisan` → anotar TUNNEL_ID
+- [x] `cloudflared tunnel route dns beardtisan beardtisan.com` (+ `www` si se quiere)
+- [x] Escribir `~/.cloudflared/config.yml` (ingress → `http://localhost:80`, mismo Caddy)
+- [x] Convertir quick tunnel a permanente: reemplazar `coffee-quicktunnel.service` por
       `coffee-tunnel.service` (named tunnel, `cloudflared tunnel run beardtisan`), habilitar
-- [ ] Verificar: `curl -I https://beardtisan.com` → 200 + cert válido; rutas `/`, `/coffees`,
+- [x] Verificar: `curl -I https://beardtisan.com` → 200 + cert válido; rutas `/`, `/coffees`,
       `/login`, `/api/health` en 200
-- [ ] Apagar y deshabilitar `coffee-quicktunnel` (queda documentado el rollback)
-- [ ] Actualizar `NEXT_PUBLIC_SITE_URL=https://beardtisan.com` en `.env` del server + redeploy
+- [x] Apagar y deshabilitar `coffee-quicktunnel` (queda documentado el rollback)
+- [x] Actualizar `NEXT_PUBLIC_SITE_URL=https://beardtisan.com` en `.env` del server + redeploy
       de web (metadata/OG usan esta URL)
 - [ ] Actualizar docs: `DEPLOY.md`, `README.md`, skill `expose-public` (marcar camino B como
       ejecutado)
 
+- [x] Nota de cierre (14-dic 22:35 UTC): `https://beardtisan.com` y `www` → 200 con
+      cert válido (ssl_verify 0); `/privacy` 200; `/api/health` ok. Tunnel `beardtisan`
+      (`c9340009`) con 3 conectores; quick tunnel disabled.
 ## Fase 2 — Backups y snapshots de la data productiva
 
 Antes de abrir pagos y Google a tráfico real. Órdenes de clientes = data que
@@ -151,8 +154,9 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
       web+api, migración 011 aplicada sola al arrancar la api (`payment_channel`
       con CHECK confirmado en producción), prune de 3.3 GB
 - [ ] Checklist post-deploy en producción:
-  - [ ] `https://beardtisan.com` carga con cert válido y marca Beardtisan
-        (bloqueado por propagación del registro .com; tunnel nombrado ya conectado)
+  - [x] `https://beardtisan.com` carga con cert válido y marca Beardtisan
+        (verificado 14-dic 22:35 UTC: cert válido, title Beardtisan,
+        `/privacy` y `api/health` ok — ver Fase 1)
   - [x] Catálogo, detalle, carrito y checkout operativos (rutas 200 post-deploy:
         `/` `/coffees` `/checkout` `/privacy` `/login` `/admin` + `api/health`;
         title = "Beardtisan — Tostadores de café de especialidad")
