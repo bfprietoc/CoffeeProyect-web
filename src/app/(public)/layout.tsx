@@ -42,7 +42,12 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
 
       <footer className="relative z-[1] border-t-[2.5px] border-foreground bg-background py-8">
         <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 text-xs font-bold uppercase sm:grid-cols-3">
-          <span>© 2026 Beardtisan</span>
+          <span>
+            © 2026 Beardtisan{" "}
+            <Link href="/privacy" className="underline">
+              Privacidad
+            </Link>
+          </span>
           <span className="text-muted-foreground">
             Cafés de especialidad, directo de la finca
           </span>
