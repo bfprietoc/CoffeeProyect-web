@@ -8,8 +8,18 @@ import type { ValidationResult } from "@/lib/types";
  * disponible por ítem y total. Cuando `can_checkout` es false el backend
  * ya no deja crear la orden (422), así que se muestra el aviso y el total
  * solo cuenta los ítems disponibles.
+ *
+ * `gatewayFeeCents` (estimación del backend) activa el desglose
+ * subtotal + recargo de pasarela + total a pagar; sin él (o con 0) se
+ * muestra el total pelado como antes.
  */
-export function ValidationSummary({ result }: { result: ValidationResult }) {
+export function ValidationSummary({
+  result,
+  gatewayFeeCents = 0,
+}: {
+  result: ValidationResult;
+  gatewayFeeCents?: number;
+}) {
   return (
     <section className="border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
       <h2 className="font-display text-2xl uppercase">Disponibilidad y total</h2>
@@ -45,14 +55,35 @@ export function ValidationSummary({ result }: { result: ValidationResult }) {
         </div>
       )}
 
-      <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-foreground/30 pt-3">
-        <p className="text-sm text-muted-foreground">
-          {result.can_checkout ? "Total" : "Total de ítems disponibles"}
-        </p>
-        <p className="font-display text-2xl tabular-nums">
-          {formatPrice(result.total_cents, result.currency)}
-        </p>
-      </div>
+      {gatewayFeeCents > 0 ? (
+        <div className="mt-4 flex flex-col gap-1.5 border-t-2 border-dashed border-foreground/30 pt-3">
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">Subtotal (precio de catálogo)</p>
+            <p className="tabular-nums">{formatPrice(result.total_cents, result.currency)}</p>
+          </div>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">Recargo de pasarela (Wompi)</p>
+            <p data-testid="gateway-fee-line" className="tabular-nums">
+              +{formatPrice(gatewayFeeCents, result.currency)}
+            </p>
+          </div>
+          <div className="flex items-center justify-between border-t-2 border-dashed border-foreground/30 pt-2">
+            <p className="text-sm text-muted-foreground">Total a pagar</p>
+            <p className="font-display text-2xl tabular-nums">
+              {formatPrice(result.total_cents + gatewayFeeCents, result.currency)}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-foreground/30 pt-3">
+          <p className="text-sm text-muted-foreground">
+            {result.can_checkout ? "Total" : "Total de ítems disponibles"}
+          </p>
+          <p className="font-display text-2xl tabular-nums">
+            {formatPrice(result.total_cents, result.currency)}
+          </p>
+        </div>
+      )}
     </section>
   );
 }

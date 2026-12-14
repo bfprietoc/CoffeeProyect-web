@@ -137,11 +137,29 @@ function OrderDetail({ id }: { id: string }) {
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex items-center justify-between border-t-2 border-dashed border-foreground/30 pt-3">
-          <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Total</p>
-          <p data-testid="order-total" className="font-display text-2xl tabular-nums">
-            {formatPrice(o.total_cents, o.currency)}
-          </p>
+        <div className="mt-3 flex flex-col gap-1.5 border-t-2 border-dashed border-foreground/30 pt-3">
+          {o.gateway_fee_cents ? (
+            <>
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Subtotal (catálogo)</p>
+                <p className="tabular-nums">
+                  {formatPrice(o.total_cents - o.gateway_fee_cents, o.currency)}
+                </p>
+              </div>
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Recargo de pasarela</p>
+                <p data-testid="order-gateway-fee" className="tabular-nums">
+                  +{formatPrice(o.gateway_fee_cents, o.currency)}
+                </p>
+              </div>
+            </>
+          ) : null}
+          <div className="flex items-center justify-between">
+            <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Total</p>
+            <p data-testid="order-total" className="font-display text-2xl tabular-nums">
+              {formatPrice(o.total_cents, o.currency)}
+            </p>
+          </div>
         </div>
       </section>
 

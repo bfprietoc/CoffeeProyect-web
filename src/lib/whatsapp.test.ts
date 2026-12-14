@@ -51,5 +51,8 @@ describe("whatsapp", () => {
     expect(text).toContain("d0000000");
     expect(text).toContain("Huila Natural Caturra");
     expect(text).toContain("2×");
+    // El mensaje deja claro que este canal no lleva recargo de pasarela.
+    expect(text).toContain("transferencia");
+    expect(text).toContain("sin recargo de pasarela");
   });
 });

@@ -32,6 +32,7 @@ export function buildWhatsAppOrderLink(order: Order): string {
   const text =
     `Hola Beardtisan 👋 Quiero coordinar el pago de mi pedido ` +
     `${order.id.slice(0, 8)} (${formatPrice(order.total_cents, order.currency)}): ` +
-    `${items}. ¿Me pasan los datos?`;
+    `${items}. Prefiero pagar por transferencia, Nequi o Bre-B directo, ` +
+    `sin recargo de pasarela. ¿Me pasan los datos?`;
   return `https://wa.me/${whatsappNumber()}?text=${encodeURIComponent(text)}`;
 }

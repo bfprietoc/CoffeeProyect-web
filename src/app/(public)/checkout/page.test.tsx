@@ -170,4 +170,36 @@ describe("CheckoutPage", () => {
       /no tienen stock suficiente/i,
     );
   });
+
+  it("con pagos activados desglosa el recargo y manda el canal wompi", async () => {
+    vi.stubEnv("NEXT_PUBLIC_PAYMENTS_ENABLED", "true");
+    setTokens("a1", "r1");
+    vi.mocked(getCart).mockResolvedValue(cart);
+    vi.mocked(listAddresses).mockResolvedValue(addresses);
+    vi.mocked(validateCheckout).mockResolvedValue({
+      ...validation,
+      gateway_fee_cents: 2500000,
+    });
+    vi.mocked(placeOrder).mockResolvedValue(order);
+    const user = userEvent.setup();
+    renderWithQueryClient(<CheckoutPage />);
+
+    expect(await screen.findByTestId("payment-channel-selector")).toBeInTheDocument();
+    // Desglose transparente: subtotal + recargo + total a pagar (llega con la validación).
+    expect(await screen.findByText(/subtotal \(precio de catálogo\)/i)).toBeInTheDocument();
+    expect(screen.getByTestId("gateway-fee-line")).toBeInTheDocument();
+    expect(screen.getByText(/total a pagar/i)).toBeInTheDocument();
+    // 8.500.000 + 2.500.000 = 11.000.000 → $ 110.000
+    expect(screen.getByText(/110\.000/)).toBeInTheDocument();
+    // La explicación del recargo y la salida sin recargo.
+    expect(screen.getByText(/no hay recargo/i)).toBeInTheDocument();
+
+    // Canal por defecto = wompi (primer canal disponible).
+    await user.click(screen.getByRole("button", { name: /confirmar pedido/i }));
+    expect(placeOrder).toHaveBeenCalledWith({
+      address_id: "a1",
+      payment_channel: "wompi",
+    });
+    vi.unstubAllEnvs();
+  });
 });
