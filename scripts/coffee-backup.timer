@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer del backup diario de la DB (04:00, con catch-up si la máquina estaba apagada)
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
