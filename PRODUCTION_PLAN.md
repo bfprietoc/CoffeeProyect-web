@@ -79,17 +79,23 @@ Requiere Fase 1 (origen fijo) y la parte del dueño en Google Auth Platform.
 - [ ] Confirmar scopes pedidos: solo `openid email profile` (no sensibles → sin verificación
       de Google ni costo)
 
-## Fase 4 — Seed de dev local con datos realistas
+## Fase 4 — Seed de dev local con datos realistas ✅ (2026-12-14, backend PR #15 → `89f4154`)
 
 Independiente de las fases 1-3; se puede hacer en cualquier momento.
 
-- [ ] Script `seed_dev` (SQL o Go) que agregue usuarios de prueba + órdenes en TODOS los
+- [x] Script `seed_dev` que agregue usuarios de prueba + órdenes en TODOS los
       estados: `pending`, `confirmed`, `processing`, `paid`, `cancelled`
-- [ ] Datos falsos pero realistas (nombres inventados, direcciones bobicanas, montos del
-      catálogo real); claramente marcados como demo (emails `@demo.local`)
-- [ ] Documentar cómo poblar/limpiar la BD local (`MANUAL_GUIDE.md` o README de dev)
-- [ ] Verificar que el seed de producción (`migrations/seed.sql`, 5 lotes reales) NO se pisa
-- [ ] **Nunca** correr seed_dev contra wake-agent (dejar advertencia en el script)
+      → `migrations/seed_dev.sql` (backend): 3 usuarios + 3 direcciones +
+      7 órdenes cubriendo confirmed+pending, confirmed+paid, processing+paid,
+      shipped+paid, delivered+paid, cancelled, confirmed+failed
+- [x] Datos falsos pero realistas; claramente marcados como demo
+      → emails `@demo.local`, password `demo1234`, IDs fijos `d0000000-*`
+- [x] Documentar cómo poblar/limpiar la BD local
+      → README del backend sección 5b + `migrations/seed_dev_cleanup.sql`
+- [x] Verificar que el seed de producción (`migrations/seed.sql`, 5 lotes reales) NO se pisa
+      → cleanup solo borra prefijo `d0000000-*`; verificado contra postgres 16
+      desechable (migraciones → seed → seed_dev → cleanup → re-seed → cleanup)
+- [x] **Nunca** correr seed_dev contra wake-agent (advertencia en el script y el README)
 
 ## Fase 5 — Wompi ON + checkout con dos canales
 
