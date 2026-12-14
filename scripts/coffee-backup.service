@@ -1,0 +1,7 @@
+[Unit]
+Description=CoffeeProyect — backup diario de la DB (pg_dump + retención 7d)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/coffee/CoffeeProyect-web
+ExecStart=%h/coffee/CoffeeProyect-web/scripts/backup-db.sh
