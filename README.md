@@ -29,9 +29,10 @@ subtotal + recargo + total en checkout, orden y admin). Botones admin
 **Backups:** `pg_dump` diario (timer 04:00, retención 7 días) en wake-agent,
 restore probado; copia off-machine pendiente de decisión.
 
-**Pendiente del dueño:** credenciales de Wompi producción + publicar el OAuth
-de Google (Branding/origins) — está en [SETUP_GUIDE.md](./SETUP_GUIDE.md).
-Para probar en sandbox ver [MANUAL_GUIDE.md §4](./MANUAL_GUIDE.md).
+**Pendiente del dueño:** credenciales de Wompi producción — está en
+[SETUP_GUIDE.md](./SETUP_GUIDE.md). Login con Google ✅ publicado y probado en
+producción (2026-12-14, dos cuentas). Para probar en sandbox ver
+[MANUAL_GUIDE.md §4](./MANUAL_GUIDE.md).
 
 **¿Querés activar login con Google y pagos Wompi?** →
 [SETUP_GUIDE.md](./SETUP_GUIDE.md) (guía operativa unificada: checklist de
