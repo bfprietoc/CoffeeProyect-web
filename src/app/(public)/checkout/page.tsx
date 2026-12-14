@@ -11,6 +11,29 @@ import { AddressSelector } from "@/components/checkout/address-selector";
 import { ValidationSummary } from "@/components/checkout/validation-summary";
 import { LoginPrompt } from "@/components/layout/login-prompt";
 import { Button } from "@/components/ui/button";
+import { paymentsEnabled } from "@/lib/payments";
+import { whatsappConfigured } from "@/lib/whatsapp";
+import type { PaymentChannel } from "@/lib/types";
+
+/** Opciones de pago disponibles según la configuración del build. */
+function availableChannels(): { id: PaymentChannel; label: string; hint: string }[] {
+  const channels: { id: PaymentChannel; label: string; hint: string }[] = [];
+  if (paymentsEnabled()) {
+    channels.push({
+      id: "wompi",
+      label: "Pagar ahora",
+      hint: "Tarjeta, PSE o Nequi — Wompi",
+    });
+  }
+  if (whatsappConfigured()) {
+    channels.push({
+      id: "manual_whatsapp",
+      label: "Hablar con el tostador",
+      hint: "Coordinamos el pago por WhatsApp (24 h de margen)",
+    });
+  }
+  return channels;
+}
 
 /** Mapea los errores de POST /orders a mensajes accionables (ver checkout_handler.go). */
 function placeOrderErrorMessage(err: unknown): string {
@@ -93,11 +116,24 @@ function CheckoutFlow() {
   const canConfirm =
     effectiveSelectedId !== null && validation.data?.can_checkout === true && !placeOrder.isPending;
 
+  // Selector de canal de pago: solo si hay al menos una opción configurada.
+  // Sin opciones, el comportamiento es el anterior (backend defaults a manual).
+  const channels = availableChannels();
+  const [channel, setChannel] = useState<PaymentChannel | null>(
+    channels[0]?.id ?? null
+  );
+
   function handleConfirm() {
     if (!effectiveSelectedId) return;
-    placeOrder.mutate({ address_id: effectiveSelectedId }, {
-      onSuccess: (order) => router.push(`/orders/${order.id}`),
-    });
+    placeOrder.mutate(
+      {
+        address_id: effectiveSelectedId,
+        ...(channel ? { payment_channel: channel } : {}),
+      },
+      {
+        onSuccess: (order) => router.push(`/orders/${order.id}`),
+      }
+    );
   }
 
   return (
@@ -139,6 +175,37 @@ function CheckoutFlow() {
           <p role="alert" className="border-[2.5px] border-destructive bg-destructive/5 p-3 text-sm font-bold text-destructive">
             {placeOrderErrorMessage(placeOrder.error)}
           </p>
+        )}
+
+        {channels.length > 0 && (
+          <fieldset data-testid="payment-channel-selector" className="border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+            <legend className="px-1 font-display text-xl uppercase">¿Cómo quieres pagar?</legend>
+            <div className="mt-2 flex flex-col gap-2">
+              {channels.map((c) => (
+                <label
+                  key={c.id}
+                  className={`flex cursor-pointer items-start gap-3 border-[2.5px] p-3 transition-colors ${
+                    channel === c.id
+                      ? "border-foreground bg-zine-green/10"
+                      : "border-foreground/30 hover:border-foreground"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="payment-channel"
+                    value={c.id}
+                    checked={channel === c.id}
+                    onChange={() => setChannel(c.id)}
+                    className="mt-1 accent-zine-green"
+                  />
+                  <span>
+                    <span className="block font-bold uppercase">{c.label}</span>
+                    <span className="block text-sm text-muted-foreground">{c.hint}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">

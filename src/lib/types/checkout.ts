@@ -18,4 +18,9 @@ export interface ValidationResult {
 /** Body de POST /orders. */
 export interface PlaceOrderRequest {
   address_id: string;
+  /**
+   * Canal de pago elegido en el checkout. Opcional: el backend defaults a
+   * "manual_whatsapp" (TTL 24 h) si se omite.
+   */
+  payment_channel?: import("./order").PaymentChannel;
 }

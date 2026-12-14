@@ -1,0 +1,55 @@
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { buildWhatsAppOrderLink, whatsappConfigured, whatsappNumber } from "@/lib/whatsapp";
+import type { Order } from "@/lib/types";
+
+const order: Order = {
+  id: "d0000000-0000-0000-0000-0000000000c1",
+  user_id: "u1",
+  items: [
+    {
+      id: "i1",
+      coffee_id: "c1",
+      coffee_name: "Huila Natural Caturra",
+      quantity: 2,
+      unit_price_cents: 5500000,
+      subtotal_cents: 11000000,
+    },
+  ],
+  shipping_street: "St",
+  shipping_city: "Medellín",
+  shipping_department: "Antioquia",
+  shipping_country: "CO",
+  total_cents: 11000000,
+  currency: "COP",
+  status: "confirmed",
+  payment_status: "pending",
+  created_at: "2026-12-14T00:00:00Z",
+  updated_at: "2026-12-14T00:00:00Z",
+};
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+describe("whatsapp", () => {
+  it("sin número configurado no hay canal manual", () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "");
+    expect(whatsappConfigured()).toBe(false);
+    expect(whatsappNumber()).toBe("");
+  });
+
+  it("con número configurado el canal manual existe", () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "573001234567");
+    expect(whatsappConfigured()).toBe(true);
+  });
+
+  it("arma el link wa.me con el resumen del pedido codificado", () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "573001234567");
+    const link = buildWhatsAppOrderLink(order);
+    expect(link.startsWith("https://wa.me/573001234567?text=")).toBe(true);
+    const text = decodeURIComponent(link.split("text=")[1]);
+    expect(text).toContain("d0000000");
+    expect(text).toContain("Huila Natural Caturra");
+    expect(text).toContain("2×");
+  });
+});
