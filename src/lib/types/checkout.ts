@@ -11,6 +11,11 @@ export interface ValidationItem {
 export interface ValidationResult {
   items: ValidationItem[];
   total_cents: number;
+  /**
+   * Estimación del recargo de pasarela si el cliente paga por wompi
+   (lo fija el backend; el desglose solo se muestra con ese canal elegido).
+   */
+  gateway_fee_cents?: number;
   currency: string;
   can_checkout: boolean;
 }
