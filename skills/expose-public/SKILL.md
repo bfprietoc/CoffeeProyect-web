@@ -28,7 +28,7 @@ ngrok queda como opción de prueba rápida (URL temporal sin cuenta).
 
 - Dominio comprado (para Cloudflare permanente): registrar en Cloudflare
   Registrar y dejar el DNS ahí. El plan Free alcanza.
-- **Decisión de marca para el dominio** (el nombre ya es Beardtissan —
+- **Decisión de marca para el dominio** (el nombre ya es Beardtisan —
   verificar disponibilidad del dominio antes de comprar).
 - Confirmar con el dueño qué se expone: solo el sitio público, o también
   `/admin` (hoy `/admin` depende del secret `ADMIN_API_KEY`; exponerlo
