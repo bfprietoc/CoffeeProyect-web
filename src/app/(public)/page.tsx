@@ -20,7 +20,7 @@ export default async function HomePage() {
           </p>
           <h1 className="mt-4 max-w-[16ch] font-display text-5xl leading-[0.95] tracking-tight uppercase md:text-7xl lg:text-[5.5rem]">
             <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">
-              Beardtissan
+              Beardtisan
             </span>
             <br />
             tostadores
@@ -53,7 +53,7 @@ export default async function HomePage() {
 
       {/* Marquesina de la casa */}
       <Marquee className="-mx-4">
-        {["Beardtissan", "★", "Tostadores de café de especialidad", "★", "Tostado bajo pedido", "★", "Pago PSE", "★", "Envíos a toda Colombia", "★"].map(
+        {["Beardtisan", "★", "Tostadores de café de especialidad", "★", "Tostado bajo pedido", "★", "Pago PSE", "★", "Envíos a toda Colombia", "★"].map(
           (t, i) => (
             <span
               key={i}

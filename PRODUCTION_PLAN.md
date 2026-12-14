@@ -1,4 +1,4 @@
-# Plan de producción final — Beardtissan
+# Plan de producción final — Beardtisan
 
 > Objetivo: pasar de "app en Tailscale con un quick tunnel temporal" a
 > **producción real**: dominio propio con HTTPS, login de Google completo,
@@ -13,7 +13,7 @@ Estado de decisiones (resueltas el 2026-12-10 salvo indicación):
 
 | Decisión | Valor propuesto | Estado |
 |---|---|---|
-| Dominio | `beardtissan.com` (~$11/año, Cloudflare Registrar a costo; `.com` y `.co` verificados DISPONIBLES vía RDAP) | ⏳ esperar OK del dueño |
+| Dominio | `beardtisan.com` (~$11/año, Cloudflare Registrar a costo; `.com` y `.co` verificados DISPONIBLES vía RDAP) | ⏳ esperar OK del dueño |
 | Proveedor túnel | Cloudflare Tunnel **con nombre** (dominio fijo) | ✅ decidido |
 | Canal manual de pago | Link `wa.me` con texto prellenado (sin API, sin costo) | ✅ decidido |
 | TTL órdenes manuales | 24 h (campo `payment_channel` en la orden; el sweeper usa TTL por canal) | ⏳ confirmar |
@@ -24,7 +24,7 @@ Estado de decisiones (resueltas el 2026-12-10 salvo indicación):
 
 ## Fase 0 — Decisiones del dueño (bloqueante de todo)
 
-- [ ] Confirmar compra de dominio `beardtissan.com` (o alternativo) en Cloudflare Registrar
+- [ ] Confirmar compra de dominio `beardtisan.com` (o alternativo) en Cloudflare Registrar
 - [ ] Crear/confirmar cuenta de Cloudflare (la del tunnel) con el DNS del dominio
 - [ ] Confirmar número de WhatsApp para el canal manual (formato internacional +57…)
 - [ ] Confirmar TTL 24 h para órdenes del canal WhatsApp (fase 5)
@@ -37,15 +37,15 @@ En wake-agent (reemplaza al quick tunnel temporal):
 
 - [ ] Comprar el dominio en Cloudflare Registrar (DNS queda en Cloudflare, plan Free basta)
 - [ ] `cloudflared tunnel login` (URL → abrir en laptop → pegar código)
-- [ ] `cloudflared tunnel create beardtissan` → anotar TUNNEL_ID
-- [ ] `cloudflared tunnel route dns beardtissan beardtissan.com` (+ `www` si se quiere)
+- [ ] `cloudflared tunnel create beardtisan` → anotar TUNNEL_ID
+- [ ] `cloudflared tunnel route dns beardtisan beardtisan.com` (+ `www` si se quiere)
 - [ ] Escribir `~/.cloudflared/config.yml` (ingress → `http://localhost:80`, mismo Caddy)
 - [ ] Convertir quick tunnel a permanente: reemplazar `coffee-quicktunnel.service` por
-      `coffee-tunnel.service` (named tunnel, `cloudflared tunnel run beardtissan`), habilitar
-- [ ] Verificar: `curl -I https://beardtissan.com` → 200 + cert válido; rutas `/`, `/coffees`,
+      `coffee-tunnel.service` (named tunnel, `cloudflared tunnel run beardtisan`), habilitar
+- [ ] Verificar: `curl -I https://beardtisan.com` → 200 + cert válido; rutas `/`, `/coffees`,
       `/login`, `/api/health` en 200
 - [ ] Apagar y deshabilitar `coffee-quicktunnel` (queda documentado el rollback)
-- [ ] Actualizar `NEXT_PUBLIC_SITE_URL=https://beardtissan.com` en `.env` del server + redeploy
+- [ ] Actualizar `NEXT_PUBLIC_SITE_URL=https://beardtisan.com` en `.env` del server + redeploy
       de web (metadata/OG usan esta URL)
 - [ ] Actualizar docs: `DEPLOY.md`, `README.md`, skill `expose-public` (marcar camino B como
       ejecutado)
@@ -69,7 +69,7 @@ Requiere Fase 1 (origen fijo) y la parte del dueño en Google Auth Platform.
 
 - [ ] Dueño: Google Auth Platform → **Audience** → publicar app (*In production*)
 - [ ] Dueño: Google Auth Platform → **Clients** → client web → Authorized JavaScript origins:
-      `https://beardtissan.com`, `http://100.88.121.28`, `http://localhost:3000`
+      `https://beardtisan.com`, `http://100.88.121.28`, `http://localhost:3000`
 - [ ] Verificar que `GOOGLE_CLIENT_ID` (backend) y `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (front) en el
       `.env` del server son el **mismo** client ID (solo nombres/longitudes, nunca valores)
 - [ ] Prueba end-to-end en producción: login con Google → cuenta nueva se crea → sesión
@@ -114,7 +114,7 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
 
 ### 5c. Producción (dinero real — con cuidado)
 - [ ] Verificar ambiente de las Wompi keys (sandbox vs prod) — preguntar/confirmar al dueño
-- [ ] Webhook: registrar en dashboard Wompi `https://beardtissan.com/api/webhooks/wompi`
+- [ ] Webhook: registrar en dashboard Wompi `https://beardtisan.com/api/webhooks/wompi`
       (o la ruta exacta del handler) con el event secret del `.env`
 - [ ] Encender flags: `NEXT_PUBLIC_PAYMENTS_ENABLED=true` (+ keys si faltan) → redeploy
 - [ ] **Prueba con monto mínimo real** ($1.000–$5.000) end-to-end: checkout → pago →
@@ -128,7 +128,7 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
 - [ ] Releases web (y backend si 5a mergeó después): PR → develop → main → tags
 - [ ] Deploy a wake-agent siguiendo skill `deploy`
 - [ ] Checklist post-deploy en producción:
-  - [ ] `https://beardtissan.com` carga con cert válido y marca Beardtissan
+  - [ ] `https://beardtisan.com` carga con cert válido y marca Beardtisan
   - [ ] Catálogo, detalle, carrito y checkout operativos
   - [ ] Login Google (cuenta nueva + existente)
   - [ ] Pedido de prueba por Wompi (o verificación del webhook si ya se probó en 5c)
