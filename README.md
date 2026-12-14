@@ -4,7 +4,7 @@ Frontend de [CoffeeProyect](https://github.com/bfprietoc/CoffeeProyect) — tien
 
 ## Estado
 
-**En producción (2026-12-14):** web `v1.4.0` + backend `v1.3.0` en `main`,
+**En producción (2026-12-14):** web `v1.5.0` + backend `v1.4.0` en `main`,
 desplegados en wake-agent. Público en **`https://beardtisan.com`** (Cloudflare
 Tunnel nombrado, unidad `coffee-tunnel`) + acceso privado por Tailscale
 (`http://100.88.121.28`). Marca: **Beardtisan**.
@@ -16,18 +16,22 @@ exactos, fuentes Anton/Karla/Caveat/Space Mono vía `next/font`, primitives
 curva de tueste scrollytelling en el hero. Detalle:
 [MURAL_DESIGN_PLAN.md](./MURAL_DESIGN_PLAN.md).
 
-**Pagos:** Wompi integrado pero **apagado** (`NEXT_PUBLIC_PAYMENTS_ENABLED=false`);
-checkout con selector de canal (Wompi / WhatsApp) gated por env; el canal
-manual espera el número de WhatsApp. Botones admin «Marcar pagada» /
-«Cancelar pedido» activos; sweeper con TTL por canal (wompi 120 min /
-manual 24 h). Plan: [PRODUCTION_PLAN.md](./PRODUCTION_PLAN.md) (Fase 5).
+**Pagos:** dos canales en checkout gated por env — **Wompi** (sandbox
+`pub_test_…` activo en producción; producción real pendiente de KYC) y
+**WhatsApp manual** (número configurado, mensaje prellenado, sin recargo).
+El canal wompi suma el **recargo de pasarela** (gross-up de la comisión de
+Wompi, calculado server-side y guardado en la orden; desglose
+subtotal + recargo + total en checkout, orden y admin). Botones admin
+«Marcar pagada» / «Cancelar pedido» activos; sweeper con TTL por canal
+(wompi 120 min / manual 24 h). Plan:
+[PRODUCTION_PLAN.md](./PRODUCTION_PLAN.md) (Fase 5).
 
 **Backups:** `pg_dump` diario (timer 04:00, retención 7 días) en wake-agent,
 restore probado; copia off-machine pendiente de decisión.
 
-**Pendiente del dueño:** activar el pago con credenciales de producción —
-está en [SETUP_GUIDE.md](./SETUP_GUIDE.md). Para probar en sandbox ver
-[MANUAL_GUIDE.md §4](./MANUAL_GUIDE.md).
+**Pendiente del dueño:** credenciales de Wompi producción + publicar el OAuth
+de Google (Branding/origins) — está en [SETUP_GUIDE.md](./SETUP_GUIDE.md).
+Para probar en sandbox ver [MANUAL_GUIDE.md §4](./MANUAL_GUIDE.md).
 
 **¿Querés activar login con Google y pagos Wompi?** →
 [SETUP_GUIDE.md](./SETUP_GUIDE.md) (guía operativa unificada: checklist de
@@ -69,5 +73,5 @@ front.
 ## Despliegue
 
 Docker + Caddy (reverse proxy) + Tailscale serve — ver
-[DEPLOY.md](./DEPLOY.md). Release actual desplegado: `v1.4.0` (wake-agent,
+[DEPLOY.md](./DEPLOY.md). Release actual desplegado: `v1.5.0` (wake-agent,
 `https://beardtisan.com` + Tailscale).
