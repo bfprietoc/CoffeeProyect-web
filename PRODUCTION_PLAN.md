@@ -1,0 +1,164 @@
+# Plan de producción final — Beardtissan
+
+> Objetivo: pasar de "app en Tailscale con un quick tunnel temporal" a
+> **producción real**: dominio propio con HTTPS, login de Google completo,
+> pagos Wompi + canal manual por WhatsApp, backups con snapshots de la data
+> productiva, y dev local con datos realistas.
+>
+> Regla del juego: **una fase a la vez, commit al cierre de cada una, y las
+> fases que tocan dinero/datos no avanzan sin verificación explícita del
+> dueño**. Marcar los checks conforme se completes.
+
+Estado de decisiones (resueltas el 2026-12-10 salvo indicación):
+
+| Decisión | Valor propuesto | Estado |
+|---|---|---|
+| Dominio | `beardtissan.com` (~$11/año, Cloudflare Registrar a costo; `.com` y `.co` verificados DISPONIBLES vía RDAP) | ⏳ esperar OK del dueño |
+| Proveedor túnel | Cloudflare Tunnel **con nombre** (dominio fijo) | ✅ decidido |
+| Canal manual de pago | Link `wa.me` con texto prellenado (sin API, sin costo) | ✅ decidido |
+| TTL órdenes manuales | 24 h (campo `payment_channel` en la orden; el sweeper usa TTL por canal) | ⏳ confirmar |
+| Copia off-machine | Cloudflare R2 (10 GB gratis) — alternativa B2 o rsync a laptop | ⏳ confirmar |
+| Wompi | Keys actuales del `.env` de wake-agent (verificar si son prod o sandbox antes de cobrar real) | ⏳ verificar |
+
+---
+
+## Fase 0 — Decisiones del dueño (bloqueante de todo)
+
+- [ ] Confirmar compra de dominio `beardtissan.com` (o alternativo) en Cloudflare Registrar
+- [ ] Crear/confirmar cuenta de Cloudflare (la del tunnel) con el DNS del dominio
+- [ ] Confirmar número de WhatsApp para el canal manual (formato internacional +57…)
+- [ ] Confirmar TTL 24 h para órdenes del canal WhatsApp (fase 5)
+- [ ] Confirmar destino de la copia off-machine (R2 / B2 / laptop)
+- [ ] Confirmar si las Wompi keys de producción son de ambiente real o sandbox
+
+## Fase 1 — Dominio + tunnel con nombre (desbloquea Google, Wompi y SEO)
+
+En wake-agent (reemplaza al quick tunnel temporal):
+
+- [ ] Comprar el dominio en Cloudflare Registrar (DNS queda en Cloudflare, plan Free basta)
+- [ ] `cloudflared tunnel login` (URL → abrir en laptop → pegar código)
+- [ ] `cloudflared tunnel create beardtissan` → anotar TUNNEL_ID
+- [ ] `cloudflared tunnel route dns beardtissan beardtissan.com` (+ `www` si se quiere)
+- [ ] Escribir `~/.cloudflared/config.yml` (ingress → `http://localhost:80`, mismo Caddy)
+- [ ] Convertir quick tunnel a permanente: reemplazar `coffee-quicktunnel.service` por
+      `coffee-tunnel.service` (named tunnel, `cloudflared tunnel run beardtissan`), habilitar
+- [ ] Verificar: `curl -I https://beardtissan.com` → 200 + cert válido; rutas `/`, `/coffees`,
+      `/login`, `/api/health` en 200
+- [ ] Apagar y deshabilitar `coffee-quicktunnel` (queda documentado el rollback)
+- [ ] Actualizar `NEXT_PUBLIC_SITE_URL=https://beardtissan.com` en `.env` del server + redeploy
+      de web (metadata/OG usan esta URL)
+- [ ] Actualizar docs: `DEPLOY.md`, `README.md`, skill `expose-public` (marcar camino B como
+      ejecutado)
+
+## Fase 2 — Backups y snapshots de la data productiva
+
+Antes de abrir pagos y Google a tráfico real. Órdenes de clientes = data que
+no se puede perder (homelab, un solo disco).
+
+- [ ] Backup diario automático en wake-agent: timer systemd (`coffee-backup.timer`, 04:00) →
+      `pg_dump` → `backups/coffeedb-<fecha>.sql.gz`, retención 7 días (limpieza en el mismo script)
+- [ ] Copia off-machine semanal (R2 vía `rclone` o rsync a laptop — según decisión)
+- [ ] **Restore de prueba**: restaurar un backup en un postgres desechable (contenedor
+      temporal) y verificar conteo de órdenes/usuarios — un backup sin probar no es backup
+- [ ] Documentar procedimiento de restore en `DEPLOY.md` y skill `deploy`
+- [ ] Verificar que `deploy.sh` sigue haciendo su backup pre-deploy (no pisar esta capa)
+
+## Fase 3 — Login de Google completo
+
+Requiere Fase 1 (origen fijo) y la parte del dueño en Google Auth Platform.
+
+- [ ] Dueño: Google Auth Platform → **Audience** → publicar app (*In production*)
+- [ ] Dueño: Google Auth Platform → **Clients** → client web → Authorized JavaScript origins:
+      `https://beardtissan.com`, `http://100.88.121.28`, `http://localhost:3000`
+- [ ] Verificar que `GOOGLE_CLIENT_ID` (backend) y `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (front) en el
+      `.env` del server son el **mismo** client ID (solo nombres/longitudes, nunca valores)
+- [ ] Prueba end-to-end en producción: login con Google → cuenta nueva se crea → sesión
+      persistente → pedido funciona con esa cuenta
+- [ ] Prueba cuenta existente (usuario ya registrado con email/password entra por Google y
+      se mergea — cubierto por `e2e/auth-merge.spec.ts`, validar en vivo)
+- [ ] Confirmar scopes pedidos: solo `openid email profile` (no sensibles → sin verificación
+      de Google ni costo)
+
+## Fase 4 — Seed de dev local con datos realistas
+
+Independiente de las fases 1-3; se puede hacer en cualquier momento.
+
+- [ ] Script `seed_dev` (SQL o Go) que agregue usuarios de prueba + órdenes en TODOS los
+      estados: `pending`, `confirmed`, `processing`, `paid`, `cancelled`
+- [ ] Datos falsos pero realistas (nombres inventados, direcciones bobicanas, montos del
+      catálogo real); claramente marcados como demo (emails `@demo.local`)
+- [ ] Documentar cómo poblar/limpiar la BD local (`MANUAL_GUIDE.md` o README de dev)
+- [ ] Verificar que el seed de producción (`migrations/seed.sql`, 5 lotes reales) NO se pisa
+- [ ] **Nunca** correr seed_dev contra wake-agent (dejar advertencia en el script)
+
+## Fase 5 — Wompi ON + checkout con dos canales
+
+La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
+
+### 5a. Backend (repo `../CoffeeProyect`)
+- [ ] Agregar `payment_channel` (`wompi` | `manual_whatsapp`) a la orden (migración)
+- [ ] Sweeper: TTL por canal — `wompi` 120 min (como hoy), `manual_whatsapp` 24 h
+- [ ] Tests del nuevo comportamiento (unit + store)
+- [ ] Release backend (PR → develop → main → tag) siguiendo skill `release`
+
+### 5b. Frontend
+- [ ] Checkout: selector "¿Cómo quieres pagar?" con dos opciones:
+      💳 *Pagar ahora con Wompi* (tarjeta/PSE/Nequi) y 📱 *Hablar con el tostador* (WhatsApp)
+- [ ] Canal WhatsApp: botón que abre `https://wa.me/<número>?text=<resumen orden>` (texto
+      prellenado con código de orden, items y total — codificado; sin auto-envío)
+- [ ] Crear la orden con `payment_channel=manual_whatsapp` y mostrar instrucciones
+      ("te atenderemos por WhatsApp; tienes 24 h para coordinar el pago")
+- [ ] Tests del flujo (vitest + e2e del checkout con ambos canales)
+- [ ] `/admin`: distinguir canal en la tabla de órdenes (badge) — sin tocar la lógica
+      existente de mark-paid/cancel
+
+### 5c. Producción (dinero real — con cuidado)
+- [ ] Verificar ambiente de las Wompi keys (sandbox vs prod) — preguntar/confirmar al dueño
+- [ ] Webhook: registrar en dashboard Wompi `https://beardtissan.com/api/webhooks/wompi`
+      (o la ruta exacta del handler) con el event secret del `.env`
+- [ ] Encender flags: `NEXT_PUBLIC_PAYMENTS_ENABLED=true` (+ keys si faltan) → redeploy
+- [ ] **Prueba con monto mínimo real** ($1.000–$5.000) end-to-end: checkout → pago →
+      webhook → orden `paid` → stock descontado. Reembolsar la prueba si aplica.
+- [ ] Prueba canal WhatsApp en producción: crear orden → link abre WhatsApp con texto
+      correcto → marcar pagada desde `/admin` → stock regresa/cuenta según flujo
+- [ ] Monitorear logs del webhook las primeras 48 h
+
+## Fase 6 — Release y verificación final
+
+- [ ] Releases web (y backend si 5a mergeó después): PR → develop → main → tags
+- [ ] Deploy a wake-agent siguiendo skill `deploy`
+- [ ] Checklist post-deploy en producción:
+  - [ ] `https://beardtissan.com` carga con cert válido y marca Beardtissan
+  - [ ] Catálogo, detalle, carrito y checkout operativos
+  - [ ] Login Google (cuenta nueva + existente)
+  - [ ] Pedido de prueba por Wompi (o verificación del webhook si ya se probó en 5c)
+  - [ ] Pedido de prueba por WhatsApp + mark-paid desde `/admin`
+  - [ ] Backup diario corrió (revisar `backups/` + copia off-machine)
+  - [ ] Sweeper canceló la orden de prueba expired (o confirmar TTL 24 h del canal manual)
+- [ ] Actualizar `README.md` (estado del proyecto, versión, dominio) y planes
+- [ ] Rotar `ADMIN_API_KEY` de producción (pendiente de seguridad desde antes — se pegó
+      en plaintext una vez): generar nuevo con `openssl rand -hex 32`, actualizar `.env`
+      del server, redeploy de api
+- [ ] Parar tunnel de pruebas local (`systemctl --user stop coffee-tunnel` en omarchy-x1)
+      si ya no se usa
+
+---
+
+## Orden de ejecución y dependencias
+
+```
+Fase 0 (decisiones) ──► Fase 1 (dominio+tunnel) ──► Fase 3 (Google)
+        │                        │
+        ├────────────────────► Fase 2 (backups)  ← antes de tráfico real
+        │                        │
+        └──► Fase 4 (seed dev, en paralelo, sin depende de nada)
+                             │
+              Fase 5 (Wompi+WhatsApp) ◄── necesita Fase 1 (webhook con dominio)
+                             │
+              Fase 6 (release final + verificación)
+```
+
+Racional: el dominio/tunnel desbloquea Google y el webhook de Wompi; los
+backups van antes de abrir pagos (data real); el seed dev es paralelo y
+no bloquea nada; Wompi al final porque es lo único que cobra dinero y
+necesita todo lo anterior estable.
