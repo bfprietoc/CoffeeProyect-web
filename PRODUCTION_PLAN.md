@@ -114,7 +114,7 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
       (`ORDER_HOLD_MINUTES_MANUAL`, default 1440; 0 deshabilita solo ese canal)
 - [x] Tests del nuevo comportamiento (2 nuevos del sweeper + call sites actualizados;
       migración + seed verificados contra postgres 16 desechable)
-- [ ] Release backend a `main` (va con el deploy de la Fase 6 — `develop` ya lo tiene)
+- [x] Release backend a `main`: PR #17 → tag `v1.3.0` (2026-12-15)
 
 ### 5b. Frontend ✅ código (2026-12-14, rama feat/checkout-dual-channel)
 - [x] Checkout: selector "¿Cómo quieres pagar?" con dos opciones:
@@ -143,15 +143,25 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
 
 ## Fase 6 — Release y verificación final
 
-- [ ] Releases web (y backend si 5a mergeó después): PR → develop → main → tags
-- [ ] Deploy a wake-agent siguiendo skill `deploy`
+- [x] Releases: web PR #34 → tag `v1.4.0` (`e2863ef`) + backend PR #17 → tag
+      `v1.3.0` (`c80b5f9`) — 2026-12-15. Nota: `develop` y `main` habían divergido
+      tras el rebase de v1.3.1 (PR CONFLICTING fantasma); se resolvió rebasando
+      `develop` sobre `main` (contenido idéntico, SHAs nuevos) y re-ejecutando CI.
+- [x] Deploy a wake-agent siguiendo skill `deploy`: backup pg_dump previo, build de
+      web+api, migración 011 aplicada sola al arrancar la api (`payment_channel`
+      con CHECK confirmado en producción), prune de 3.3 GB
 - [ ] Checklist post-deploy en producción:
   - [ ] `https://beardtisan.com` carga con cert válido y marca Beardtisan
-  - [ ] Catálogo, detalle, carrito y checkout operativos
-  - [ ] Login Google (cuenta nueva + existente)
+        (bloqueado por propagación del registro .com; tunnel nombrado ya conectado)
+  - [x] Catálogo, detalle, carrito y checkout operativos (rutas 200 post-deploy:
+        `/` `/coffees` `/checkout` `/privacy` `/login` `/admin` + `api/health`;
+        title = "Beardtisan — Tostadores de café de especialidad")
+  - [ ] Login Google (cuenta nueva + existente) — pendiente orígenes/publish en
+        Google Auth Platform
   - [ ] Pedido de prueba por Wompi (o verificación del webhook si ya se probó en 5c)
   - [ ] Pedido de prueba por WhatsApp + mark-paid desde `/admin`
-  - [ ] Backup diario corrió (revisar `backups/` + copia off-machine)
+  - [ ] Backup diario corrió (revisar `backups/` + copia off-machine) — timer vivo
+        y dumps presentes; copia off-machine pendiente de decisión R2/B2/laptop
   - [ ] Sweeper canceló la orden de prueba expired (o confirmar TTL 24 h del canal manual)
 - [ ] Actualizar `README.md` (estado del proyecto, versión, dominio) y planes
 - [ ] Rotar `ADMIN_API_KEY` de producción (pendiente de seguridad desde antes — se pegó
