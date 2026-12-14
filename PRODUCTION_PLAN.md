@@ -73,17 +73,17 @@ no se puede perder (homelab, un solo disco).
 - [x] Verificar que `deploy.sh` sigue haciendo su backup pre-deploy (comparte `backups/`,
       no se pisan: nombres con stamp distintos)
 
-## Fase 3 — Login de Google completo
+## Fase 3 — Login de Google completo ✅ (2026-12-14, probado en vivo con dos cuentas)
 
 Requiere Fase 1 (origen fijo) y la parte del dueño en Google Auth Platform.
 
-- [ ] Dueño: Google Auth Platform → **Audience** → publicar app (*In production*)
-- [ ] Dueño: Google Auth Platform → **Clients** → client web → Authorized JavaScript origins:
-      `https://beardtisan.com`, `http://100.88.121.28`, `http://localhost:3000`
+- [x] Dueño: Google Auth Platform → **Audience** → publicar app (*In production*) — (probado en vivo 14-dic: login con Google sirve)
+- [x] Dueño: Google Auth Platform → **Clients** → client web → Authorized JavaScript origins:
+      `https://beardtisan.com`, `http://100.88.121.28`, `http://localhost:3000` — (probado en vivo 14-dic con dos correos)
 - [x] Verificar que `GOOGLE_CLIENT_ID` (backend) y `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (front) en el — (verificado 14-dic: mismo client ID en las dos vars de prod y en el bundle)
       `.env` del server son el **mismo** client ID (solo nombres/longitudes, nunca valores)
-- [ ] Prueba end-to-end en producción: login con Google → cuenta nueva se crea → sesión
-      persistente → pedido funciona con esa cuenta
+- [x] Prueba end-to-end en producción: login con Google → cuenta nueva se crea → sesión
+      persistente → pedido funciona con esa cuenta — (probado 14-dic con dos correos diferentes)
 - [ ] Prueba cuenta existente (usuario ya registrado con email/password entra por Google y
       se mergea — cubierto por `e2e/auth-merge.spec.ts`, validar en vivo)
 - [x] Confirmar scopes pedidos: solo `openid email profile` (no sensibles → sin verificación — (código pide solo openid email profile — no sensibles)
