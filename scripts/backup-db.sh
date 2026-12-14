@@ -15,7 +15,8 @@
 # Nunca imprime contenido de la DB ni secretos; solo nombres de archivo.
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_DIR="${REPO_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"   # override si el script vive fuera del repo
+# (p. ej. instalación operativa en ~/coffee/ops antes del release que lo trae al repo)
 cd "$REPO_DIR"
 
 COMPOSE="${COMPOSE:-docker compose -f docker-compose.prod.yml}"   # override para pruebas locales
