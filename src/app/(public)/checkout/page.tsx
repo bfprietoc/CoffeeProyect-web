@@ -22,14 +22,14 @@ function availableChannels(): { id: PaymentChannel; label: string; hint: string 
     channels.push({
       id: "wompi",
       label: "Pagar ahora",
-      hint: "Tarjeta, PSE o Nequi — Wompi",
+      hint: "Tarjeta, PSE o Nequi vía Wompi — incluye recargo de pasarela",
     });
   }
   if (whatsappConfigured()) {
     channels.push({
       id: "manual_whatsapp",
       label: "Hablar con el tostador",
-      hint: "Coordinamos el pago por WhatsApp (24 h de margen)",
+      hint: "Transferencia, Nequi o Bre-B directo — sin recargo (24 h de margen)",
     });
   }
   return channels;
@@ -168,7 +168,10 @@ function CheckoutFlow() {
             </Button>
           </div>
         ) : (
-          <ValidationSummary result={validation.data} />
+          <ValidationSummary
+            result={validation.data}
+            gatewayFeeCents={channel === "wompi" ? validation.data?.gateway_fee_cents ?? 0 : 0}
+          />
         )}
 
         {placeOrder.isError && (
@@ -205,6 +208,12 @@ function CheckoutFlow() {
                 </label>
               ))}
             </div>
+            <p className="mt-3 border-t-2 border-dashed border-foreground/30 pt-2 text-xs text-muted-foreground">
+              El recargo cubre la comisión que Wompi cobra por procesar el pago
+              con tarjeta, PSE o Nequi. Coordinando por WhatsApp o transfiriendo
+              directo (Nequi/Bre-B) <strong>no hay recargo</strong>: pagas el
+              precio de catálogo.
+            </p>
           </fieldset>
         )}
 

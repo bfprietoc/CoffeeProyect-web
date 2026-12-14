@@ -46,4 +46,24 @@ describe("ValidationSummary", () => {
     // El total solo cuenta ítems disponibles: el label cambia.
     expect(screen.getByText(/total de ítems disponibles/i)).toBeInTheDocument();
   });
+
+  it("con recargo de pasarela desglosa subtotal + recargo + total a pagar", () => {
+    render(<ValidationSummary result={available} gatewayFeeCents={2500000} />);
+
+    expect(screen.getByText(/subtotal \(precio de catálogo\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/recargo de pasarela \(wompi\)/i)).toBeInTheDocument();
+    const fee = screen.getByTestId("gateway-fee-line");
+    expect(fee.textContent?.replace(/\u00a0/g, " ")).toContain("25.000");
+    expect(screen.getByText(/total a pagar/i)).toBeInTheDocument();
+    // 17.000.000 + 2.500.000 = 19.500.000 → $ 195.000
+    const total = screen.getByText(/195\.000/);
+    expect(total.textContent?.replace(/\u00a0/g, " ")).toBe("$ 195.000");
+  });
+
+  it("sin recargo muestra el total pelado (comportamiento anterior)", () => {
+    render(<ValidationSummary result={available} gatewayFeeCents={0} />);
+
+    expect(screen.queryByText(/recargo de pasarela/i)).not.toBeInTheDocument();
+    expect(screen.getByText("Total")).toBeInTheDocument();
+  });
 });
