@@ -1,6 +1,6 @@
 # Skills del proyecto
 
-Skills de operación para CoffeeProyect/Beardtissan, en formato
+Skills de operación para CoffeeProyect/Beardtisan, en formato
 [Agent Skills](https://agentskills.io/specification) (carpeta con `SKILL.md`).
 Sirven para dos cosas:
 
