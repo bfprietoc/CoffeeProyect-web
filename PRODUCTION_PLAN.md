@@ -108,22 +108,27 @@ Independiente de las fases 1-3; se puede hacer en cualquier momento.
 
 La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
 
-### 5a. Backend (repo `../CoffeeProyect`)
-- [ ] Agregar `payment_channel` (`wompi` | `manual_whatsapp`) a la orden (migración)
-- [ ] Sweeper: TTL por canal — `wompi` 120 min (como hoy), `manual_whatsapp` 24 h
-- [ ] Tests del nuevo comportamiento (unit + store)
-- [ ] Release backend (PR → develop → main → tag) siguiendo skill `release`
+### 5a. Backend (repo `../CoffeeProyect`) ✅ (2026-12-14, PR #16 → `fe69ea6`)
+- [x] Agregar `payment_channel` (`wompi` | `manual_whatsapp`) a la orden (migración 011)
+- [x] Sweeper: TTL por canal — `wompi` 120 min (como hoy), `manual_whatsapp` 24 h
+      (`ORDER_HOLD_MINUTES_MANUAL`, default 1440; 0 deshabilita solo ese canal)
+- [x] Tests del nuevo comportamiento (2 nuevos del sweeper + call sites actualizados;
+      migración + seed verificados contra postgres 16 desechable)
+- [ ] Release backend a `main` (va con el deploy de la Fase 6 — `develop` ya lo tiene)
 
-### 5b. Frontend
-- [ ] Checkout: selector "¿Cómo quieres pagar?" con dos opciones:
-      💳 *Pagar ahora con Wompi* (tarjeta/PSE/Nequi) y 📱 *Hablar con el tostador* (WhatsApp)
-- [ ] Canal WhatsApp: botón que abre `https://wa.me/<número>?text=<resumen orden>` (texto
-      prellenado con código de orden, items y total — codificado; sin auto-envío)
-- [ ] Crear la orden con `payment_channel=manual_whatsapp` y mostrar instrucciones
-      ("te atenderemos por WhatsApp; tienes 24 h para coordinar el pago")
-- [ ] Tests del flujo (vitest + e2e del checkout con ambos canales)
-- [ ] `/admin`: distinguir canal en la tabla de órdenes (badge) — sin tocar la lógica
-      existente de mark-paid/cancel
+### 5b. Frontend ✅ código (2026-12-14, rama feat/checkout-dual-channel)
+- [x] Checkout: selector "¿Cómo quieres pagar?" con dos opciones:
+      💳 *Pagar ahora con Wompi* (solo si `NEXT_PUBLIC_PAYMENTS_ENABLED`) y
+      📱 *Hablar con el tostador* (solo si `NEXT_PUBLIC_WHATSAPP_NUMBER`)
+- [x] Canal WhatsApp: `ManualPaymentSection` en el detalle de la orden con botón
+      `wa.me/<número>?text=<resumen>` (texto prellenado con id + total + ítems;
+      sin auto-envío)
+- [x] Crear la orden con `payment_channel` elegido (el backend defaults a manual
+      si se omite) y mostrar instrucciones (24 h de margen)
+- [x] Tests del flujo (vitest: whatsapp.ts + ManualPaymentSection; 200/200 verdes)
+- [x] `/admin`: badge de canal (Wompi/WhatsApp) en la tabla de órdenes — sin tocar
+      la lógica existente de mark-paid/cancel
+- [ ] e2e del checkout con ambos canales (cuando Wompi se encienda en 5c)
 
 ### 5c. Producción (dinero real — con cuidado)
 - [ ] Verificar ambiente de las Wompi keys (sandbox vs prod) — preguntar/confirmar al dueño

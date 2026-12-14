@@ -10,6 +10,14 @@ export type OrderStatus =
 /** Estado de pago del pedido (espejo de internal/domain/order.go). */
 export type PaymentStatus = "pending" | "paid" | "failed";
 
+/**
+ * Canal de pago de la orden (espejo de internal/domain/order.go):
+ * - "wompi": pago en línea vía Wompi (webhook confirma).
+ * - "manual_whatsapp": el cliente coordina el pago con el tostador por
+ *   WhatsApp; el admin lo marca pagada. TTL del sweeper más largo (24 h).
+ */
+export type PaymentChannel = "wompi" | "manual_whatsapp";
+
 /** Estados de pago desde los que el cliente puede reintentar. */
 export const RETRYABLE_PAYMENT_STATUSES: PaymentStatus[] = ["pending", "failed"];
 
@@ -46,6 +54,8 @@ export interface Order {
   status: OrderStatus;
   tracking_number?: string; // omitempty en el backend
   payment_status: PaymentStatus;
+  /** Ausente en órdenes creadas antes de la migración 011 → tratar como manual. */
+  payment_channel?: PaymentChannel;
   paid_at?: string; // omitempty — solo cuando payment_status = "paid"
   created_at: string;
   updated_at: string;
