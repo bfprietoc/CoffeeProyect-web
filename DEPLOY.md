@@ -423,6 +423,61 @@ docker system df        # imágenes vs. espacio en uso
 # Si crece: docker system prune -f  (deploy.sh ya lo hace en cada deploy)
 ```
 
+### Backups de la DB (diario, desde el 2026-12-14)
+
+Timer systemd de usuario en wake-agent (`coffee-backup.timer`, 04:00,
+`Persistent=true` con catch-up) que corre `scripts/backup-db.sh`:
+
+- `pg_dump` del contenedor postgres → `backups/coffeedb-<fecha_hora>.sql.gz`
+- Sanity check (dump < 1 KB se descarta y el servicio falla)
+- Retención: borra dumps con más de 7 días
+- Copia off-machine opcional vía `BACKUP_REMOTE` + rclone (decisión pendiente
+  en `PRODUCTION_PLAN.md` Fase 2)
+
+Además, `deploy.sh` siempre hace su propio backup antes de cada deploy
+(mismo directorio, nombre con stamp — no se pisan).
+
+Comandos útiles en wake-agent:
+
+```bash
+systemctl --user list-timers coffee-backup.timer   # próxima corrida
+systemctl --user start coffee-backup.service       # correr uno a mano
+journalctl --user -u coffee-backup.service -n 20   # ver qué pasó
+```
+
+**Restore** (probado el 2026-12-14 con dump real en contenedor desechable):
+
+```bash
+# 1. levantar un postgres desechable (NO tocar el de producción)
+docker run -d --name pg-restoretest \
+  -e POSTGRES_DB=restoretest -e POSTGRES_USER=coffee -e POSTGRES_PASSWORD=coffee \
+  docker.io/library/postgres:16-alpine
+sleep 6
+# 2. restaurar
+ gunzip -c ~/coffee/CoffeeProyect-web/backups/<file>.sql.gz | \
+  docker exec -i pg-restoretest psql -q -U coffee -d restoretest -v ON_ERROR_STOP=1
+# 3. verificar conteos
+ docker exec -i pg-restoretest psql -U coffee -d restoretest -t -c \
+  "SELECT (SELECT count(*) FROM coffees), (SELECT count(*) FROM orders), (SELECT count(*) FROM users)"
+# 4. limpiar
+docker rm -f pg-restoretest
+```
+
+Para restaurar **sobre la DB de producción** (pérdida de datos recientes —
+solo con decisión explícita del dueño):
+
+```bash
+gunzip -c backups/<file>.sql.gz | \
+  docker compose -f docker-compose.prod.yml exec -T postgres \
+  psql -U coffee -d coffeedb -v ON_ERROR_STOP=1
+```
+
+> ⚠️ Gotcha operativo: el user-manager de systemd cachea los grupos del
+> usuario al arrancar. Si se añade el usuario a un grupo nuevo (p. ej.
+> `docker`) y los servicios user-tier fallan con *permission denied*, hay
+> que reiniciar el manager: `loginctl terminate-user $USER` (revive solo,
+> con `Linger=yes`; los servicios habilitados arrancan de nuevo).
+
 ---
 
 ## Solución de problemas

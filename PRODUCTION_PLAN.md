@@ -55,13 +55,20 @@ En wake-agent (reemplaza al quick tunnel temporal):
 Antes de abrir pagos y Google a tráfico real. Órdenes de clientes = data que
 no se puede perder (homelab, un solo disco).
 
-- [ ] Backup diario automático en wake-agent: timer systemd (`coffee-backup.timer`, 04:00) →
-      `pg_dump` → `backups/coffeedb-<fecha>.sql.gz`, retención 7 días (limpieza en el mismo script)
-- [ ] Copia off-machine semanal (R2 vía `rclone` o rsync a laptop — según decisión)
-- [ ] **Restore de prueba**: restaurar un backup en un postgres desechable (contenedor
-      temporal) y verificar conteo de órdenes/usuarios — un backup sin probar no es backup
-- [ ] Documentar procedimiento de restore en `DEPLOY.md` y skill `deploy`
-- [ ] Verificar que `deploy.sh` sigue haciendo su backup pre-deploy (no pisar esta capa)
+- [x] Backup diario automático en wake-agent: timer systemd (`coffee-backup.timer`, 04:00,
+      `Persistent=true`) → `scripts/backup-db.sh` → `backups/coffeedb-<stamp>.sql.gz`,
+      retención 7 días. Instalado 2026-12-14; primera corrida manual verificada (4.2 KB).
+      ⚠️ Gotcha: el user-manager de systemd cachea los grupos del usuario al arrancar —
+      tras añadir el usuario al grupo `docker` hizo falta `loginctl terminate-user` para
+      que el timer viera el socket
+- [ ] Copia off-machine semanal (R2 vía `rclone` o rsync a laptop — según decisión);
+      el script ya tiene el hook (`BACKUP_REMOTE`) listo
+- [x] **Restore de prueba**: local (podman, dataset seed: 5 cafés/7 órdenes/3 usuarios/9 ítems)
+      y producción (contenedor desechable con el dump real: 5 cafés/3 órdenes/1 usuario/6 ítems) —
+      ambos íntegros y contenedores eliminados
+- [x] Documentar procedimiento de restore en `DEPLOY.md` y skill `deploy`
+- [x] Verificar que `deploy.sh` sigue haciendo su backup pre-deploy (comparte `backups/`,
+      no se pisan: nombres con stamp distintos)
 
 ## Fase 3 — Login de Google completo
 
