@@ -42,9 +42,9 @@ export function PaymentSection({ order }: { order: Order }) {
   // Pedido cancelado o pagado: solo el badge.
   if (cancelled || !retryable) {
     return (
-      <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border p-4">
+      <div className="mt-6 flex items-center justify-between gap-4 border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Pago</p>
+          <h2 className="font-display text-2xl uppercase">Pago</h2>
           <PaymentBadge status={order.payment_status} />
         </div>
         {order.payment_status === "paid" && order.paid_at && (
@@ -57,14 +57,14 @@ export function PaymentSection({ order }: { order: Order }) {
   }
 
   return (
-    <div className="mt-6 rounded-xl border p-4">
+    <div className="mt-6 border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h2 className="text-lg font-semibold">Pago</h2>
+          <h2 className="font-display text-2xl uppercase">Pago</h2>
           <PaymentBadge status={order.payment_status} />
         </div>
         {order.payment_status === "failed" && (
-          <p className="text-xs text-muted-foreground">
+          <p className="font-mono text-xs text-muted-foreground">
             El pago anterior falló — puedes intentarlo de nuevo.
           </p>
         )}
@@ -77,6 +77,7 @@ export function PaymentSection({ order }: { order: Order }) {
           <Button
             onClick={() => payment.mutate(order.id, { onSuccess: setParams })}
             disabled={payment.isPending}
+            className="border-[2.5px] border-foreground bg-zine-green px-4 py-2 font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
           >
             {payment.isPending ? "Preparando pago…" : "Pagar con tarjeta o PSE"}
           </Button>
