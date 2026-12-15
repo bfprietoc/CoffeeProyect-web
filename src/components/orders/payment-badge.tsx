@@ -3,11 +3,11 @@ import { Badge } from "@/components/ui/badge";
 
 const PAYMENT_META: Record<
   PaymentStatus,
-  { label: string; variant: "default" | "secondary" | "outline" | "destructive" }
+  { label: string; classes: string }
 > = {
-  pending: { label: "Pendiente", variant: "outline" },
-  paid: { label: "Pagado", variant: "default" },
-  failed: { label: "Fallido", variant: "destructive" },
+  pending: { label: "Pendiente", classes: "bg-zine-yellow text-foreground" },
+  paid: { label: "Pagado", classes: "bg-zine-green text-white" },
+  failed: { label: "Fallido", classes: "bg-zine-red text-white" },
 };
 
 /** Badge con la etiqueta en español del estado de pago de un pedido. */
@@ -15,8 +15,8 @@ export function PaymentBadge({ status }: { status: PaymentStatus }) {
   const meta = PAYMENT_META[status] ?? PAYMENT_META.pending;
   return (
     <Badge
-      variant={meta.variant}
-      className="border-2 border-foreground font-mono text-[10px] uppercase"
+      variant="outline"
+      className={`border-2 border-foreground font-mono text-[10px] uppercase ${meta.classes}`}
     >
       {meta.label}
     </Badge>

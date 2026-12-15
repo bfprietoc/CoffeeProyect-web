@@ -17,7 +17,7 @@ export function WebCheckoutForm({ params }: { params: PaymentCheckoutParams }) {
       action="https://checkout.wompi.co/p/"
       method="GET"
       data-testid="wompi-checkout-form"
-      className="flex flex-col gap-2"
+      className="mt-3 flex flex-col gap-2"
     >
       <input type="hidden" name="public-key" value={params.publicKey} />
       <input type="hidden" name="currency" value={params.currency} />
@@ -30,7 +30,11 @@ export function WebCheckoutForm({ params }: { params: PaymentCheckoutParams }) {
       {params.customerEmail ? (
         <input type="hidden" name="customer-data:email" value={params.customerEmail} />
       ) : null}
-      <button type="submit" data-testid="wompi-checkout-submit">
+      <button
+        type="submit"
+        data-testid="wompi-checkout-submit"
+        className="border-[2.5px] border-foreground bg-zine-green px-4 py-2 font-bold text-white uppercase shadow-hard-sm transition-all hover:bg-zine-orange hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
+      >
         Pagar con tarjeta o PSE
       </button>
     </form>
