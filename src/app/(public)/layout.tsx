@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HeaderActions } from "@/components/layout/header-actions";
 import { DoodleLink } from "@/components/ui/doodle-link";
@@ -25,7 +26,15 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
             href="/"
             className="whitespace-nowrap border-[2.5px] border-foreground bg-primary px-3 py-1.5 font-display text-sm tracking-wide text-primary-foreground uppercase shadow-hard-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
           >
-            ☕ <span className="hidden sm:inline">Beardtisan</span>
+            <Image
+              src="/brand/mark.png"
+              alt=""
+              width={22}
+              height={25}
+              priority
+              className="mr-2 inline-block align-[-5px] [filter:invert(1)_brightness(1.7)]"
+            />
+            <span className="hidden sm:inline">Beardtisan</span>
           </Link>
           <nav className="flex items-center gap-2 sm:gap-3">
             <DoodleLink href="/coffees" tone="yellow" tilt={-1}>
