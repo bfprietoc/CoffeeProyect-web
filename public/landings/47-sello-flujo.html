@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>47 — El sello en el flujo de compra</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; --green:#3f8f5f; --red:#bb2222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--ink); color:var(--paper); font-family:"Karla",sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+  .head { padding:52px 0 10px; }
+  .head h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.94; font-size:clamp(38px,6.5vw,76px); }
+  .head h1 .l2 { color:var(--yellow); -webkit-text-stroke:2.5px var(--paper); text-shadow:5px 5px 0 var(--pink); }
+  .head p { margin-top:16px; max-width:60ch; font-size:15px; line-height:1.65; color:#cfc8b8; }
+  .hand { font-family:"Caveat",cursive; font-size:23px; font-weight:700; color:var(--orange); transform:rotate(-2.5deg); display:inline-block; margin-top:12px; }
+
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:30px; padding:40px 0 70px; align-items:start; }
+  .screen { background:var(--paper); color:var(--ink); border:3px solid var(--paper); box-shadow:10px 10px 0 rgba(245,240,224,.22); padding:0 0 22px; position:relative; }
+  .screen .label { background:var(--pink); color:#fff; font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.16em; padding:7px 14px; display:flex; justify-content:space-between; }
+  .screen .inner { padding:18px 18px 0; }
+  .chipbar { display:flex; align-items:center; justify-content:space-between; border-bottom:2.5px solid var(--ink); padding:10px 14px; background:var(--paper); }
+  .chip { display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--paper); padding:4px 10px 4px 6px;
+    font-family:"Anton",sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .chip img { width:18px; height:21px; filter:invert(1) brightness(1.6); }
+  .cart-n { font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:700; border:2px solid var(--ink); padding:3px 8px; background:var(--yellow); }
+
+  .card { background:#fff; border:2.5px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:14px 16px; margin-top:14px; }
+  .card h3 { font-family:"Anton",sans-serif; font-size:16px; text-transform:uppercase; }
+  .card .row { display:flex; justify-content:space-between; font-size:13px; padding:7px 0; border-bottom:1px dashed rgba(29,26,20,.3); }
+  .card .row:last-of-type { border-bottom:0; }
+  .card .muted { font-family:"IBM Plex Mono",monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:.12em; color:#8a8272; }
+
+  .radio { display:flex; gap:8px; margin-top:10px; }
+  .radio span { border:2.5px solid var(--ink); padding:6px 10px; font-size:12px; font-weight:700; background:#fff; }
+  .radio .on { background:rgba(63,143,95,.15); box-shadow:3px 3px 0 var(--ink); }
+  .sugg { margin-top:10px; font-size:12.5px; }
+  .sugg b { font-family:"Anton",sans-serif; font-size:14px; text-transform:uppercase; color:var(--green); }
+  .note { margin-top:10px; border-top:2px dashed rgba(29,26,20,.35); padding-top:8px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:#8a8272; }
+  .note b { color:var(--ink); }
+
+  .stamp { margin:16px auto 4px; width:132px; height:132px; border:3px solid var(--green); border-radius:50%; position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; transform:rotate(-10deg); color:var(--green);
+    font-family:"IBM Plex Mono",monospace; text-transform:uppercase; }
+  .stamp::before { content:""; position:absolute; inset:6px; border:1.5px solid var(--green); border-radius:50%; }
+  .stamp img { width:40px; filter:grayscale(1) brightness(.55) sepia(.2); opacity:.85; }
+  .stamp .s1 { font-size:10px; font-weight:700; letter-spacing:.16em; }
+  .stamp .s2 { font-size:8px; letter-spacing:.1em; }
+  .stamp-wrap { position:relative; }
+  .stamp-wrap .wm { position:absolute; right:-30px; bottom:-40px; width:220px; opacity:.09; transform:rotate(-8deg); }
+
+  .wa { margin-top:14px; background:#fff; border:2.5px solid var(--ink); padding:12px 14px; position:relative; }
+  .wa .bubble { background:#e7f6ec; border:2px solid var(--green); padding:9px 12px; font-size:12.5px; line-height:1.5; max-width:92%; }
+  .wa .who { font-family:"IBM Plex Mono",monospace; font-size:9px; text-transform:uppercase; letter-spacing:.12em; color:#8a8272; margin-bottom:6px; }
+  footer { border-top:3px solid var(--paper); padding:20px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:11px; text-transform:uppercase; color:#cfc8b8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>EL SELLO<br><span class="l2">EN EL FLUJO</span></h1>
+    <p>Mockup 47: la marca en las tres pantallas que importan — checkout (tarjeta de molienda), confirmación
+       (sello estampado) y el mensaje de WhatsApp del canal manual.</p>
+    <span class="hand">fondo tinta para que el papel resalte ↓</span>
+  </header>
+
+  <div class="flow">
+    <!-- 1. checkout -->
+    <section class="screen">
+      <div class="label"><span>1 · checkout</span><span>tarjeta de molienda</span></div>
+      <div class="chipbar"><span class="chip"><img src="/brand/mark.png" alt=""> Beardtisan</span><span class="cart-n">3 bolsos</span></div>
+      <div class="inner">
+        <div class="card">
+          <h3>Preparación y molienda</h3>
+          <div class="radio"><span class="on">En grano entero</span><span>Molido</span></div>
+          <p class="sugg" style="display:none">Molienda sugerida: <b>media</b></p>
+          <p class="note">Nota para el tostador: <b>Grano entero</b></p>
+        </div>
+        <div class="card">
+          <div class="row"><span class="muted">Subtotal (catálogo)</span><span>$ 92.000</span></div>
+          <div class="row"><span class="muted">Recargo wompi</span><span>$ 3.724</span></div>
+          <div class="row"><span class="muted">Total</span><b style="font-family:Anton;font-size:18px">$ 95.724</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. confirmación -->
+    <section class="screen">
+      <div class="label"><span>2 · confirmación</span><span>el sello se estampa</span></div>
+      <div class="chipbar"><span class="chip"><img src="/brand/mark.png" alt=""> Beardtisan</span><span class="cart-n">pedido creado</span></div>
+      <div class="inner">
+        <div class="stamp-wrap">
+          <img class="wm" src="/brand/mark.png" alt="">
+          <div class="stamp"><img src="/brand/mark.png" alt=""><span class="s1">Sellado</span><span class="s2">listo para tostar</span></div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <h3>Pedido #f773ccb6</h3>
+          <div class="row"><span class="muted">Molienda</span><span>Molido (gruesa) — Prensa francesa</span></div>
+          <div class="row"><span class="muted">Total</span><b style="font-family:Anton;font-size:16px">$ 95.724</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. whatsapp -->
+    <section class="screen">
+      <div class="label"><span>3 · canal manual</span><span>el sello viaja en el texto</span></div>
+      <div class="chipbar"><span class="chip"><img src="/brand/mark.png" alt=""> Beardtisan</span><span class="cart-n">wa.me</span></div>
+      <div class="inner">
+        <div class="wa">
+          <p class="who">Tu mensaje prellenado →</p>
+          <div class="bubble">Hola Beardtisan 👋 Quiero coordinar el pago de mi pedido f773ccb6 ($ 95.724):
+            2× Gesha, 1× Blend. <b>Molienda: Molido (gruesa) — Prensa francesa.</b>
+            Prefiero pagar por transferencia, Nequi o Bre-B directo, sin recargo de pasarela. ¿Me pasan los datos?</div>
+        </div>
+        <p class="note" style="margin-top:12px">El tostador lee la molienda <b>antes</b> de tostar: cero adivinar.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>© 2026 Beardtisan</span>
+    <span>mockup de marca — no es la página real</span>
+  </footer>
+</div>
+</body>
+</html>
