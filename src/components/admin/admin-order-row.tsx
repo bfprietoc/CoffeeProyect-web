@@ -147,6 +147,11 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
               incl. recargo pasarela {formatPrice(order.gateway_fee_cents, order.currency)}
             </p>
           ) : null}
+          {order.grind_note ? (
+            <p data-testid="admin-order-grind-note" className="text-xs text-muted-foreground">
+              molienda: {order.grind_note}
+            </p>
+          ) : null}
         </div>
         <PaymentBadge status={order.payment_status} />
         {order.payment_channel && (

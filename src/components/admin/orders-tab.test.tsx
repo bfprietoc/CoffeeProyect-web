@@ -229,3 +229,17 @@ describe("acciones manuales de pago", () => {
     expect(await screen.findByText(/cancelada/i)).toBeInTheDocument();
   });
 });
+
+describe("OrdersTab — nota de molienda", () => {
+  it("muestra la nota de molienda del pedido", async () => {
+    setAdminKey("k1");
+    vi.mocked(adminListOrders).mockResolvedValue([
+      { ...order, grind_note: "Molido (fina) — Máquina de espresso" },
+    ]);
+    renderWithQueryClient(<OrdersTab />);
+
+    expect(
+      await screen.findByTestId("admin-order-grind-note"),
+    ).toHaveTextContent("Molido (fina) — Máquina de espresso");
+  });
+});

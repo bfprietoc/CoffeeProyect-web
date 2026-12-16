@@ -28,4 +28,9 @@ export interface PlaceOrderRequest {
    * "manual_whatsapp" (TTL 24 h) si se omite.
    */
   payment_channel?: import("./order").PaymentChannel;
+  /**
+   * Nota de molienda compuesta en el checkout (p. ej. "Molido (gruesa) —
+   * Prensa francesa"). Opcional: el backend la guarda desde la migración 013.
+   */
+  grind_note?: string;
 }
