@@ -29,11 +29,13 @@ BACKUP_KEEP_DAYS="${BACKUP_KEEP_DAYS:-7}"
 BACKUP_REMOTE="${BACKUP_REMOTE:-}"   # p ej. r2:coffe-backups (decisión pendiente)
 
 mkdir -p "$BACKUP_DIR"
+chmod 700 "$BACKUP_DIR"
 STAMP="$(date +%F_%H%M)"
 OUT="$BACKUP_DIR/coffeedb-$STAMP.sql.gz"
 
 echo "→ pg_dump → $OUT"
 $DUMP_CMD | gzip > "$OUT"
+chmod 600 "$OUT"
 
 # Sanity: el dump no debe estar vacío ni truncado
 SIZE=$(stat -c%s "$OUT" 2>/dev/null || echo 0)

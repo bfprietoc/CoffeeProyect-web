@@ -7,6 +7,26 @@
 # el certificado solo (ACME).
 
 :80 {
+	# Cabeceras de seguridad para TODA la respuesta (el front Next no las
+	# define; Caddy es la única puerta y las agrega en un solo lugar).
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Access logs para forense (quién / cuándo / qué path). El volumen
+	# caddy_data es persistente; rotación 10 MB × 3.
+	log {
+		output file /data/access.log {
+			roll_size 10mb
+			roll_keep 3
+		}
+	}
+
 	# Backend Go. El front llama a /api/... relativo → sin CORS en prod.
 	# strip_prefix: la API no conoce el prefijo /api (sus rutas son /coffees,
 	# /auth/..., etc.).
