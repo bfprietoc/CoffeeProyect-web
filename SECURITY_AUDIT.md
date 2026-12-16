@@ -42,7 +42,7 @@ justificación.
 
 ## Acciones pendientes del dueño
 
-- [ ] Rotar `ADMIN_API_KEY` (se expuso en claro una vez).
+- [ ] Rotar `ADMIN_API_KEY` — **diferida por decisión del dueño (16-dic)**: runbook con pasos, verificación y rollback en [`SECURITY_RUNBOOK.md`](SECURITY_RUNBOOK.md).
 - [ ] Actualizar toolchain Go local (mise) y re-correr `govulncheck` tras el bump de x/crypto.
 - [ ] Decisión futura: refresh token en cookie `httpOnly` y CSP con nonces.
 
