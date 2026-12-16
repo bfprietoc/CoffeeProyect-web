@@ -29,10 +29,11 @@ export function buildWhatsAppOrderLink(order: Order): string {
   const items = order.items
     .map((it) => `${it.quantity}× ${it.coffee_name}`)
     .join(", ");
+  const grind = order.grind_note ? ` Molienda: ${order.grind_note}.` : "";
   const text =
     `Hola Beardtisan 👋 Quiero coordinar el pago de mi pedido ` +
     `${order.id.slice(0, 8)} (${formatPrice(order.total_cents, order.currency)}): ` +
-    `${items}. Prefiero pagar por transferencia, Nequi o Bre-B directo, ` +
+    `${items}.${grind} Prefiero pagar por transferencia, Nequi o Bre-B directo, ` +
     `sin recargo de pasarela. ¿Me pasan los datos?`;
   return `https://wa.me/${whatsappNumber()}?text=${encodeURIComponent(text)}`;
 }

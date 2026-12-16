@@ -52,6 +52,8 @@ export interface Order {
   total_cents: number;
   /** Recargo de pasarela incluido en total_cents (canal wompi); 0 o ausente = sin recargo. */
   gateway_fee_cents?: number;
+  /** Nota de molienda dejada en el checkout; null/ausente en órdenes históricas. */
+  grind_note?: string | null;
   currency: string;
   status: OrderStatus;
   tracking_number?: string; // omitempty en el backend

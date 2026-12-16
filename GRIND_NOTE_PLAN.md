@@ -1,8 +1,9 @@
 # Plan — Nota de molienda en el pedido
 
-> **Estado: ⏳ planificado, no iniciado** (2026-12-14).
-> El catálogo ya está cargado en producción (v1.5.0); este plan queda para la
-> siguiente iteración del checkout.
+> **Estado: ✅ implementado (2026-12-16)** — backend migración 013 + `grind_note`;
+> frontend tarjeta «Preparación y molienda», recordatorio en home, muestra en orden
+> y /admin, y en el mensaje de WhatsApp. Decisiones tomadas: recordatorio en **home**
+> (bajo el hero) y **string compuesto único** (`grind_note`).
 
 ## Contexto
 
@@ -35,35 +36,34 @@ y mensaje de WhatsApp del canal manual) sin pasos extra.
 
 ### 1. Backend (`../CoffeeProyect`)
 
-- [ ] Migración **013**: `orders.grind_note VARCHAR(200)` opcional (texto
+- [x] Migración **013**: `orders.grind_note VARCHAR(200)` opcional (texto
       libre ya compuesto por el front, p. ej. `"Molido media — prensa francesa"`).
       Columna aditiva, default NULL; órdenes históricas quedan intactas.
-- [ ] `domain.Order.GrindNote *string` + store (insert/scan/update como
+- [x] `domain.Order.GrindNote *string` + store (insert/scan/update como
       `gateway_fee_cents`).
-- [ ] `PlaceOrder` acepta `grind_note` en el body (validar largo ≤ 200,
+- [x] `PlaceOrder` acepta `grind_note` en el body (validar largo ≤ 200,
       sanitizar saltos de línea).
-- [ ] Exponer en `GET /orders/{id}` y en el listado admin.
+- [x] Exponer en `GET /orders/{id}` y en el listado admin.
 
 ### 2. Frontend (`this repo`)
 
-- [ ] **Checkout**: tarjeta «Preparación y molienda»:
+- [x] **Checkout**: tarjeta «Preparación y molienda»:
       - radio: *En grano entero* / *Molido*;
       - select: método de preparación (tabla de arriba);
       - textarea opcional (≤ 200 chars) para cualquier precisión extra;
       - texto de ayuda con la molienda sugerida para el método elegido;
       - compone el string final y lo manda como `grind_note`.
-- [ ] **Recordatorio en el front** (home o catálogo, a decidir en la
-      implementación): sticker/banner corto tipo:
+- [x] **Recordatorio en el front** (home, bajo el hero): sticker/banner corto tipo:
       *«¿En grano o molido? Al pagar dinos tu método de preparación y te
       ajustamos la molienda.»* Enlazando al checkout o a una mini-guía.
-- [ ] **Orden** (`/orders/{id}`) y **/admin**: mostrar la nota de molienda
+- [x] **Orden** (`/orders/{id}`) y **/admin**: mostrar la nota de molienda
       cuando exista.
-- [ ] **WhatsApp** (`src/lib/whatsapp.ts`): incluir la nota en el mensaje
+- [x] **WhatsApp** (`src/lib/whatsapp.ts`): incluir la nota en el mensaje
       prellenado del canal manual.
 
 ### 3. Tests
 
-- [ ] Backend: `PlaceOrder` con/sin nota; validación de largo.
+- [x] Backend: `PlaceOrder` con/sin nota; validación de largo.
 - [ ] Frontend: checkout (compone la nota), orden y admin muestran la nota;
       WhatsApp la incluye.
 - [ ] e2e: pedido con molienda se ve en `/admin`.
