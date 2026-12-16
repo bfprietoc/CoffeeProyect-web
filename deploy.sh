@@ -43,7 +43,9 @@ $COMPOSE up -d --build
 # Caddy no siempre detecta cambios del Caddyfile montado desde el host
 # (git pull puede reemplazar el inode); se fuerza el reload explícito.
 echo "→ caddy reload"
-$COMPOSE exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+# restart (no reload): el bind-mount del Caddyfile apunta al inode viejo tras
+# git pull; `caddy reload` releería el archivo viejo. restart remonta.
+$COMPOSE restart caddy
 
 echo "→ docker system prune (imágenes viejas)"
 docker system prune -f

@@ -56,7 +56,9 @@ en `http://100.88.121.28` (o el hostname `wake-agent`).
    - `git pull --ff-only` de web **y** backend
    - backup `pg_dump` → `backups/coffeedb-<stamp>.sql.gz` (si hay stack previo)
    - `docker compose -f docker-compose.prod.yml up -d --build`
-   - `caddy reload` explícito (el inode del Caddyfile cambia con git pull)
+   - `restart` explícito de `caddy` (no `reload`): tras `git pull` el bind-mount del
+     Caddyfile apunta al inode viejo y `caddy reload` releería el archivo viejo
+     (pitfall capturado el 16-dic: headers/logs no aplicaban hasta restart)
    - `docker system prune -f` (obligatorio en 4 GB)
 
 4. **Verificación post-deploy** (desde la máquina local):
