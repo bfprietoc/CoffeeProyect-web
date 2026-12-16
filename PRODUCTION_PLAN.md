@@ -13,12 +13,12 @@ Estado de decisiones (resueltas el 2026-12-10 salvo indicación):
 
 | Decisión | Valor propuesto | Estado |
 |---|---|---|
-| Dominio | `beardtisan.com` (~$11/año, Cloudflare Registrar a costo; `.com` y `.co` verificados DISPONIBLES vía RDAP) | ⏳ esperar OK del dueño |
+| Dominio | `beardtisan.com` (~$11/año, Cloudflare Registrar a costo) | ✅ vivo vía Cloudflare Tunnel (14-dic) |
 | Proveedor túnel | Cloudflare Tunnel **con nombre** (dominio fijo) | ✅ decidido |
 | Canal manual de pago | Link `wa.me` con texto prellenado (sin API, sin costo) | ✅ decidido |
-| TTL órdenes manuales | 24 h (campo `payment_channel` en la orden; el sweeper usa TTL por canal) | ⏳ confirmar |
+| TTL órdenes manuales | 24 h (campo `payment_channel` en la orden; el sweeper usa TTL por canal) | ✅ implementado (120 min wompi / 24 h manual) |
 | Copia off-machine | Cloudflare R2 (10 GB gratis) — alternativa B2 o rsync a laptop | ⏳ confirmar |
-| Wompi | Keys actuales del `.env` de wake-agent (verificar si son prod o sandbox antes de cobrar real) | ⏳ verificar |
+| Wompi | Keys de producción instaladas en `.env` de wake-agent + webhook registrado | ✅ keys prod (14-dic); prueba de pago real pendiente |
 
 ---
 
@@ -160,8 +160,7 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
   - [x] Catálogo, detalle, carrito y checkout operativos (rutas 200 post-deploy:
         `/` `/coffees` `/checkout` `/privacy` `/login` `/admin` + `api/health`;
         title = "Beardtisan — Tostadores de café de especialidad")
-  - [ ] Login Google (cuenta nueva + existente) — pendiente orígenes/publish en
-        Google Auth Platform
+  - [x] Login Google (cuenta nueva + existente) — probado en vivo 14-dic con dos cuentas
   - [ ] Pedido de prueba por Wompi (o verificación del webhook si ya se probó en 5c)
   - [ ] Pedido de prueba por WhatsApp + mark-paid desde `/admin`
   - [ ] Backup diario corrió (revisar `backups/` + copia off-machine) — timer vivo
