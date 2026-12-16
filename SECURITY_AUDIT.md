@@ -28,7 +28,7 @@ justificación.
 | 5 | Media | Infra | Sin cabeceras de seguridad (HSTS, nosniff, X-Frame-Options, Referrer-Policy) — verificado con `curl -I` | **Corregido**: Caddy las agrega a toda respuesta |
 | 6 | Media | Infra | Caddy sin access logs → sin forense de "quién pidió qué" | **Corregido**: `log /data/access.log` con rotación 10 MB × 3 |
 | 7 | Crítica (dev-only) | Web deps | `shadcn` en `dependencies` arrastraba `ts-morph` con CVE crítico; `npm audit` prod: 5 vulns (1 crítica) | **Corregido**: movido a `devDependencies`; `npm audit --omit=dev` = **0** |
-| 8 | Media | Backend toolchain | govulncheck reporta 41 vulns de la **stdlib** llamadas por el código (`net/http`, `crypto/x509`…) fijadas en Go ≥ 1.25.10 / 1.26.x; toolchain local es 1.25.0 | **Mitigado en prod**: la imagen `golang:1.25-alpine` trackea el último patch. **Pendiente**: actualizar toolchain local (mise) y re-escanear |
+| 8 | Media | Backend toolchain | govulncheck reportaba vulns de la **stdlib** llamadas por el código (`net/http`, `crypto/x509`…); los fixes solo existen en 1.26.x | **Resuelto (16-dic)**: toolchain local go1.26.12 (`mise.toml`), imagen `golang:1.26-alpine`, CI `go-version: "1.26"`. Re-scan: **0 llamadas**; las 4 restantes están en módulos que el código no llega a llamar |
 | 9 | Baja | Web auth | Refresh token en `localStorage` (robable bajo XSS) | **Aceptado**: no hay `dangerouslySetInnerHTML` en `src/`; access token solo en memoria; refresh con expiración + rotación. Mejora futura: cookie `httpOnly` |
 | 10 | Baja | Backend auth | Refresh JWT stateless: sin revocación server-side antes de expirar | **Aceptado**: riesgo acotado por expiración corta; lista de revocación en Redis sería el paso siguiente |
 | 11 | Baja | Cache | Redis sin contraseña | **Aceptado**: Redis solo existe en la red interna del compose (sin puerto publicado) |
@@ -43,7 +43,7 @@ justificación.
 ## Acciones pendientes del dueño
 
 - [ ] Rotar `ADMIN_API_KEY` — **diferida por decisión del dueño (16-dic)**: runbook con pasos, verificación y rollback en [`SECURITY_RUNBOOK.md`](SECURITY_RUNBOOK.md).
-- [ ] Actualizar toolchain Go local (mise) y re-correr `govulncheck` tras el bump de x/crypto.
+- [x] Actualizar toolchain Go local y re-correr `govulncheck` — hecho 16-dic (go1.26.12; 0 llamadas).
 - [ ] Decisión futura: refresh token en cookie `httpOnly` y CSP con nonces.
 
 ## Cómo re-escanear
