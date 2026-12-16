@@ -56,3 +56,24 @@ describe("whatsapp", () => {
     expect(text).toContain("sin recargo de pasarela");
   });
 });
+describe("whatsapp — nota de molienda", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("incluye la nota cuando la orden la trae", () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "573001234567");
+    const link = buildWhatsAppOrderLink({
+      ...order,
+      grind_note: "Molido (gruesa) — Prensa francesa",
+    });
+    const text = decodeURIComponent(link.split("text=")[1]);
+    expect(text).toContain("Molienda: Molido (gruesa) — Prensa francesa.");
+  });
+
+  it("no menciona molienda si la orden no la trae", () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "573001234567");
+    const text = decodeURIComponent(buildWhatsAppOrderLink(order).split("text=")[1]);
+    expect(text).not.toContain("Molienda");
+  });
+});

@@ -67,6 +67,19 @@ export default async function HomePage() {
         )}
       </Marquee>
 
+      {/* Recordatorio de molienda (GRIND_NOTE_PLAN): sticker bajo el hero */}
+      <section className="pb-2">
+        <div className="border-[2.5px] border-foreground bg-zine-yellow/25 p-4 shadow-hard-sm">
+          <p className="font-display text-xl uppercase">¿En grano o molido?</p>
+          <p className="mt-1 text-sm">
+            Al pagar dinos tu método de preparación y te ajustamos la molienda.{" "}
+            <Link href="/checkout" className="font-bold underline">
+              Ir al checkout →
+            </Link>
+          </p>
+        </div>
+      </section>
+
       {/* Lotes destacados */}
       <section className="py-14">
         <div className="flex items-baseline justify-between gap-4">

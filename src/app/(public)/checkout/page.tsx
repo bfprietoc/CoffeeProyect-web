@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/client";
 import { useCart } from "@/lib/query/cart";
 import { useAddresses, useIsAuthenticated } from "@/lib/query/orders";
+import { GrindNoteCard } from "@/components/checkout/grind-note-card";
 import { useCheckoutValidation, usePlaceOrder } from "@/lib/query/checkout";
 import { AddressSelector } from "@/components/checkout/address-selector";
 import { ValidationSummary } from "@/components/checkout/validation-summary";
@@ -123,12 +124,16 @@ function CheckoutFlow() {
     channels[0]?.id ?? null
   );
 
+  // Nota de molienda compuesta por la tarjeta del checkout (GRIND_NOTE_PLAN).
+  const [grindNote, setGrindNote] = useState("");
+
   function handleConfirm() {
     if (!effectiveSelectedId) return;
     placeOrder.mutate(
       {
         address_id: effectiveSelectedId,
         ...(channel ? { payment_channel: channel } : {}),
+        ...(grindNote ? { grind_note: grindNote } : {}),
       },
       {
         onSuccess: (order) => router.push(`/orders/${order.id}`),
@@ -173,6 +178,8 @@ function CheckoutFlow() {
             gatewayFeeCents={channel === "wompi" ? validation.data?.gateway_fee_cents ?? 0 : 0}
           />
         )}
+
+        <GrindNoteCard onNoteChange={setGrindNote} />
 
         {placeOrder.isError && (
           <p role="alert" className="border-[2.5px] border-destructive bg-destructive/5 p-3 text-sm font-bold text-destructive">

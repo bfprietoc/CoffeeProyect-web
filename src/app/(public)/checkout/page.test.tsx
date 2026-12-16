@@ -133,7 +133,12 @@ describe("CheckoutPage", () => {
 
     await user.click(confirm);
     // usePlaceOrder envuelve: mutationFn = (body) => placeOrder(body).
-    expect(placeOrder).toHaveBeenCalledWith({ address_id: "a1" });
+    // La tarjeta de molienda manda su default explícito (grano entero):
+    // el tostador nunca vuelve a adivinar la molienda.
+    expect(placeOrder).toHaveBeenCalledWith({
+      address_id: "a1",
+      grind_note: "Grano entero",
+    });
     await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/orders/o1"));
   });
 
@@ -199,6 +204,7 @@ describe("CheckoutPage", () => {
     expect(placeOrder).toHaveBeenCalledWith({
       address_id: "a1",
       payment_channel: "wompi",
+      grind_note: "Grano entero",
     });
     vi.unstubAllEnvs();
   });
