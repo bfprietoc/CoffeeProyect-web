@@ -56,7 +56,14 @@ después de verificar.)
 ## 2. Copia off-machine de backups (diferida — decide destino)
 
 Estado: backups diarios locales en `~/coffee/CoffeeProyect-web/backups/`
-(permisos 700/600, restore probado). Falta la copia fuera de la máquina.
+(permisos 700/600, retención 7 días, restore probado el 14-dic). Falta la
+copia fuera de la máquina.
+
+**Decisión del dueño (16-dic)**: por ahora solo copias en el mismo equipo
+(server); la copia off-machine queda **diferida hasta que exista un equipo de
+respaldo dedicado** para almacenamiento. Cuando exista: mismo patrón de
+rsync/rclone que abajo (permisos 600 en destino + prueba de restore
+desde la copia remota), apuntando al equipo nuevo en vez de a la nube.
 
 Destinos candidatos (decidir uno):
 
