@@ -113,3 +113,23 @@ describe("OrderDetailPage", () => {
     expect(screen.queryByRole("button", { name: /cancelar pedido/i })).not.toBeInTheDocument();
   });
 });
+
+describe("OrderDetailPage — nota de molienda", () => {
+  afterEach(() => {
+    vi.clearAllMocks();
+    clearSession();
+  });
+
+  it("muestra la nota de molienda cuando la orden la trae", async () => {
+    setTokens("a1", "r1");
+    vi.mocked(getOrder).mockResolvedValue({
+      ...order,
+      grind_note: "Molido (gruesa) — Prensa francesa",
+    });
+    renderDetail();
+
+    expect(await screen.findByTestId("order-grind-note")).toHaveTextContent(
+      "Molido (gruesa) — Prensa francesa",
+    );
+  });
+});

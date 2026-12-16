@@ -137,6 +137,17 @@ function OrderDetail({ id }: { id: string }) {
             </li>
           ))}
         </ul>
+        {o.grind_note ? (
+          <p
+            data-testid="order-grind-note"
+            className="mt-3 border-[2.5px] border-foreground/30 bg-muted/40 p-2 text-sm"
+          >
+            <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+              Molienda: 
+            </span>
+            {o.grind_note}
+          </p>
+        ) : null}
         <div className="mt-3 flex flex-col gap-1.5 border-t-2 border-dashed border-foreground/30 pt-3">
           {o.gateway_fee_cents ? (
             <>
