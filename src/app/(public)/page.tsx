@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "cn";
 import { CoffeeCard } from "@/components/catalog/coffee-card";
@@ -13,10 +14,27 @@ export default async function HomePage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
       {/* Hero mural: título + caja de la curva de tueste (demo 12) a la derecha */}
-      <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
+      <section className="relative grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
+        {/* Sticker del sello de la casa (mockup 46): el mark inclinado sobre la curva */}
+        <div
+          aria-hidden
+          className="absolute -top-4 right-0 hidden w-36 -rotate-6 border-[2.5px] border-foreground bg-card p-3 shadow-hard-sm md:block"
+        >
+          <Image src="/brand/mark.png" alt="" width={120} height={136} className="w-full" />
+          <p className="mt-2 text-center font-mono text-[9px] tracking-[0.18em] uppercase">
+            el sello de la casa
+          </p>
+        </div>
         <div className="md:self-center">
           <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
-            ☕ Café colombiano · tostado bajo pedido
+            <Image
+              src="/brand/mark.png"
+              alt=""
+              width={14}
+              height={16}
+              className="mr-1 inline-block align-[-2px]"
+            />{" "}
+            Café colombiano · tostado bajo pedido
           </p>
           <h1 className="mt-4 max-w-[16ch] font-display text-5xl leading-[0.95] tracking-tight uppercase md:text-7xl lg:text-[5.5rem]">
             <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">

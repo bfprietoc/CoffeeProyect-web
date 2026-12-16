@@ -133,3 +133,19 @@ describe("OrderDetailPage — nota de molienda", () => {
     );
   });
 });
+
+describe("OrderDetailPage — sello de la casa", () => {
+  afterEach(() => {
+    vi.clearAllMocks();
+    clearSession();
+  });
+
+  it("estampa el sello del tostador sobre la orden", async () => {
+    setTokens("a1", "r1");
+    vi.mocked(getOrder).mockResolvedValue(order);
+    renderDetail();
+
+    expect(await screen.findByTestId("order-stamp")).toBeInTheDocument();
+    expect(screen.getByTestId("order-stamp")).toHaveTextContent(/sellado/i);
+  });
+});
