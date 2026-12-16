@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, use, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ApiError } from "@/lib/api/client";
 import { useMounted } from "@/lib/hooks/use-mounted";
@@ -120,7 +121,32 @@ function OrderDetail({ id }: { id: string }) {
         </div>
       </div>
 
-      <section className="mt-6 border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+      <section className="relative mt-6 overflow-hidden border-[2.5px] border-foreground bg-card p-4 shadow-hard-sm">
+        {/* Marca de agua del sello (mockup 46): tinta desvanecida detrás del resumen */}
+        <Image
+          src="/brand/mark.png"
+          alt=""
+          width={260}
+          height={296}
+          aria-hidden
+          className="pointer-events-none absolute -right-10 -bottom-16 -rotate-6 opacity-10"
+        />
+        {/* Sello del tostador: se estampa sobre la orden */}
+        <div
+          data-testid="order-stamp"
+          className="absolute top-4 right-4 flex h-28 w-28 -rotate-12 flex-col items-center justify-center gap-0.5 rounded-full border-[3px] border-zine-green font-mono text-zine-green uppercase"
+        >
+          <span aria-hidden className="absolute inset-1.5 rounded-full border border-zine-green" />
+          <Image
+            src="/brand/mark.png"
+            alt=""
+            width={34}
+            height={39}
+            className="opacity-85 [filter:grayscale(1)_brightness(0.55)_sepia(0.2)]"
+          />
+          <span className="text-[9px] font-bold tracking-[0.16em]">Sellado</span>
+          <span className="text-[7.5px] tracking-[0.1em]">listo para tostar</span>
+        </div>
         <h2 className="font-display text-2xl uppercase">Ítems</h2>
         <ul className="mt-3 divide-y">
           {o.items.map((item) => (
