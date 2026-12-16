@@ -57,6 +57,7 @@ jobs:
         run: |
           go build -o coffee-api .
           JWT_SECRET=e2e-secret ADMIN_API_KEY=e2e-admin-key PORT=8080 \
+          CORS_ORIGIN=http://localhost:3001 \
             nohup ./coffee-api > backend.log 2>&1 &
           for i in $(seq 1 30); do
             curl -sf http://localhost:8080/health > /dev/null && exit 0
