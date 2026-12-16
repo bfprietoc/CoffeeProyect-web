@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>46 — El sello (marca en home)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; --green:#3f8f5f; --red:#bb2222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:"Karla",sans-serif; overflow-x:hidden; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; position:relative; }
+
+  /* ── header con el mark en el chip ─────────────────────────────── */
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .chip { display:inline-flex; align-items:center; gap:10px; border:2.5px solid var(--ink); background:var(--ink);
+    color:var(--paper); padding:6px 14px 6px 8px; font-family:"Anton",sans-serif; font-size:15px; letter-spacing:.06em;
+    text-transform:uppercase; box-shadow:4px 4px 0 rgba(29,26,20,.25); transform:rotate(-1deg); }
+  .chip img { width:26px; height:30px; object-fit:contain; filter:invert(1) brightness(1.6); }
+  .nav { display:flex; gap:8px; }
+  .nav a { border:2.5px solid var(--ink); padding:7px 12px; font-weight:700; font-size:11px; text-transform:uppercase;
+    text-decoration:none; color:var(--ink); box-shadow:3px 3px 0 var(--ink); background:#fff; }
+  .nav a:nth-child(1){ background:var(--yellow); transform:rotate(-1.5deg); }
+  .nav a:nth-child(2){ background:var(--green); color:#fff; transform:rotate(1deg); }
+
+  /* ── hero ──────────────────────────────────────────────────────── */
+  .hero { padding:56px 0 30px; position:relative; }
+  .hero h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.92; font-size:clamp(44px,8vw,104px); }
+  .hero h1 .l2 { display:inline-block; color:var(--pink); -webkit-text-stroke:2.5px var(--ink); text-shadow:5px 5px 0 var(--ink); transform:rotate(-1.2deg); }
+  .hero p { margin-top:20px; max-width:52ch; font-weight:500; font-size:16px; line-height:1.65; }
+  .hand { font-family:"Caveat",cursive; font-size:24px; font-weight:700; color:var(--orange); transform:rotate(-3deg); display:inline-block; margin-top:14px; }
+  .hero .mark-sticker { position:absolute; right:0; top:40px; width:150px; transform:rotate(6deg);
+    border:2.5px solid var(--ink); background:#fff; box-shadow:6px 6px 0 var(--ink); padding:14px; }
+  .hero .mark-sticker img { width:100%; display:block; }
+  .hero .mark-sticker span { display:block; margin-top:8px; font-family:"IBM Plex Mono",monospace; font-size:9px;
+    text-transform:uppercase; letter-spacing:.14em; text-align:center; }
+
+  /* ── la orden sellada ──────────────────────────────────────────── */
+  .sec-title { font-family:"Anton",sans-serif; font-size:26px; text-transform:uppercase; margin:44px 0 6px; }
+  .sec-sub { font-size:13px; color:#8a8272; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:22px; }
+  .order { position:relative; background:#fff; border:2.5px solid var(--ink); box-shadow:8px 8px 0 var(--ink);
+    padding:26px 28px 30px; overflow:hidden; transform:rotate(-.6deg); }
+  .order .watermark { position:absolute; right:-40px; bottom:-70px; width:340px; opacity:.10; transform:rotate(-8deg); pointer-events:none; }
+  .order h3 { font-family:"Anton",sans-serif; font-size:22px; text-transform:uppercase; }
+  .order .meta { font-family:"IBM Plex Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:#8a8272; margin-top:4px; }
+  .order ul { list-style:none; margin-top:16px; border-top:2px dashed rgba(29,26,20,.35); }
+  .order li { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dashed rgba(29,26,20,.25); font-size:14px; }
+  .order li b { font-family:"Anton",sans-serif; font-size:15px; }
+  .order .grind { margin-top:14px; border:2.5px solid rgba(29,26,20,.35); background:rgba(245,197,49,.18); padding:8px 12px; font-size:13px; }
+  .order .grind span { font-family:"IBM Plex Mono",monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:.12em; color:#8a8272; display:block; }
+  .order .total { display:flex; justify-content:space-between; align-items:baseline; margin-top:16px; }
+  .order .total .t { font-family:"Anton",sans-serif; font-size:30px; }
+  .stamp { position:absolute; top:18px; right:22px; width:118px; height:118px; border:3px solid var(--green); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transform:rotate(-12deg);
+    color:var(--green); font-family:"IBM Plex Mono",monospace; text-transform:uppercase; opacity:.9; }
+  .stamp::before { content:""; position:absolute; inset:5px; border:1.5px solid var(--green); border-radius:50%; }
+  .stamp img { width:34px; filter:grayscale(1) brightness(.55) sepia(.2); opacity:.85; }
+  .stamp .s1 { font-size:9px; font-weight:700; letter-spacing:.14em; }
+  .stamp .s2 { font-size:7.5px; letter-spacing:.1em; }
+
+  /* ── dónde vive ────────────────────────────────────────────────── */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:24px; padding:26px 0 60px; }
+  .panel { background:#fff; border:2.5px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:18px; }
+  .panel h4 { font-family:"IBM Plex Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.14em; color:#8a8272; margin-bottom:12px; }
+  .panel .demo-auth { border:2.5px solid var(--ink); background:var(--paper); padding:18px; text-align:center; }
+  .panel .demo-auth img { width:52px; }
+  .panel .demo-auth p { font-family:"Anton",sans-serif; text-transform:uppercase; font-size:18px; margin-top:8px; }
+  .panel .demo-404 { border:2.5px solid var(--ink); background:var(--ink); color:var(--paper); padding:18px; text-align:center; }
+  .panel .demo-404 img { width:44px; filter:invert(1) brightness(1.7); }
+  .panel .demo-404 p { font-family:"Anton",sans-serif; text-transform:uppercase; font-size:16px; margin-top:8px; }
+  .panel .demo-404 span { font-size:12px; color:var(--yellow); font-weight:700; }
+  .panel .demo-fav { display:flex; gap:14px; align-items:center; }
+  .panel .tab { border:2.5px solid var(--ink); background:var(--paper); display:flex; align-items:center; gap:8px; padding:6px 10px; font-size:11px; font-weight:700; }
+  .panel .tab img { width:16px; height:18px; }
+  footer { border-top:3px solid var(--ink); padding:22px 0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:12px; text-transform:uppercase; }
+  @media (max-width:760px){ .hero .mark-sticker{display:none;} .stamp{width:92px;height:92px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <span class="chip"><img src="/brand/mark.png" alt=""> Beardtisan</span>
+    <nav class="nav"><a href="#orden">El sello</a><a href="#vive">Dónde vive</a></nav>
+  </header>
+
+  <section class="hero">
+    <div class="mark-sticker"><img src="/brand/mark.png" alt="Marca Beardtisan"><span>el sello de la casa</span></div>
+    <h1>BEARDTISAN<br><span class="l2">SELLADO A MANO</span></h1>
+    <p>Propuesta de marca: la cara barbada deja de ser un emoji y pasa a ser el <b>sello del tostador</b> — vive en el header,
+       en la pestaña del navegador y se estampa en tus pedidos.</p>
+    <span class="hand">mockup 46 — solo para decidir el estilo ↓</span>
+  </section>
+
+  <h2 class="sec-title" id="orden">La orden, sellada</h2>
+  <p class="sec-sub">El gesto firma: marca de agua detrás + sello girado en la esquina</p>
+  <div class="order">
+    <img class="watermark" src="/brand/mark.png" alt="">
+    <div class="stamp"><img src="/brand/mark.png" alt=""><span class="s1">Sellado</span><span class="s2">listo para tostar</span></div>
+    <h3>Pedido #f773ccb6</h3>
+    <p class="meta">16 dic 2026 · wompi · pagado</p>
+    <ul>
+      <li><span>2 × Gesha — Finca Buenos Aires (250 g)</span><b>$ 70.000</b></li>
+      <li><span>1 × Blend Castillo+Colombia (250 g)</span><b>$ 25.000</b></li>
+    </ul>
+    <p class="grind"><span>Molienda</span>Molido (media) — Filtro de goteo / drip</p>
+    <div class="total"><span class="meta">Total</span><span class="t">$ 95.000</span></div>
+  </div>
+
+  <h2 class="sec-title" id="vive">Dónde vive el mark</h2>
+  <p class="sec-sub">Header · auth · 404 · pestaña</p>
+  <div class="grid">
+    <div class="panel">
+      <h4>Login / registro</h4>
+      <div class="demo-auth"><img src="/brand/mark.png" alt=""><p>Inicia sesión</p></div>
+    </div>
+    <div class="panel">
+      <h4>404</h4>
+      <div class="demo-404"><img src="/brand/mark.png" alt=""><p>Se pasó de tueste</p><span>esta página no existe</span></div>
+    </div>
+    <div class="panel">
+      <h4>Pestaña del navegador</h4>
+      <div class="demo-fav">
+        <span class="tab"><img src="/brand/mark.png" alt=""> Beardtisan — Tostadores…</span>
+        <span class="tab"><img src="/brand/mark.png" alt="" style="width:32px;height:36px"> 32 px</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Beardtisan</span>
+    <span>mockup de marca — no es la página real</span>
+  </footer>
+</div>
+</body>
+</html>
