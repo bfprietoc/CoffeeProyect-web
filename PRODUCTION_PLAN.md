@@ -169,8 +169,8 @@ La más grande: backend + frontend + dinero real. Ir en sub-passos verificables.
   - [ ] Sweeper canceló la orden de prueba expired (o confirmar TTL 24 h del canal manual)
 - [ ] Actualizar `README.md` (estado del proyecto, versión, dominio) y planes
 - [ ] Rotar `ADMIN_API_KEY` de producción (pendiente de seguridad desde antes — se pegó
-      en plaintext una vez): generar nuevo con `openssl rand -hex 32`, actualizar `.env`
-      del server, redeploy de api
+      en plaintext una vez) — **diferida por decisión del dueño (16-dic)**: runbook
+      completo con verificación y rollback en `SECURITY_RUNBOOK.md`
 - [x] Parar tunnel de pruebas local (`systemctl --user stop coffee-tunnel` en omarchy-x1) — (inactive; disable ejecutado 14-dic)
       si ya no se usa
 
