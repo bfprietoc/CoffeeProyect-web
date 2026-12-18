@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001",
   ),
   title: {
-    default: "Beardtisan — Tostadores de café de especialidad",
+    default: "Beardtisan Coffee Roasters — Café de especialidad tostado bajo pedido",
     template: "%s — Beardtisan",
   },
   description:
