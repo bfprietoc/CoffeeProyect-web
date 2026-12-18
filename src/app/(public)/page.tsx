@@ -37,13 +37,25 @@ export default async function HomePage() {
             Café colombiano · tostado bajo pedido
           </p>
           <h1 className="mt-4 max-w-[16ch] font-display text-5xl leading-[0.95] tracking-tight uppercase md:text-7xl lg:text-[5.5rem]">
-            <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">
-              Beardtisan
+            {/* Lockup de marca: el sello inline con el wordmark, escalando con el título */}
+            <span className="inline-flex items-center gap-[0.18em]">
+              <Image
+                src="/brand/mark.png"
+                alt=""
+                width={90}
+                height={102}
+                priority
+                className="h-[0.82em] w-auto shrink-0 -rotate-3"
+              />
+              <span className="inline-block -rotate-1 bg-zine-pink px-3 text-white [-webkit-text-stroke:2.5px_var(--foreground)] [text-shadow:5px_5px_0_var(--foreground)]">
+                Beardtisan
+              </span>
             </span>
             <br />
-            tostadores
-            <br />
-            de café
+            {/* Sufijo de marca en inglés (categoría del rubro); el copy de venta sigue en español */}
+            <span className="mt-[0.14em] inline-block -rotate-1 bg-zine-yellow px-2 py-[0.1em] font-mono text-[0.24em] font-bold tracking-[0.3em] text-foreground uppercase shadow-hard-sm">
+              Coffee Roasters
+            </span>
           </h1>
           <HandNote className="mt-6">← lotes reales, stock de verdad</HandNote>
           <p className="mt-4 max-w-[46ch] border-[2.5px] border-foreground bg-card p-4 text-base font-medium shadow-hard-sm">
