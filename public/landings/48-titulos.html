@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>48 — Título y logo: 8 propuestas</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1a14; --paper:#f5f0e0; --pink:#f0567a; --yellow:#f5c531; --blue:#3457d5; --orange:#f0762b; --green:#3f8f5f; --red:#bb2222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--ink); color:var(--paper); font-family:"Karla",sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+  .head { padding:48px 0 8px; }
+  .head h1 { font-family:"Anton",sans-serif; text-transform:uppercase; line-height:.94; font-size:clamp(34px,5.5vw,64px); }
+  .head h1 em { font-style:normal; color:var(--yellow); -webkit-text-stroke:2px var(--paper); text-shadow:4px 4px 0 var(--pink); }
+  .head p { margin-top:14px; max-width:66ch; font-size:14.5px; line-height:1.6; color:#cfc8b8; }
+  .hand { font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:var(--orange); transform:rotate(-2deg); display:inline-block; margin-top:10px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:26px; padding:36px 0 60px; }
+  .box { background:var(--paper); color:var(--ink); border:3px solid var(--paper); box-shadow:8px 8px 0 rgba(245,240,224,.2); }
+  .box .strip { background:var(--pink); color:#fff; font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.14em; padding:6px 12px; display:flex; justify-content:space-between; gap:8px; }
+  .box .strip .star { color:var(--yellow); }
+  .box .stage { padding:30px 22px 26px; display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-height:210px; }
+  .box .note { border-top:2px dashed rgba(29,26,20,.35); padding:10px 14px 12px; font-size:12.5px; line-height:1.5; color:#4a443a; }
+  .box .note b { text-transform:uppercase; font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.1em; color:#8a8272; display:block; margin-bottom:3px; }
+  .box.dark { background:var(--ink); color:var(--paper); }
+  .box.dark .note { border-top-color:rgba(245,240,224,.3); color:#cfc8b8; }
+  .box.dark .note b { color:#8a8272; }
+
+  .mark { width:auto; }
+  /* 01 actual */
+  .v1 .row { display:flex; align-items:center; gap:.18em; }
+  .v1 .row img { height:64px; transform:rotate(-3deg); }
+  .v1 .word { display:inline-block; transform:rotate(-1deg); background:var(--pink); color:#fff; font-family:"Anton",sans-serif;
+    font-size:44px; line-height:1; padding:6px 12px; text-transform:uppercase; -webkit-text-stroke:2px var(--ink); text-shadow:4px 4px 0 var(--ink); }
+  .v1 .suf { display:inline-block; transform:rotate(-1deg); background:var(--yellow); color:var(--ink); font-family:"IBM Plex Mono",monospace;
+    font-weight:700; font-size:13px; letter-spacing:.3em; text-transform:uppercase; padding:4px 10px; box-shadow:3px 3px 0 var(--ink); }
+  /* 02 sello circular */
+  .v2 { align-items:center !important; }
+  .v2 .seal { width:190px; }
+  /* 03 apilado limpio */
+  .v3 img { height:74px; }
+  .v3 .word { font-family:"Anton",sans-serif; font-size:46px; text-transform:uppercase; line-height:.9; letter-spacing:.01em; }
+  .v3 .suf { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:#8a8272; }
+  /* 04 manuscrita */
+  .v4 .word { font-family:"Anton",sans-serif; font-size:46px; text-transform:uppercase; color:transparent; -webkit-text-stroke:2.5px var(--ink); line-height:.9; }
+  .v4 .hand { font-family:"Caveat",cursive; font-size:26px; font-weight:700; color:var(--orange); transform:rotate(-3deg); }
+  /* 05 lab mono */
+  .v5 .word { font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:34px; text-transform:uppercase; letter-spacing:.06em; }
+  .v5 .word::after { content:"_"; color:var(--green); }
+  .v5 .chip { display:inline-flex; align-items:center; gap:10px; border:2.5px solid var(--ink); padding:4px 10px; }
+  .v5 .chip img { height:34px; }
+  .v5 .suf { font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.3em; text-transform:uppercase; color:#8a8272; }
+  /* 06 editorial serif */
+  .v6 .word { font-family:"Playfair Display",serif; font-weight:900; font-style:italic; font-size:52px; line-height:.9; }
+  .v6 .suf { font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:var(--green); }
+  .v6 .rule { width:70%; height:3px; background:var(--ink); }
+  /* 07 barra tinta */
+  .v7 .bar { background:var(--ink); color:var(--paper); display:inline-flex; align-items:center; gap:12px; padding:10px 18px; }
+  .v7 .bar img { height:40px; filter:invert(1) brightness(1.7); }
+  .v7 .bar span { font-family:"Anton",sans-serif; font-size:30px; text-transform:uppercase; letter-spacing:.03em; }
+  .v7 .suf { font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink); background:var(--yellow); padding:3px 8px; }
+  /* 08 tarjeta / etiqueta */
+  .v8 .tag { border:2.5px solid var(--ink); background:#fff; box-shadow:5px 5px 0 var(--ink); padding:16px 20px; display:flex; align-items:center; gap:14px; transform:rotate(-1.5deg); }
+  .v8 .tag img { height:56px; }
+  .v8 .tag .word { font-family:"Anton",sans-serif; font-size:30px; text-transform:uppercase; line-height:.9; }
+  .v8 .tag .suf { font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.26em; text-transform:uppercase; color:#8a8272; margin-top:4px; }
+  .v8 .tape { position:relative; }
+  /* 09 ticket de tostaduría */
+  .v9 .ticket { background:#fff; border:2.5px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:14px 18px; display:flex; align-items:center; gap:14px; transform:rotate(-1deg); }
+  .v9 .ticket img { height:44px; }
+  .v9 .ticket .word { font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:20px; text-transform:uppercase; letter-spacing:.04em; }
+  .v9 .ticket .suf { font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:#8a8272; border-top:1.5px dashed rgba(29,26,20,.4); margin-top:5px; padding-top:5px; }
+  .v9 .ticket .n { font-family:"IBM Plex Mono",monospace; font-size:9px; color:var(--red); margin-left:auto; align-self:flex-start; }
+  /* 10 dos tonos */
+  .v10 .word { font-family:"Anton",sans-serif; font-size:54px; text-transform:uppercase; line-height:.9; }
+  .v10 .word .a { color:var(--ink); text-shadow:4px 4px 0 var(--ink); }
+  .v10 .word .b { color:var(--pink); text-shadow:4px 4px 0 var(--ink); }
+  .v10 .suf { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.4em; text-transform:uppercase; color:#8a8272; }
+  /* 11 highlighter */
+  .v11 .word { display:inline-block; font-family:"Anton",sans-serif; font-size:48px; text-transform:uppercase; line-height:1;
+    background:linear-gradient(transparent 42%, var(--pink) 42%, var(--pink) 90%, transparent 90%); padding:0 6px; }
+  .v11 .row { display:flex; align-items:center; gap:12px; }
+  .v11 .row img { height:58px; transform:rotate(-3deg); }
+  .v11 .suf { font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:var(--orange); transform:rotate(-2deg); }
+  /* 12 letrero en arco */
+  .v12 { align-items:center !important; }
+  .v12 svg { width:250px; }
+  .v12 .under { font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.34em; text-transform:uppercase; color:#8a8272; margin-top:6px; }
+  /* 13 neón sobre tinta */
+  .v13 .word { font-family:"Anton",sans-serif; font-size:46px; text-transform:uppercase; color:var(--paper); text-shadow:4px 4px 0 var(--pink); }
+  .v13 .row { display:flex; align-items:center; gap:12px; }
+  .v13 .row img { height:54px; filter:invert(1) brightness(1.7); }
+  .v13 .suf { font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--yellow); }
+  /* 14 marco a mano */
+  .v14 svg.frame { position:absolute; }
+  .v14 .stack { position:relative; padding:16px 22px; }
+  .v14 .word { font-family:"Anton",sans-serif; font-size:40px; text-transform:uppercase; line-height:.9; }
+  .v14 .row { display:flex; align-items:center; gap:12px; }
+  .v14 .row img { height:50px; transform:rotate(-3deg); }
+  .v14 .suf { font-family:"Caveat",cursive; font-size:20px; font-weight:700; color:var(--green); transform:rotate(-2deg); margin-top:6px; }
+
+  footer { border-top:3px solid var(--paper); padding:18px 0 36px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-weight:700; font-size:11px; text-transform:uppercase; color:#cfc8b8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>TÍTULO & LOGO — <em>OCHO CAMINOS</em></h1>
+    <p>El bloque de marca del home (sello + wordmark + sufijo) en ocho tratamientos distintos sobre el mismo mark.
+       Cada cuadro dice para qué sirve; la estrella es mi propuesta.</p>
+    <span class="hand">mockup 48 — elige número o mezcla</span>
+  </header>
+
+  <div class="grid">
+    <section class="box">
+      <div class="strip"><span>01 · actual (referencia)</span><span>hoy en develop</span></div>
+      <div class="stage v1">
+        <div class="row"><img src="/brand/mark.png" alt=""><span class="word">Beardtisan</span></div>
+        <span class="suf">Coffee Roasters</span>
+      </div>
+      <p class="note"><b>lectura</b>El sticker rosa manda: es el más ruidoso y el más reconocible. La cinta amarilla ancha compite con el wordmark.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>02 · sello circular ★</span><span class="star">mi propuesta</span></div>
+      <div class="stage v2">
+        <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Sello Beardtisan Coffee Roasters">
+          <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
+          <circle cx="100" cy="100" r="94" fill="none" stroke="#3f8f5f" stroke-width="4"></circle>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#3f8f5f" stroke-width="1.5"></circle>
+          <text font-family="IBM Plex Mono, monospace" font-size="15.5" font-weight="700" letter-spacing="4.5" fill="#3f8f5f">
+            <textPath href="#circ">BEARDTISAN · COFFEE ROASTERS · TOSTADO BAJO PEDIDO ·</textPath>
+          </text>
+          <image href="/brand/mark.png" x="58" y="52" width="84" height="95" style="filter:grayscale(1) brightness(.5) sepia(.2)" opacity=".9"></image>
+        </svg>
+      </div>
+      <p class="note"><b>lectura</b>El sello de verdad: anillo verde con el nombre corriendo en círculo y la cara al centro. Es el gesto «tostador que estampa»; funciona solo, sin wordmark grande al lado.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>03 · apilado limpio</span><span>label de tostaduría</span></div>
+      <div class="stage v3">
+        <img src="/brand/mark.png" alt="">
+        <span class="word">Beardtisan</span>
+        <span class="suf">Coffee Roasters</span>
+      </div>
+      <p class="note"><b>lectura</b>Cero cajas: mark, wordmark en tinta y sufijo mono gris. Elegante y serio; pierde el gritito zine del home.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>04 · contorno + mano</span><span>zine suave</span></div>
+      <div class="stage v4">
+        <div class="row" style="display:flex;align-items:center;gap:14px">
+          <img src="/brand/mark.png" alt="" style="height:64px;transform:rotate(-3deg)">
+          <span class="word">Beardtisan</span>
+        </div>
+        <span class="hand">tostado bajo pedido en Colombia</span>
+      </div>
+      <p class="note"><b>lectura</b>Wordmark hueco (solo contorno) + el descriptor en letra manuscrita naranja: mantiene el español a la vista y baja el volumen del bloque.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>05 · lab mono</span><span>ficha técnica</span></div>
+      <div class="stage v5">
+        <span class="chip"><img src="/brand/mark.png" alt=""><span class="word">beardtisan</span></span>
+        <span class="suf">coffee roasters — lote vivo</span>
+      </div>
+      <p class="note"><b>lectura</b>Todo mono en minúsculas con el sello dentro de un chip con borde: estética de laboratorio/ficha. Muy de marca, poco de mural.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>06 · editorial serif</span><span>contraste fino</span></div>
+      <div class="stage v6">
+        <span class="word">Beardtisan</span>
+        <span class="rule"></span>
+        <span class="suf">Coffee Roasters · Colombia</span>
+      </div>
+      <p class="note"><b>lectura</b>Serif itálica de revista + filete + sufijo mono verde. El más «especialidad premium»; choca un poco con el zine del resto del sitio.</p>
+    </section>
+
+    <section class="box dark">
+      <div class="strip"><span>07 · barra tinta</span><span>eco del marquee</span></div>
+      <div class="stage v7">
+        <span class="bar"><img src="/brand/mark.png" alt=""><span>Beardtisan</span></span>
+        <span class="suf">Coffee Roasters</span>
+      </div>
+      <p class="note"><b>lectura</b>El wordmark dentro de una barra de tinta con el sello invertido: repite el lenguaje del marquee del home. El sufijo en cinta sigue ancha.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>08 · etiqueta cosida</span><span>bolsa de café</span></div>
+      <div class="stage v8">
+        <span class="tag">
+          <img src="/brand/mark.png" alt="">
+          <span>
+            <span class="word">Beardtisan</span>
+            <span class="suf" style="display:block">Coffee Roasters</span>
+          </span>
+        </span>
+      </div>
+      <p class="note"><b>lectura</b>El lockup completo dentro de una etiqueta con sombra dura e inclinación: es literalmente la etiqueta de la bolsa de 250 g. Coherente con el producto.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>09 · ticket de tostaduría</span><span>recibo</span></div>
+      <div class="stage v9">
+        <span class="ticket">
+          <img src="/brand/mark.png" alt="">
+          <span>
+            <span class="word">Beardtisan</span>
+            <span class="suf" style="display:block">Coffee Roasters — tostado bajo pedido</span>
+          </span>
+          <span class="n">N° 001</span>
+        </span>
+      </div>
+      <p class="note"><b>lectura</b>El lockup como ticket de compra: mono, numerado y con regla punteada. Cuenta la historia de «te lo tostamos cuando pides».</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>10 · dos tonos</span><span>sin caja</span></div>
+      <div class="stage v10">
+        <div style="display:flex;align-items:center;gap:14px">
+          <img src="/brand/mark.png" alt="" style="height:64px;transform:rotate(-3deg)">
+          <span class="word"><span class="a">Beard</span><span class="b">tisan</span></span>
+        </div>
+        <span class="suf">Coffee Roasters</span>
+      </div>
+      <p class="note"><b>lectura</b>El wordmark partido en dos tintas con sombra dura, sin caja rosa: misma energía que 01 pero la mitad de peso visual.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>11 · highlighter ★2</span><span class="star">mención de honor</span></div>
+      <div class="stage v11">
+        <div class="row"><img src="/brand/mark.png" alt=""><span class="word">Beardtisan</span></div>
+        <span class="suf">tostado bajo pedido en Colombia</span>
+      </div>
+      <p class="note"><b>lectura</b>El trazo rosa como resaltador de marca-highlighter detrás del wordmark (no caja completa): el más fresco de la lista y el español en letra de mano. Mi segunda favorita.</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>12 · letrero en arco</span><span>panadería fina</span></div>
+      <div class="stage v12">
+        <svg viewBox="0 0 300 150" role="img" aria-label="Beardtisan en arco">
+          <defs><path id="arc" d="M25,120 A110,110 0 0 1 275,120"></path></defs>
+          <text font-family="Anton, sans-serif" font-size="34" fill="#1d1a14" letter-spacing="3">
+            <textPath href="#arc" startOffset="50%" text-anchor="middle">BEARDTISAN</textPath>
+          </text>
+          <image href="/brand/mark.png" x="112" y="62" width="76" height="86"></image>
+        </svg>
+        <span class="under">coffee roasters</span>
+      </div>
+      <p class="note"><b>lectura</b>Letrero de arco con la cara al centro: cálido y artesanal; ocupa menos ancho que una caja horizontal.</p>
+    </section>
+
+    <section class="box dark">
+      <div class="strip"><span>13 · neón sobre tinta</span><span>modo noche</span></div>
+      <div class="stage v13">
+        <div class="row"><img src="/brand/mark.png" alt=""><span class="word">Beardtisan</span></div>
+        <span class="suf">Coffee Roasters</span>
+      </div>
+      <p class="note"><b>lectura</b>Wordmark en papel con sombra rosa dura sobre tinta, sello invertido: el único pensado para fondo oscuro (si algún día hay modo noche o banner).</p>
+    </section>
+
+    <section class="box">
+      <div class="strip"><span>14 · marco a mano</span><span>dibujado</span></div>
+      <div class="stage v14">
+        <span class="stack">
+          <svg class="frame" style="inset:0;width:100%;height:100%" viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden>
+            <path d="M4,6 C60,2 150,3 216,5 C218,30 217,60 215,85 C150,88 60,87 5,85 C3,60 3,30 4,6 Z" fill="none" stroke="#1d1a14" stroke-width="2.5"></path>
+          </svg>
+          <span class="row"><img src="/brand/mark.png" alt=""><span class="word">Beardtisan</span></span>
+        </span>
+        <span class="suf">el sello de la casa ↓</span>
+      </div>
+      <p class="note"><b>lectura</b>Marco dibujado a mano (trazo irregular) en vez de caja dura: el más «hecho por humanos» de la lista; combina con las anotaciones Caveat del sitio.</p>
+    </section>
+  </div>
+
+  <footer>
+    <span>© 2026 Beardtisan</span>
+    <span>mockup de marca — no es la página real</span>
+  </footer>
+</div>
+</body>
+</html>
