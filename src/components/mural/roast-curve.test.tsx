@@ -40,10 +40,10 @@ describe("RoastCurve", () => {
 
   it("con el scroll dibuja la curva y avanza el punto (scrollytelling)", () => {
     mockRafSync();
-    Object.defineProperty(window, "scrollY", { value: 400, writable: true, configurable: true });
+    Object.defineProperty(window, "scrollY", { value: 125, writable: true, configurable: true });
     const { container } = render(<RoastCurve />);
 
-    // progreso = 400 / 800 = 0.5
+    // progreso = 125 / 250 = 0.5 (SCROLL_VIEWPORTS 0.25 × innerHeight 1000)
     const paths = container.querySelectorAll("path[stroke='#b0652a']");
     const main = paths[1];
     expect(Number(main.getAttribute("stroke-dashoffset"))).toBeCloseTo(0.5, 2);

@@ -17,6 +17,9 @@ interface BeanFieldProps {
 }
 
 interface Bean {
+  /** Posición normalizada (0..1): sobrevivir a resizes sin regenerar. */
+  nx: number;
+  ny: number;
   x: number;
   y: number;
   vx: number;
@@ -73,8 +76,23 @@ export function BeanField({
     });
 
     function resize() {
-      W = canvas!.clientWidth;
-      H = canvas!.clientHeight;
+      const w = canvas!.clientWidth;
+      const h = canvas!.clientHeight;
+      // Reescala las posiciones en vez de regenerarlas: en móvil la barra del
+      // navegador aparece/desaparece con el scroll y dispara resize; un
+      // regenerate telepuertoaba todos los granos a posiciones random.
+      if (W > 0 && H > 0 && beans.length > 0 && (w !== W || h !== H)) {
+        const sx = w / W;
+        const sy = h / H;
+        for (const b of beans) {
+          b.x *= sx;
+          b.y *= sy;
+          b.nx = b.x / w;
+          b.ny = b.y / h;
+        }
+      }
+      W = w;
+      H = h;
       canvas!.width = W * dpr;
       canvas!.height = H * dpr;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -82,8 +100,10 @@ export function BeanField({
 
     function place() {
       beans = Array.from({ length: count }, () => ({
-        x: rand(0, W),
-        y: rand(0, H),
+        nx: Math.random(),
+        ny: Math.random(),
+        x: 0,
+        y: 0,
         vx: rand(-0.12, 0.12),
         vy: rand(-0.1, 0.1),
         rot: rand(0, Math.PI * 2),
@@ -92,6 +112,10 @@ export function BeanField({
         size: rand(7.5, 16.5),
         tone: Math.random(),
       }));
+      for (const b of beans) {
+        b.x = b.nx * W;
+        b.y = b.ny * H;
+      }
     }
 
     function drawBean(b: Bean) {
@@ -178,7 +202,6 @@ export function BeanField({
     };
     const onResize = () => {
       resize();
-      place();
     };
     const onVisibility = () => {
       running = !document.hidden;

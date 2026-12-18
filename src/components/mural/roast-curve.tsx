@@ -22,8 +22,11 @@ const DATA: [number, number][] = [
 ];
 
 const MAX_MIN = 13;
-/** Viewports de scroll que tardan en dibujar la curva completa. */
-const SCROLL_VIEWPORTS = 0.8;
+/** Viewports de scroll que tardan en dibujar la curva completa. Debe caber
+ * dentro de la ventana donde la curva queda sticky en el home (~25-30 vh de
+ * recorrido mientras el hero sale de pantalla): así el tueste termina justo
+ * antes de que la curva se suelte. */
+const SCROLL_VIEWPORTS = 0.25;
 /** Píxeles de rueda (acumulados) para dibujar la curva completa. */
 const WHEEL_RANGE = 900;
 /** Umbral de completitud: con flotantes, `>= 1` exacto puede nunca darse. */
