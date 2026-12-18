@@ -5,7 +5,7 @@ import { CoffeeCard } from "@/components/catalog/coffee-card";
 import { buttonVariants } from "@/components/ui/button";
 import { Marquee } from "@/components/ui/marquee";
 import { HandNote } from "@/components/ui/hand-note";
-import { RoastCurve } from "@/components/mural/roast-curve";
+import { PinnedRoastCurve } from "@/components/mural/pinned-roast-curve";
 import { getFeaturedCoffees } from "@/lib/server/coffees";
 
 export default async function HomePage() {
@@ -64,12 +64,11 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* Celda que se estira a toda la fila: dentro, la curva puede
-            quedarse fija (sticky) mientras se recorre la página */}
+        {/* La curva queda fija en pantalla mientras el scroll dibuja el
+            tueste y se suelta cuando termina (PinnedRoastCurve). En móvil
+            fluye en su lugar normal. */}
         <div className="md:self-stretch">
-          <div className="md:sticky md:top-24">
-            <RoastCurve className="motion-safe:md:rotate-1" />
-          </div>
+          <PinnedRoastCurve />
         </div>
       </section>
 
