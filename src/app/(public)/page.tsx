@@ -14,17 +14,7 @@ export default async function HomePage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
       {/* Hero mural: título + caja de la curva de tueste (demo 12) a la derecha */}
-      <section className="relative grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
-        {/* Sticker del sello de la casa (mockup 46): el mark inclinado sobre la curva */}
-        <div
-          aria-hidden
-          className="absolute -top-4 right-0 hidden w-36 -rotate-6 border-[2.5px] border-foreground bg-card p-3 shadow-hard-sm md:block"
-        >
-          <Image src="/brand/mark.png" alt="" width={120} height={136} className="w-full" />
-          <p className="mt-2 text-center font-mono text-[9px] tracking-[0.18em] uppercase">
-            el sello de la casa
-          </p>
-        </div>
+      <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
         <div className="md:self-center">
           <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
             <Image
