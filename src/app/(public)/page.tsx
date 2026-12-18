@@ -67,7 +67,9 @@ export default async function HomePage() {
         {/* Celda que se estira a toda la fila: dentro, la curva puede
             quedarse fija (sticky) mientras se recorre la página */}
         <div className="md:self-stretch">
-          <RoastCurve className="motion-safe:md:rotate-1" />
+          <div className="md:sticky md:top-24">
+            <RoastCurve className="motion-safe:md:rotate-1" />
+          </div>
         </div>
       </section>
 
