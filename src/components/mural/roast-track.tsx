@@ -13,9 +13,13 @@ import { RoastCurve } from "./roast-curve";
  */
 export function RoastTrack() {
   const trackRef = useRef<HTMLElement>(null);
+  // La pista de 240vh y el sticky son solo desktop (md+): en viewports
+  // cortos o móviles la caja de la curva es más alta que la ventana y un
+  // sticky ahí la dejaba tapando secciones posteriores (los banners).
+  // En móvil la curva fluye en su lugar normal.
   return (
-    <section ref={trackRef} aria-label="Curva de tueste" className="relative h-[240vh]">
-      <div className="sticky top-24 mx-auto max-w-3xl px-4">
+    <section ref={trackRef} aria-label="Curva de tueste" className="relative py-10 md:h-[240vh] md:py-0">
+      <div className="mx-auto max-w-3xl px-4 md:sticky md:top-24">
         <RoastCurve trackRef={trackRef} />
       </div>
     </section>
