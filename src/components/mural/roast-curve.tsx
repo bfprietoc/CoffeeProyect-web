@@ -76,11 +76,15 @@ interface RoastCurveProps {
   /** Pie de la caja (eq. .cap de la demo). */
   caption?: string;
   className?: string;
+  /** Pista dedicada (RoastTrack): el progreso pasa a ser relativo a esta
+   * sección en vez del scroll de página completa. */
+  trackRef?: React.RefObject<HTMLElement | null>;
 }
 
 export function RoastCurve({
   caption = "curva de tueste — Huila Caturra",
   className,
+  trackRef,
 }: RoastCurveProps) {
   const [progress, setProgress] = useState(0);
   // Con el puntero encima, la caja se queda fija (sticky) durante el scroll
@@ -107,8 +111,20 @@ export function RoastCurve({
       return () => cancelAnimationFrame(id);
     }
 
-    const scrollProgress = () =>
-      clamp01(window.scrollY / (window.innerHeight * SCROLL_VIEWPORTS));
+    const scrollProgress = () => {
+      // Modo pista (RoastTrack): el progreso es relativo a la pista — empieza
+      // cuando su centro llega al centro del viewport y termina cuando su
+      // borde inferior llega ahí (~2 viewports de recorrido, independiente
+      // de la altura del hero). Sin pista: scroll de página completo.
+      const track = trackRef?.current;
+      if (track) {
+        const rect = track.getBoundingClientRect();
+        const denom = rect.height - window.innerHeight * 0.5;
+        if (denom <= 0) return 0;
+        return clamp01((window.innerHeight * 0.5 - rect.top) / denom);
+      }
+      return clamp01(window.scrollY / (window.innerHeight * SCROLL_VIEWPORTS));
+    };
 
     const onScroll = () => {
       cancelAnimationFrame(rafRef.current);
@@ -155,7 +171,8 @@ export function RoastCurve({
       // Al salir del home, los granos vuelven al tueste medio de la demo 32.
       setBeanRoast(DEFAULT_ROAST);
     };
-  }, []);
+    // trackRef es un ref estable: no re-suscribe, solo satisface la regla.
+  }, [trackRef]);
 
   const minute = progress * MAX_MIN;
   const [dotX, dotY] = pt(minute, tempAt(minute));
