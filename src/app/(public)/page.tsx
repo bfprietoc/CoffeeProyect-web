@@ -5,7 +5,7 @@ import { CoffeeCard } from "@/components/catalog/coffee-card";
 import { buttonVariants } from "@/components/ui/button";
 import { Marquee } from "@/components/ui/marquee";
 import { HandNote } from "@/components/ui/hand-note";
-import { PinnedRoastCurve } from "@/components/mural/pinned-roast-curve";
+import { RoastTrack } from "@/components/mural/roast-track";
 import { getFeaturedCoffees } from "@/lib/server/coffees";
 
 export default async function HomePage() {
@@ -13,8 +13,9 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
-      {/* Hero mural: título + caja de la curva de tueste (demo 12) a la derecha */}
-      <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
+      {/* Hero mural: título y copy; la curva de tueste tiene su propia pista
+          (RoastTrack) justo debajo, para no superponerse con nada */}
+      <section className="py-16 md:py-24">
         <div className="md:self-center">
           <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
             <Image
@@ -64,13 +65,11 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* La curva queda fija en pantalla mientras el scroll dibuja el
-            tueste y se suelta cuando termina (PinnedRoastCurve). En móvil
-            fluye en su lugar normal. */}
-        <div className="md:self-stretch">
-          <PinnedRoastCurve />
-        </div>
       </section>
+
+      {/* Pista de scrollytelling: la curva sticky dibuja el tueste en ~2
+          viewports de scroll; los granos del fondo se tuestean con ella */}
+      <RoastTrack />
 
       {/* Marquesina de la casa */}
       <Marquee className="-mx-4">
