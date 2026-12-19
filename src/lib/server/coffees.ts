@@ -31,10 +31,13 @@ export async function getFeaturedCoffees(limit = 6): Promise<Coffee[]> {
     // (con su sticker rojo y botón deshabilitado) — pedido del dueño.
     // Pero ordenados: disponibles primero, agotados al final (orden estable
     // dentro de cada grupo), para que el home no empiece con sin-stock.
-    const coffees = await listCoffees({ limit });
-    return [...coffees].sort(
-      (a, b) => Number(Boolean(b.available)) - Number(Boolean(a.available)),
-    );
+    // Se traen los 50 del catálogo (página máxima del backend) y se recorta
+    // después de ordenar: si se recortara antes, los agotados tempranos del
+    // catálogo desplazarían disponibles que cabrían en los huecos finales.
+    const coffees = await listCoffees({ limit: 50 });
+    return [...coffees]
+      .sort((a, b) => Number(Boolean(b.available)) - Number(Boolean(a.available)))
+      .slice(0, limit);
   } catch {
     // La home se prerrenderiza en el build (CI no tiene backend corriendo):
     // sin API, la sección de destacados queda vacía en vez de tumbar el build.

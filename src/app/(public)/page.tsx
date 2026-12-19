@@ -9,7 +9,7 @@ import { RoastCurve } from "@/components/mural/roast-curve";
 import { getFeaturedCoffees } from "@/lib/server/coffees";
 
 export default async function HomePage() {
-  const featured = await getFeaturedCoffees(6);
+  const featured = await getFeaturedCoffees(10);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
