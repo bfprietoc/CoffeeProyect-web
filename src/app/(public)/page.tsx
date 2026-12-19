@@ -5,7 +5,7 @@ import { CoffeeCard } from "@/components/catalog/coffee-card";
 import { buttonVariants } from "@/components/ui/button";
 import { Marquee } from "@/components/ui/marquee";
 import { HandNote } from "@/components/ui/hand-note";
-import { RoastTrack } from "@/components/mural/roast-track";
+import { RoastCurve } from "@/components/mural/roast-curve";
 import { getFeaturedCoffees } from "@/lib/server/coffees";
 
 export default async function HomePage() {
@@ -13,9 +13,8 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4">
-      {/* Hero mural: título y copy; la curva de tueste tiene su propia pista
-          (RoastTrack) justo debajo, para no superponerse con nada */}
-      <section className="py-16 md:py-24">
+      {/* Hero mural: título + caja de la curva de tueste (demo 12) a la derecha */}
+      <section className="grid gap-10 py-16 md:grid-cols-[1fr_minmax(380px,540px)] md:py-24">
         <div className="md:self-center">
           <p className="font-mono text-xs tracking-[0.3em] text-zine-orange uppercase">
             <Image
@@ -65,11 +64,13 @@ export default async function HomePage() {
           </Link>
         </div>
 
+        {/* La curva se dibuja con el scroll a ritmo pausado y vive en el hero
+            sin fijado: el sticky/fixed fue el origen de los bugs de
+            superposición; así los banners y el catálogo quedan a un scroll. */}
+        <div className="md:self-center">
+          <RoastCurve className="motion-safe:md:rotate-1" />
+        </div>
       </section>
-
-      {/* Pista de scrollytelling: la curva sticky dibuja el tueste en ~2
-          viewports de scroll; los granos del fondo se tuestean con ella */}
-      <RoastTrack />
 
       {/* Marquesina de la casa */}
       <Marquee className="-mx-4">
