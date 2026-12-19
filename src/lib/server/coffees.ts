@@ -29,7 +29,12 @@ export async function getFeaturedCoffees(limit = 6): Promise<Coffee[]> {
   try {
     // Sin filtro `available`: la sección muestra también los agotados
     // (con su sticker rojo y botón deshabilitado) — pedido del dueño.
-    return await listCoffees({ limit });
+    // Pero ordenados: disponibles primero, agotados al final (orden estable
+    // dentro de cada grupo), para que el home no empiece con sin-stock.
+    const coffees = await listCoffees({ limit });
+    return [...coffees].sort(
+      (a, b) => Number(Boolean(b.available)) - Number(Boolean(a.available)),
+    );
   } catch {
     // La home se prerrenderiza en el build (CI no tiene backend corriendo):
     // sin API, la sección de destacados queda vacía en vez de tumbar el build.

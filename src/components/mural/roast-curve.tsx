@@ -22,7 +22,10 @@ const DATA: [number, number][] = [
 ];
 
 const MAX_MIN = 13;
-/** Viewports de scroll que tardan en dibujar la curva completa. */
+/** Viewports de scroll que tardan en dibujar la curva completa (y por tanto
+ * el cambio de color de los granos del fondo): más valor = transición más
+ * pausada. La curva queda fija en pantalla hasta terminar vía
+ * PinnedRoastCurve, así que el ritmo no depende de la altura del hero. */
 const SCROLL_VIEWPORTS = 0.8;
 /** Píxeles de rueda (acumulados) para dibujar la curva completa. */
 const WHEEL_RANGE = 900;
