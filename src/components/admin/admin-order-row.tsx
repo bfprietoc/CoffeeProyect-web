@@ -7,6 +7,7 @@ import { CANCELLABLE_STATUSES, ORDER_STATUSES } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import {
   useAdminCancelOrder,
+  useAdminDeleteOrder,
   useAdminMarkPaid,
   useAdminUpdateOrderStatus,
 } from "@/lib/query/admin";
@@ -46,6 +47,8 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
   const updateStatus = useAdminUpdateOrderStatus();
   const markPaid = useAdminMarkPaid();
   const cancelOrder = useAdminCancelOrder();
+  const deleteOrder = useAdminDeleteOrder();
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const [newStatus, setNewStatus] = useState<OrderStatus>(order.status);
   const [tracking, setTracking] = useState(order.tracking_number ?? "");
@@ -287,6 +290,51 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
                   )}
                 </div>
               )}
+
+              {/* Limpieza: hard-delete de la orden (datos de prueba). Dos
+                  pasos inline, como el resto del panel; al borrar, la fila
+                  desaparece al invalidar la lista. */}
+              <div className="flex flex-wrap items-center gap-2 border-t-2 border-dashed border-foreground/30 pt-3">
+                {confirmDelete ? (
+                  <>
+                    <p className="text-sm font-medium">
+                      ¿Eliminar la orden? Desaparece del panel y de la DB.
+                    </p>
+                    <Button
+                      type="button"
+                      size="sm"
+                      disabled={deleteOrder.isPending}
+                      onClick={() => deleteOrder.mutate(order.id)}
+                      className="border-2 border-foreground bg-zine-red font-bold text-white uppercase shadow-hard-sm transition-all hover:shadow-none motion-safe:hover:translate-x-[1px] motion-safe:hover:translate-y-[1px]"
+                    >
+                      {deleteOrder.isPending ? "Eliminando…" : "Sí, eliminar"}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setConfirmDelete(false)}
+                    >
+                      Volver
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="text-destructive hover:bg-destructive/10"
+                    onClick={() => setConfirmDelete(true)}
+                  >
+                    Eliminar orden
+                  </Button>
+                )}
+                {deleteOrder.isError && (
+                  <p role="alert" className="text-sm font-medium text-destructive">
+                    No se pudo eliminar la orden.
+                  </p>
+                )}
+              </div>
             </form>
           </div>
         </div>

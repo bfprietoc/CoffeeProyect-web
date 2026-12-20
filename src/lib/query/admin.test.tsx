@@ -35,7 +35,7 @@ const coffee: Coffee = {
   price_cents: 8500000,
   currency: "COP",
   available: true,
-  stock_bags: 12,
+  stock_bags: 12,  archived: false,
 };
 
 const order: Order = {
@@ -86,7 +86,7 @@ describe("useAdminAdjustStock", () => {
     const fetchCoffees = vi.fn().mockResolvedValue([coffee]);
     const fetchStock = vi.fn().mockResolvedValue({
       coffee_id: "c1",
-      stock_bags: 12,
+      stock_bags: 12,      archived: false,
       movements: [],
     });
     function Probes() {

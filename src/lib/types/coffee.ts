@@ -26,6 +26,8 @@ export interface Coffee {
   currency: string;
   available: boolean;
   stock_bags: number;
+  /** Archivado: oculto del catálogo público (el panel lo gestiona). */
+  archived: boolean;
 }
 
 /** Filtros de GET /coffees (query params). */

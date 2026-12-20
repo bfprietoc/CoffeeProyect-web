@@ -30,7 +30,7 @@ const coffee: Coffee = {
   price_cents: 9200000,
   currency: "COP",
   available: true,
-  stock_bags: 8,
+  stock_bags: 8,  archived: false,
 };
 
 describe("CoffeeCard", () => {

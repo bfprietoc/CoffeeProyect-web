@@ -5,15 +5,17 @@ import { useSyncExternalStore } from "react";
 import { getAdminKey, onAdminSessionChange } from "@/lib/auth/admin-session";
 import {
   adminAdjustStock,
+  adminArchiveCoffee,
   adminCreateCoffee,
   adminDeleteCoffee,
+  adminDeleteOrder,
   adminGetStock,
+  adminListCoffees,
   adminListOrders,
   adminUpdateCoffee,
   adminUpdateOrderStatus,
   adminMarkPaidOrder,
   adminCancelOrder,
-  listCoffees,
 } from "@/lib/api/endpoints";
 import type {
   AdjustStockRequest,
@@ -37,16 +39,39 @@ function useAdminToken(): string | null {
 }
 
 /**
- * Lista de cafés para el panel (limit 50). Usa el endpoint PÚBLICO
- * GET /coffees: no hay GET /admin/coffees en el backend y la lectura no
- * necesita clave. Incluye agotados (sin filtro `available`).
+ * Lista de cafés para el panel (limit 50). Usa GET /admin/coffees para ver
+ * también los archivados (el endpoint público los excluye). Incluye agotados
+ * (sin filtro `available`).
  */
 export function useAdminCoffees() {
   const key = useAdminToken();
   return useQuery({
     queryKey: adminCoffeesKey,
-    queryFn: () => listCoffees({ limit: 50 }),
+    queryFn: () => adminListCoffees(getAdminKey() as string),
     enabled: key !== null,
+  });
+}
+
+/** Archivado/desarchivado de un café (oculto del catálogo público). */
+export function useAdminArchiveCoffee() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (vars: { id: string; archived: boolean }) =>
+      adminArchiveCoffee(getAdminKey() as string, vars.id, vars.archived),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: adminCoffeesKey });
+    },
+  });
+}
+
+/** Hard-delete de una orden (limpieza de datos de prueba desde el panel). */
+export function useAdminDeleteOrder() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => adminDeleteOrder(getAdminKey() as string, id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["admin", "orders"] });
+    },
   });
 }
 
