@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { adminListOrders, listCoffees } from "@/lib/api/endpoints";
+import { adminListOrders, adminListCoffees } from "@/lib/api/endpoints";
 import { clearAdminKey, setAdminKey } from "@/lib/auth/admin-session";
 import type { Coffee, Order } from "@/lib/types";
 import { renderWithQueryClient } from "@/test/utils";
@@ -16,6 +16,11 @@ vi.mock("@/lib/api/endpoints", () => ({
   adminAdjustStock: vi.fn(),
   adminListOrders: vi.fn(),
   adminUpdateOrderStatus: vi.fn(),
+  adminListCoffees: vi.fn(),
+  adminArchiveCoffee: vi.fn(),
+  adminDeleteOrder: vi.fn(),
+  adminMarkPaidOrder: vi.fn(),
+  adminCancelOrder: vi.fn(),
 }));
 
 const coffee: Coffee = {
@@ -31,7 +36,7 @@ const coffee: Coffee = {
   price_cents: 8500000,
   currency: "COP",
   available: true,
-  stock_bags: 12,
+  stock_bags: 12,  archived: false,
 };
 
 const order: Order = {
@@ -57,7 +62,7 @@ describe("AdminPage", () => {
   });
 
   it("muestra el form de login sin clave en memoria", () => {
-    vi.mocked(listCoffees).mockResolvedValue([coffee]);
+    vi.mocked(adminListCoffees).mockResolvedValue([coffee]);
     renderWithQueryClient(<AdminPage />);
 
     expect(screen.getByRole("heading", { name: "Panel admin" })).toBeInTheDocument();
@@ -68,7 +73,7 @@ describe("AdminPage", () => {
 
   it("muestra las pestañas y la lista de cafés con clave", async () => {
     setAdminKey("k1");
-    vi.mocked(listCoffees).mockResolvedValue([coffee]);
+    vi.mocked(adminListCoffees).mockResolvedValue([coffee]);
     renderWithQueryClient(<AdminPage />);
 
     expect(screen.getByRole("tab", { name: "Cafés" })).toBeInTheDocument();
@@ -78,7 +83,7 @@ describe("AdminPage", () => {
 
   it("cambia a la pestaña de órdenes y carga las órdenes", async () => {
     setAdminKey("k1");
-    vi.mocked(listCoffees).mockResolvedValue([coffee]);
+    vi.mocked(adminListCoffees).mockResolvedValue([coffee]);
     vi.mocked(adminListOrders).mockResolvedValue([order]);
     const u = userEvent.setup();
     renderWithQueryClient(<AdminPage />);

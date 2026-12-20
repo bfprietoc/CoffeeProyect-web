@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ApiError } from "@/lib/api/client";
 import type { Coffee } from "@/lib/types";
 import { formatPrice, processLabel, roastLabel } from "@/lib/format";
-import { useAdminCoffees, useAdminDeleteCoffee } from "@/lib/query/admin";
+import { useAdminArchiveCoffee, useAdminCoffees, useAdminDeleteCoffee } from "@/lib/query/admin";
 import { CoffeeForm } from "./coffee-form";
 import { StockPanel } from "./stock-panel";
 import { Badge } from "@/components/ui/badge";
@@ -73,7 +73,7 @@ export function CoffeesTab() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
           {coffees.data.length}{" "}
-          {coffees.data.length === 1 ? "café" : "cafés"} (incluye agotados)
+          {coffees.data.length === 1 ? "café" : "cafés"} (incluye agotados y archivados)
         </p>
         <Button onClick={() => setCreating(true)}>Nuevo café</Button>
       </div>
@@ -111,6 +111,7 @@ function CoffeeRow({
   onStock: () => void;
 }) {
   const deleteCoffee = useAdminDeleteCoffee();
+  const archiveCoffee = useAdminArchiveCoffee();
   const [confirming, setConfirming] = useState(false);
 
   function handleConfirm() {
@@ -139,7 +140,14 @@ function CoffeeRow({
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
       <div className="min-w-40 flex-1">
-        <p className="font-display text-base uppercase">{coffee.name}</p>
+        <p className="font-display text-base uppercase">
+          {coffee.name}
+          {coffee.archived && (
+            <span className="ml-2 inline-block border-2 border-foreground bg-zine-yellow px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase shadow-hard-sm">
+              Archivado
+            </span>
+          )}
+        </p>
         <p className="font-mono text-xs text-muted-foreground">
           {coffee.farm.name || "Finca s/n"}
           {coffee.farm.region ? ` · ${coffee.farm.region}` : ""}
@@ -180,6 +188,16 @@ function CoffeeRow({
           </Button>
           <Button variant="outline" size="sm" onClick={onStock}>
             Stock
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={archiveCoffee.isPending}
+            onClick={() =>
+              archiveCoffee.mutate({ id: coffee.id, archived: !coffee.archived })
+            }
+          >
+            {coffee.archived ? "Desarchivar" : "Archivar"}
           </Button>
           <Button
             variant="outline"

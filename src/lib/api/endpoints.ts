@@ -129,6 +129,27 @@ export const adminDeleteCoffee = (apiKey: string, id: string) =>
     ...ADMIN_NO_AUTH,
   });
 
+/** GET /admin/coffees — catálogo completo, incluye archivados (panel). */
+export const adminListCoffees = (apiKey: string, limit = 50) =>
+  api.get<Coffee[]>(`/admin/coffees?limit=${limit}`, {
+    headers: { "X-Api-Key": apiKey },
+    ...ADMIN_NO_AUTH,
+  });
+
+/** PATCH /admin/coffees/{id}/archive — archiva/desarchiva (oculto del frente). */
+export const adminArchiveCoffee = (apiKey: string, id: string, archived: boolean) =>
+  api.patch<Coffee>(`/admin/coffees/${id}/archive`, { archived }, {
+    headers: { "X-Api-Key": apiKey },
+    ...ADMIN_NO_AUTH,
+  });
+
+/** DELETE /admin/orders/{id} — hard-delete de la orden (limpieza del panel). */
+export const adminDeleteOrder = (apiKey: string, id: string) =>
+  api.delete<void>(`/admin/orders/${id}`, {
+    headers: { "X-Api-Key": apiKey },
+    ...ADMIN_NO_AUTH,
+  });
+
 export const adminGetStock = (apiKey: string, id: string) =>
   api.get<StockInfo>(`/admin/coffees/${id}/stock`, {
     headers: { "X-Api-Key": apiKey },
