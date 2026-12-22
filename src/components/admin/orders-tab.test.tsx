@@ -243,3 +243,28 @@ describe("OrdersTab — nota de molienda", () => {
     ).toHaveTextContent("Molido (fina) — Máquina de espresso");
   });
 });
+
+describe("OrdersTab — comprador", () => {
+  it("muestra nombre y correo del comprador (snapshot de la orden)", async () => {
+    setAdminKey("k1");
+    vi.mocked(adminListOrders).mockResolvedValue([
+      { ...order, customer_name: "Ana Pérez", customer_email: "ana@example.com" },
+    ]);
+    renderWithQueryClient(<OrdersTab />);
+
+    expect(await screen.findByTestId("admin-order-customer")).toHaveTextContent(
+      "Ana Pérez",
+    );
+    expect(screen.getByText("ana@example.com")).toBeInTheDocument();
+  });
+
+  it("avisa cuando la orden histórica no tiene comprador", async () => {
+    setAdminKey("k1");
+    vi.mocked(adminListOrders).mockResolvedValue([order]);
+    renderWithQueryClient(<OrdersTab />);
+
+    expect(
+      await screen.findByTestId("admin-order-customer"),
+    ).toHaveTextContent("Comprador sin dato");
+  });
+});

@@ -54,6 +54,9 @@ export interface Order {
   gateway_fee_cents?: number;
   /** Nota de molienda dejada en el checkout; null/ausente en órdenes históricas. */
   grind_note?: string | null;
+  /** Snapshot del comprador (migración 015); null/ausente en órdenes históricas. */
+  customer_name?: string | null;
+  customer_email?: string | null;
   currency: string;
   status: OrderStatus;
   tracking_number?: string; // omitempty en el backend

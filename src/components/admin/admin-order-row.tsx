@@ -134,6 +134,14 @@ export function AdminOrderRow({ order }: AdminOrderRowProps) {
           </p>
         </div>
         <div className="min-w-32 flex-1">
+          <p data-testid="admin-order-customer" className="text-sm">
+            {order.customer_name || order.customer_email || "Comprador sin dato"}
+          </p>
+          {order.customer_email && order.customer_name ? (
+            <p className="font-mono text-xs text-muted-foreground">
+              {order.customer_email}
+            </p>
+          ) : null}
           <p className="font-mono text-xs">
             {order.shipping_city}, {order.shipping_department}
           </p>
