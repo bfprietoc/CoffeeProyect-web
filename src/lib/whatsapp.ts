@@ -25,6 +25,26 @@ export function whatsappConfigured(): boolean {
  * cuenta: el cliente abre el chat y manda el mensaje (decisión de producto:
  * sin auto-envío).
  */
+/**
+ * Link genérico para consultas sobre cafés (botón flotante): mensaje
+ * pre-llenado corto para bajar la fricción de empezar la charla.
+ */
+export function buildWhatsAppGeneralLink(): string {
+  const text = "Hola Beardtisan 👋 Tengo una pregunta sobre sus cafés.";
+  return `https://wa.me/${whatsappNumber()}?text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Link de soporte con el id del pedido pre-llenado (tarjeta de la orden):
+ * el tostador sabe al instante de qué pedido hablan.
+ */
+export function buildWhatsAppSupportLink(orderId: string): string {
+  const text =
+    `Hola Beardtisan 👋 Tengo una consulta sobre mi pedido ` +
+    `${orderId.slice(0, 8)}.`;
+  return `https://wa.me/${whatsappNumber()}?text=${encodeURIComponent(text)}`;
+}
+
 export function buildWhatsAppOrderLink(order: Order): string {
   const items = order.items
     .map((it) => `${it.quantity}× ${it.coffee_name}`)

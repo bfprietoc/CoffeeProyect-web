@@ -1,5 +1,11 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { buildWhatsAppOrderLink, whatsappConfigured, whatsappNumber } from "@/lib/whatsapp";
+import {
+  buildWhatsAppGeneralLink,
+  buildWhatsAppOrderLink,
+  buildWhatsAppSupportLink,
+  whatsappConfigured,
+  whatsappNumber,
+} from "@/lib/whatsapp";
 import type { Order } from "@/lib/types";
 
 const order: Order = {
@@ -56,6 +62,22 @@ describe("whatsapp", () => {
     expect(text).toContain("sin recargo de pasarela");
   });
 });
+describe("whatsapp — consultas y soporte", () => {
+  it("arma el link genérico para consultas sobre cafés", () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "573001234567");
+    const link = buildWhatsAppGeneralLink();
+    expect(link.startsWith("https://wa.me/573001234567?text=")).toBe(true);
+    expect(decodeURIComponent(link.split("text=")[1])).toContain("pregunta");
+  });
+
+  it("arma el link de soporte con el id del pedido", () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "573001234567");
+    const link = buildWhatsAppSupportLink("d0000000-0000-0000-0000-0000000000c1");
+    expect(link.startsWith("https://wa.me/573001234567?text=")).toBe(true);
+    expect(decodeURIComponent(link.split("text=")[1])).toContain("d0000000");
+  });
+});
+
 describe("whatsapp — nota de molienda", () => {
   afterEach(() => {
     vi.unstubAllEnvs();

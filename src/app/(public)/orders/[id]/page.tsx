@@ -9,6 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { formatPrice } from "@/lib/format";
 import type { Order } from "@/lib/types";
 import { useIsAuthenticated, useOrder } from "@/lib/query/orders";
+import { buildWhatsAppSupportLink, whatsappConfigured } from "@/lib/whatsapp";
 import { OrderStatusBadge } from "@/components/orders/order-status-badge";
 import { PaymentBadge } from "@/components/orders/payment-badge";
 import { PaymentSection } from "@/components/orders/payment-section";
@@ -226,6 +227,21 @@ function OrderDetail({ id }: { id: string }) {
       ) : (
         <ManualPaymentSection order={o} />
       )}
+
+      {whatsappConfigured() ? (
+        <p className="mt-6 text-sm text-muted-foreground">
+          ¿Dudas con tu pedido o con el café?{" "}
+          <a
+            href={buildWhatsAppSupportLink(o.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="whatsapp-support-link"
+            className="font-bold text-foreground underline decoration-2 underline-offset-2"
+          >
+            Habla con el tostador por WhatsApp
+          </a>
+        </p>
+      ) : null}
     </div>
   );
 }
