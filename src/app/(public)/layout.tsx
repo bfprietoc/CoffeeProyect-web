@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HeaderActions } from "@/components/layout/header-actions";
@@ -67,7 +68,11 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         </div>
       </footer>
 
-      <WhatsappFloat />
+      {/* usePathname es un hook dinámico: sin Suspense bloquea el
+          prerender estático de las rutas (CLIENT_HOOK_DYNAMIC en Next 16). */}
+      <Suspense fallback={null}>
+        <WhatsappFloat />
+      </Suspense>
     </>
   );
 }
