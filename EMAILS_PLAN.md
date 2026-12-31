@@ -20,6 +20,29 @@ Principios:
 - **Idioma es-CO**, precios formateados como en la tienda (`$ 35.000`).
 - **Best-effort**: un fallo de correo NUNCA falla el pedido ni el webhook; se loguea.
 
+## Dónde vive el correo (aterrizaje)
+
+**Decisión: a nivel de código, dentro del api** (`internal/email`), no como
+servicio aparte en la máquina. Razones verificadas en el repo:
+
+- Los tres disparadores ya son llamadas dentro de los servicios del api
+  (`PlaceOrder`, webhook/mark-paid, `UpdateStatus`). Un servicio sidecar
+  necesitaría un transporte nuevo para recibirlos: el bus de eventos actual es
+  `event.NewBus()`, **en memoria y dentro del proceso**, sin ningún suscriptor.
+- Un SMTP propio en la máquina de producción sería un desastre de
+  entregabilidad: IP residencial/homelab sin rDNS ni reputación → todo a spam
+  o rechazado. El envío siempre pasa por un relay del proveedor.
+- Un contenedor más en el stack único de wake-agent = superficie de fallo,
+  credenciales y deploys duplicados, para 3 correos por pedido. Nada que
+  escale independiente.
+- El diseño deja la puerta abierta por si algún día se extrae: interfaz
+  `email.Sender` + cola con worker. Si el volumen crece, se saca el paquete a
+  un servicio sin tocar los disparadores.
+
+**Dev**: Mailpit (contenedor Docker local que atrapa SMTP y muestra los
+correos en una UI web) para validar visualmente sin enviar nada. **Prod**:
+relay del proveedor por HTTPS, keys en el `.env` del server como `ADMIN_API_KEY`.
+
 ## Decisiones de diseño
 
 - **Generación en Go** (sin servicios externos de plantillas):
@@ -29,14 +52,21 @@ Principios:
   - un struct `email.Data` por template (nombres de café, cantidades, total,
     link de pago, instrucción de molienda…) — los datos salen de la orden,
     que ya guarda `customer_name` / `customer_email` (migración 015).
-- **Envío**: interfaz `email.Sender` con tres implementaciones:
+- **Envío**: interfaz `email.Sender` con cuatro implementaciones:
   - `resend` — API HTTP de Resend vía `net/http` (sin dependencias nuevas);
-  - `log` — escribe el correo completo al log / archivo (dev y verificación);
+  - `smtp` — `net/smtp` con STARTTLS/TLS: sirve para Mailpit en dev y para
+    cualquier relay (Resend SMTP, Mailgun, Brevo…);
+  - `log` — escribe el correo completo al log / archivo (verificación rápida);
   - `off` — no envía (kill-switch).
-  Selección por env `EMAIL_PROVIDER=resend|log|off`.
+  Selección por env `EMAIL_PROVIDER=resend|smtp|log|off`.
+- **Cola y reintentos**: canal bufferizado + un worker; cada envío con timeout
+  de 5 s y un reintento con backoff; el fallo final se loguea
+  (`email send failed`) y **nunca** falla el pedido ni el webhook.
 - **Config** (env, como el resto del backend):
   - `EMAIL_PROVIDER`, `RESEND_API_KEY`, `EMAIL_FROM` (p. ej.
     `Beardtisan <pedidos@beardtisan.com>`).
+- Para `EMAIL_PROVIDER=smtp`: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+  `SMTP_PASS` (en dev apuntan a Mailpit: `localhost:1025`, sin auth).
 - **Disparadores** (todos ya existen como eventos/estado en el código):
   1. `CheckoutService.PlaceOrder` tras el commit de la orden;
   2. pago confirmado: webhook de Wompi + `Admin.MarkPaid` (canal manual);
@@ -65,13 +95,16 @@ Principios:
   `go run ./cmd/email-preview` → abrir `/tmp/emails/order_created.html`.
 
 ### Fase 2 — Disparadores (backend)
-- Cablear los 3 disparadores de la tabla; `EMAIL_PROVIDER=log` en dev.
+- Cablear los 3 disparadores de la tabla; en dev `EMAIL_PROVIDER=smtp` apuntando
+  a Mailpit (o `log` si no se quiere el contenedor).
 - **CHECKPOINT C**: validación local end-to-end sin enviar correo real:
-  1. levanta el backend dev con `EMAIL_PROVIDER=log`;
-  2. crea pedido con el seed de dev → ver «Recibimos tu pedido» en el log;
-  3. marca pagada vía `POST /admin/orders/{id}/mark-paid` → segundo correo;
-  4. pasa estado a entregado vía `PATCH /admin/orders/{id}/status` → tercero.
-- Verificación: `go test ./...` verde + los 3 correos en el log.
+  1. `docker run -d --name mailpit -p 1025:1025 -p 8025:8025 axllent/mailpit`;
+  2. levanta el backend dev con `EMAIL_PROVIDER=smtp` + `SMTP_HOST=localhost`;
+  3. crea pedido con el seed de dev → «Recibimos tu pedido» aparece en la UI de
+     Mailpit (`http://localhost:8025`);
+  4. marca pagada vía `POST /admin/orders/{id}/mark-paid` → segundo correo;
+  5. pasa estado a entregado vía `PATCH /admin/orders/{id}/status` → tercero.
+- Verificación: `go test ./...` verde + los 3 correos en Mailpit.
 
 ### Fase 3 — Dominio y DNS (CHECKPOINT D: el dueño pega los registros)
 - Alta del dominio `beardtisan.com` en Resend; el dashboard entrega los registros:
