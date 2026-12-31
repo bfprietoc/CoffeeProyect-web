@@ -49,7 +49,21 @@ function renderDetail(id = "o1") {
 describe("OrderDetailPage", () => {
   afterEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllEnvs();
     clearSession();
+  });
+
+  it("muestra el contacto con el tostador cuando hay número configurado", async () => {
+    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "573001234567");
+    setTokens("a1", "r1");
+    vi.mocked(getOrder).mockResolvedValue(order);
+    renderDetail();
+
+    const link = await screen.findByTestId("whatsapp-support-link");
+    expect(link.getAttribute("href")).toMatch(
+      /^https:\/\/wa\.me\/573001234567\?text=/,
+    );
+    expect(link.textContent).toMatch(/tostador/i);
   });
 
   it("muestra ítems, total, dirección y estado", async () => {
